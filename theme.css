@@ -1842,9 +1842,10 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 
 .layout-desktop #itemDetailPage .detailPageWrapperContainer {
+  container-type: inline-size;
   max-width: 1520px !important;
   margin: 0 auto !important;
-  padding: 0 4% !important;
+  padding: 0 !important;
   position: relative !important;
 }
 
@@ -1854,14 +1855,17 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 .layout-desktop #itemDetailPage .detailPagePrimaryContainer {
   display: grid !important;
-  grid-template-columns: clamp(220px, 20vw, 320px) minmax(0, 1fr) !important;
-  gap: 1.5rem 3rem !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  gap: 1.5rem 2.75rem !important;
   align-items: start !important;
   padding-top: 1.5rem !important;
+  padding-left: calc(4% + 0.6rem) !important;
+  padding-right: calc(4% + 0.6rem) !important;
   margin-bottom: 2rem !important;
   position: relative !important;
   z-index: 2;
 }
+
 
 .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
   max-width: 1520px !important;
@@ -1869,34 +1873,69 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0 4% 2em !important;
 }
 
-/* ---------- 2. Title Logo ---------- */
-.layout-desktop #itemDetailPage .detailLogo {
-  position: relative !important;
-  inset: auto !important;
-  margin: 0 auto 2rem auto !important;
-  height: 16vh;
-  max-height: 140px;
-  width: min(34vw, 440px);
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  z-index: 10 !important;
+
+
+
+/* ---------- 2. Title Logo (3D layered depth + subtle rim highlight in centered stage) ---------- */
+@keyframes spectra-logo-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* ---------- 3. Poster (Left Column) ---------- */
+.layout-desktop #itemDetailPage .detailLogo {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  bottom: calc(anchor(top) + 4.1rem) !important;
+  left: anchor(left) !important;
+  top: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 5.4rem !important;
+  max-height: 5.4rem !important;
+  width: min(31vw, 375px) !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important;
+  filter:
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.22))
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.68))
+    drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45)) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 12 !important;
+  pointer-events: none !important;
+  animation: spectra-logo-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+
+
+
+
+/* ---------- 3. Poster (Left Column — locked from Play row top to Details box bottom) ---------- */
+.layout-desktop #itemDetailPage .itemDetailsGroup {
+  anchor-name: --details-card;
+}
+
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile {
   grid-column: 1 !important;
   grid-row: 1 / span 4 !important;
-  justify-self: stretch !important;
+  justify-self: start !important;
+  align-self: start !important;
   margin: 0 !important;
   position: relative !important;
-  inset: 0 !important;
-  width: 100% !important;
+  top: 5.95rem !important;
+  width: clamp(240px, calc(100cqi - 54.5rem), 520px) !important;
   z-index: 5 !important;
 }
+
+
 
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
@@ -1919,6 +1958,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop #itemDetailPage .detailImageContainer .card .cardContent {
   border-radius: var(--rounding-large) !important;
 }
+
 
 /* ---------- 4. Right Info Column ---------- */
 
