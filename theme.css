@@ -2022,12 +2022,12 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   min-width: 0 !important;
   margin: 0 !important;
   padding: 3.65rem 1.35em 1.25em !important;
-  background: rgba(var(--darkest), 0.52);
-  border: 1px solid rgba(var(--white), 0.12);
-  border-radius: var(--rounding-large);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  background: rgba(var(--darkest), 0.46) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  border-radius: var(--rounding-large) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
   position: relative !important;
   z-index: 1 !important;
 }
@@ -2042,18 +2042,19 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   min-width: 0 !important;
   margin: 0 !important;
   padding: 1.1em 1.35em !important;
-  background: rgba(var(--darkest), 0.55);
-  border: 1px solid rgba(var(--white), 0.12);
-  border-radius: var(--rounding-large);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  background: rgba(var(--darkest), 0.48) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  border-radius: var(--rounding-large) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
 }
 
 .detailsGroupItem.writersGroup,
 .detailsGroupItem.studiosGroup {
   display: flex;
 }
+
 
 
 /* ---------- 5. Ratings, Enhanced, Video Details & Typography ---------- */
@@ -2469,59 +2470,87 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 /* ---------- 6. Action Buttons (Play, Secondary & Jellyfin Enhanced) ---------- */
 .layout-desktop #itemDetailPage .mainDetailButtons {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  bottom: calc(anchor(top) + 0.55rem) !important;
+  left: anchor(left) !important;
+  top: auto !important;
+  right: auto !important;
   display: flex !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
-  gap: 0.75rem !important;
-  margin: 0.9em 0 0.85em;
-  position: relative !important;
+  width: max-content !important;
+  gap: 0.65rem !important;
+  margin: 0 !important;
+  z-index: 15 !important;
 }
 
-/* Uniform sizing & layout for standard detail buttons */
 .layout-desktop #itemDetailPage .mainDetailButtons .detailButton {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0.45rem !important;
-  height: 44px !important;
+  gap: 0.55rem !important;
+  height: 48px !important;
   min-width: auto !important;
-  padding: 0 1.15rem !important;
+  padding: 0 1.25rem !important;
   margin: 0 !important;
-  border-radius: 10px !important;
-  font-size: 0.95rem !important;
+  border-radius: var(--rounding-large) !important;
+  font-size: 1.12rem !important;
   font-weight: 600 !important;
-  transition: transform 0.15s ease, background 0.15s ease !important;
+  white-space: nowrap !important;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.2s ease !important;
 }
 
 .layout-desktop #itemDetailPage .mainDetailButtons .detailButton .material-icons {
   display: inline-flex !important;
-  font-size: 1.15rem !important;
+  font-size: 1.45rem !important;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 420,
+    'GRAD' 100,
+    'opsz' 30 !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), font-variation-settings 0.2s ease !important;
+}
+
+/* Keep text labels ONLY on Play / Resume AND Trailer */
+.layout-desktop .btnPlay::after,
+.layout-desktop .btnPlayTrailer::after {
+  content: attr(title) !important;
 }
 
 .layout-desktop .btnMoreCommands::after,
-.layout-desktop .btnPlay::after,
-.layout-desktop .btnPlayTrailer::after,
 .layout-desktop .btnPlaystate::after,
 .layout-desktop .btnReplay::after,
 .layout-desktop .btnUserRating::after,
 .layout-desktop .btntheaters::after {
-  content: attr(title);
+  content: none !important;
 }
 
-/* Primary Play / Resume Button — luminous gradient + periodic cinematic sheen */
+/* Order: Play (1) -> Trailer (2) -> Favorite (3) -> Watched (4) -> More (5) */
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume     { order: 1 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer { order: 2 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 3 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
+
+/* Primary Play / Resume Button — translucent glass bevel, sheen sweep & icon hover pop */
 @keyframes spectra-play-pulse {
   0%, 100% {
     box-shadow:
-      0 6px 20px rgba(var(--accent), 0.28),
+      0 6px 20px rgba(var(--accent), 0.26),
       0 0 26px rgba(var(--accent), 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+      inset 0 -1px 2px rgba(var(--darkest), 0.22);
   }
   50% {
     box-shadow:
-      0 8px 28px rgba(var(--accent), 0.46),
+      0 8px 28px rgba(var(--accent), 0.44),
       0 0 38px rgba(var(--accent), 0.26),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+      inset 0 -1px 2px rgba(var(--darkest), 0.22);
   }
 }
 
@@ -2545,19 +2574,22 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
 .layout-desktop #itemDetailPage .mainDetailButtons .btnResume {
-  order: 1 !important;
   position: relative !important;
   overflow: hidden !important;
   isolation: isolate !important;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, rgb(var(--accent)) 84%, #ffffff) 0%,
-    rgb(var(--accent)) 100%
-  ) !important;
+  min-width: 7.6rem !important;
+  padding: 0 1.9rem !important;
+  background: rgba(var(--accent), 0.82) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
   color: rgb(var(--darkest)) !important;
-  padding: 0 1.85rem !important;
   font-weight: 700 !important;
-  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow:
+    0 6px 20px rgba(var(--accent), 0.26),
+    0 0 26px rgba(var(--accent), 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
   animation: spectra-play-pulse 3.6s ease-in-out infinite;
 }
 
@@ -2582,15 +2614,16 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:hover,
 .layout-desktop #itemDetailPage .mainDetailButtons .btnResume:hover {
-  background: color-mix(in srgb, rgb(var(--accent)) 88%, #ffffff) !important;
+  background: rgba(var(--accent), 0.94) !important;
   color: rgb(var(--darkest)) !important;
-  border-color: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.58) !important;
   transform: translateY(-2px) scale(1.04) !important;
   animation: none !important;
   box-shadow:
-    0 10px 30px rgba(var(--accent), 0.48),
-    0 0 36px rgba(var(--accent), 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+    0 10px 30px rgba(var(--accent), 0.44),
+    0 0 36px rgba(var(--accent), 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
 }
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:hover::before,
@@ -2610,38 +2643,43 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), font-variation-settings 0.2s ease !important;
 }
 
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnResume {
-  order: 1 !important;
-  position: relative !important;
-  overflow: hidden !important;
-  isolation: isolate !important;
-  min-width: 7.6rem !important;
-  padding: 0 1.9rem !important;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, rgb(var(--accent)) 84%, #ffffff) 0%,
-    rgb(var(--accent)) 100%
-  ) !important;
-  color: rgb(var(--darkest)) !important;
-  font-weight: 700 !important;
-  border: 1px solid rgba(255, 255, 255, 0.42) !important;
-  animation: spectra-play-pulse 3.6s ease-in-out infinite;
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:hover .material-icons,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume:hover .material-icons {
+  transform: translateX(2px) scale(1.12) !important;
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 500,
+    'GRAD' 100,
+    'opsz' 30 !important;
 }
 
 
-/* Secondary Actions (Trailer, Favorite, Watched, More) */
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer { order: 2 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 3 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
+/* Trailer pill */
+.layout-desktop #itemDetailPage .btnPlayTrailer {
+  width: auto !important;
+  min-width: auto !important;
+  height: 48px !important;
+  padding: 0 1.35rem !important;
+  border-radius: var(--rounding-large) !important;
+  background: rgba(var(--white), 0.24) !important;
+  color: rgba(var(--white), 0.95) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  box-shadow:
+    0 4px 14px rgba(var(--accent), 0.12),
+    0 0 18px rgba(var(--accent), 0.06);
+}
 
-.layout-desktop #itemDetailPage .btnPlayTrailer,
+/* True 48x48 circles for Favorite, Watched, and More */
 .layout-desktop #itemDetailPage .btnPlaystate,
 .layout-desktop #itemDetailPage .btnUserRating,
 .layout-desktop #itemDetailPage .btnMoreCommands {
-  background: rgba(var(--white), 0.28) !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(var(--white), 0.22) !important;
   color: rgba(var(--white), 0.95) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
   box-shadow:
@@ -2681,114 +2719,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   order: 6 !important;
 }
 
-/* Anchor button row cleanly above the top-left of the Summary card */
-.layout-desktop #itemDetailPage .mainDetailButtons {
-  position: fixed !important;
-  position-anchor: --summary-card;
-  bottom: calc(anchor(top) + 0.55rem) !important;
-  left: anchor(left) !important;
-  top: auto !important;
-  right: auto !important;
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  width: max-content !important;
-  gap: 0.65rem !important;
-  margin: 0 !important;
-  z-index: 15 !important;
-}
-
-
-/* Slightly taller 48px buttons + larger text to fill the top shelf naturally */
-.layout-desktop #itemDetailPage .mainDetailButtons .detailButton {
-  height: 48px !important;
-  border-radius: var(--rounding-large) !important;
-  font-size: 1.12rem !important;
-  gap: 0.55rem !important;
-}
-
-/* Larger, bolder icons inside both the pills and the 48x48 circles */
-.layout-desktop #itemDetailPage .mainDetailButtons .detailButton .material-icons {
-  display: inline-flex !important;
-  font-size: 1.45rem !important;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 420,
-    'GRAD' 100,
-    'opsz' 30 !important;
-}
-
-
-/* Make secondary buttons crisp 48px icon circles next to Play */
-.layout-desktop #itemDetailPage .btnPlayTrailer,
-.layout-desktop #itemDetailPage .btnPlaystate,
-.layout-desktop #itemDetailPage .btnUserRating,
-.layout-desktop #itemDetailPage .btnMoreCommands {
-  width: 48px !important;
-  height: 48px !important;
-  padding: 0 !important;
-  border-radius: 50% !important;
-  background: rgba(var(--white), 0.22) !important;
-  color: rgba(var(--white), 0.95) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-  box-shadow:
-    0 4px 14px rgba(var(--accent), 0.12),
-    0 0 18px rgba(var(--accent), 0.06);
-}
-
-
-/* Keep text labels on Play / Resume AND Trailer */
-.layout-desktop .btnPlay::after,
-.layout-desktop .btnPlayTrailer::after {
-  content: attr(title) !important;
-}
-
-.layout-desktop .btnMoreCommands::after,
-.layout-desktop .btnPlaystate::after,
-.layout-desktop .btnReplay::after,
-.layout-desktop .btnUserRating::after,
-.layout-desktop .btntheaters::after {
-  content: none !important;
-}
-
-/* Order: Play (1) -> Trailer (2) -> Favorite (3) -> Watched (4) -> More (5) */
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnResume     { order: 1 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer { order: 2 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 3 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
-
-/* Trailer pill styling (matches Play's 24px radius & 48px height in soft glass) */
-.layout-desktop #itemDetailPage .btnPlayTrailer {
-  width: auto !important;
-  min-width: auto !important;
-  height: 48px !important;
-  padding: 0 1.25rem !important;
-  border-radius: var(--rounding-large) !important;
-  background: rgba(var(--white), 0.24) !important;
-  color: rgba(var(--white), 0.95) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-}
-
-/* True 48x48 circles for Favorite, Watched, and More */
-.layout-desktop #itemDetailPage .btnPlaystate,
-.layout-desktop #itemDetailPage .btnUserRating,
-.layout-desktop #itemDetailPage .btnMoreCommands {
-  width: 48px !important;
-  min-width: 48px !important;
-  max-width: 48px !important;
-  height: 48px !important;
-  padding: 0 !important;
-  border-radius: 50% !important;
-  background: rgba(var(--white), 0.22) !important;
-  color: rgba(var(--white), 0.95) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-  box-shadow:
-    0 4px 14px rgba(var(--accent), 0.12),
-    0 0 18px rgba(var(--accent), 0.06);
-}
 
 
 
