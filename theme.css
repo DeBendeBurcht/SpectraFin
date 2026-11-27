@@ -1861,17 +1861,23 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding-top: 1.5rem !important;
   padding-left: calc(4% + 0.6rem) !important;
   padding-right: calc(4% + 0.6rem) !important;
-  margin-bottom: 2rem !important;
+  margin-bottom: 1.75rem !important;
   position: relative !important;
   z-index: 2;
 }
-
 
 .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
   max-width: 1520px !important;
   margin: 0 auto !important;
   padding: 0 4% 2em !important;
 }
+
+/* Keep the first secondary section (Cast & Crew / Tracklist) flush with the container top */
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer > div:first-child .sectionTitle-cards,
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer > .verticalSection:first-child .sectionTitle-cards {
+  padding-top: 0 !important;
+}
+
 
 
 
@@ -1918,7 +1924,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 
 
-/* ---------- 3. Poster (Left Column — locked from Play row top to Details box bottom) ---------- */
+/* ---------- 3. Poster (Left Column — dynamic aspect ratio for Movies, Shows & Music) ---------- */
 .layout-desktop #itemDetailPage .itemDetailsGroup {
   anchor-name: --details-card;
 }
@@ -1929,14 +1935,18 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   justify-self: start !important;
   align-self: start !important;
   margin: 5.95rem 0 0 0 !important;
+  padding: 0 !important;
   position: relative !important;
   top: auto !important;
-  width: clamp(240px, calc(100cqi - 54.5rem), 520px) !important;
+  width: clamp(240px, calc(100cqi - 54.5rem), 430px) !important;
+  height: auto !important;
   z-index: 5 !important;
 }
 
-
-
+/* Keep square album/music covers compact so they don't blow up to 430x430 */
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
+  width: clamp(220px, calc(100cqi - 56rem), 340px) !important;
+}
 
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
@@ -1949,16 +1959,25 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   min-width: 0 !important;
   height: auto !important;
   max-height: none !important;
-  aspect-ratio: 2 / 3 !important;
   border-radius: var(--rounding-large) !important;
   overflow: hidden;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--white), 0.08);
+}
+
+/* Only apply 2:3 ratio to portrait cards, preserving 1:1 on square music cards */
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .portraitCard .cardScalable {
+  aspect-ratio: 2 / 3 !important;
+}
+
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .squareCard .cardScalable {
+  aspect-ratio: 1 / 1 !important;
 }
 
 .layout-desktop #itemDetailPage .detailImageContainer .card .cardImageContainer,
 .layout-desktop #itemDetailPage .detailImageContainer .card .cardContent {
   border-radius: var(--rounding-large) !important;
 }
+
 
 
 /* ---------- 4. Right Info Column ---------- */
@@ -2780,7 +2799,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   grid-column: 1 / -1 !important;
   grid-row: 4 !important;
   width: calc(100% + 1.2rem) !important;
-  margin: 15.5rem 0 0 0 !important;
+  margin: 6.5rem 0 0 0 !important;
   padding: 0 !important;
   transform: translateX(-1.2rem) !important;
 }
