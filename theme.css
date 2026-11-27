@@ -1813,7 +1813,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 
 /* ------------------------------------------------------------
-   4.1  Item detail / media page
+   4.1 Item detail / media page
    ------------------------------------------------------------ */
 
 /* ---------- 1. Page Containers & Grid ---------- */
@@ -1928,12 +1928,13 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   grid-row: 1 / span 4 !important;
   justify-self: start !important;
   align-self: start !important;
-  margin: 0 !important;
+  margin: 5.95rem 0 0 0 !important;
   position: relative !important;
-  top: 5.95rem !important;
+  top: auto !important;
   width: clamp(240px, calc(100cqi - 54.5rem), 520px) !important;
   z-index: 5 !important;
 }
+
 
 
 
@@ -2127,6 +2128,18 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   z-index: 30 !important;
 }
 
+/* Move "Ends at ..." down into the summary box & switch to white when zoomed in so buttons cover it */
+@container (max-width: 1030px) {
+  .layout-desktop #itemDetailPage .itemMiscInfo-primary .endsAt {
+    bottom: auto !important;
+    top: calc(anchor(top) + 1.5rem) !important;
+    right: calc(anchor(right) + 1.5em) !important;
+    color: rgba(var(--white), 0.92) !important;
+    font-size: 1.25rem !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+  }
+}
+
 
 
 /* ========== 5.2 Jellyfin Enhanced Tweaks ========== */
@@ -2178,6 +2191,17 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
   left: calc(anchor(right) + 14.45rem) !important;
+}
+
+/* High-zoom / narrow container guard: keep Enhanced buttons out & snap pill to ratings width */
+@container (max-width: 980px) {
+  .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+    display: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailSectionContent::before {
+    right: anchor(right) !important;
+  }
 }
 
 
@@ -2238,21 +2262,26 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   cursor: default !important;
 }
 
-/* Glass pill box ONLY when there is an interactive dropdown */
+/* Glass pill box ONLY when there is an interactive dropdown (aligned with plain track text above) */
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
-  width: 100% !important;
-  max-width: 26rem !important;
+  width: fit-content !important;
+  max-width: 24rem !important;
+  margin-left: -0.55em !important;
+  padding: 0.22em 0.55em !important;
+  font-size: 1.0rem !important;
+  font-weight: 560 !important;
+  letter-spacing: 0.012em !important;
+  line-height: 1.3 !important;
   color-scheme: dark !important;
   accent-color: rgb(var(--accent)) !important;
   background: rgba(var(--white), 0.08) !important;
-  color: rgba(var(--white), 0.95) !important;
+  color: rgba(var(--white), 0.9) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
-  border-radius: var(--rounding-alt) !important;
-  padding: 0.35em 0.75em !important;
-  font-weight: 500 !important;
+  border-radius: 8px !important;
   cursor: pointer !important;
   transition: background 0.2s ease, border-color 0.2s ease !important;
 }
+
 
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):hover,
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):focus {
@@ -2743,6 +2772,26 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop body:has(.nowPlayingBar:not(.hide)) .padded-bottom-page {
   padding-bottom: 7.5em !important;
 }
+
+/* ------------------------------------------------------------
+   4.4  Seasons – match to Cast & Crew (desktop)
+   ------------------------------------------------------------ */
+.layout-desktop #itemDetailPage #listChildrenCollapsible {
+  grid-column: 1 / -1 !important;
+  grid-row: 4 !important;
+  width: calc(100% + 1.2rem) !important;
+  margin: 15.5rem 0 0 0 !important;
+  padding: 0 !important;
+  transform: translateX(-1.2rem) !important;
+}
+
+.layout-desktop #itemDetailPage #listChildrenCollapsible .card {
+  font-size: 95% !important;
+  width: 13.6em !important;
+}
+
+
+
 
 
 /* ============================================================
