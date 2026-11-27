@@ -1804,61 +1804,18 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
    Desktop-only layout, detail/media page, and desktop chrome.
    ============================================================ */
 
+
+
+
+
+
+
+
 /* ------------------------------------------------------------
-   4.1  Item detail / media page
+   4.1  Item detail / media page (Consolidated JF12 Layout)
    ------------------------------------------------------------ */
 
-/* Detail page layout – poster + content panels (desktop)
-   Hierarchy: Poster | Logo → Actions → Summary panel → Info panel */
-.layout-desktop .detailPageWrapperContainer {
-  margin-top: -58vh;
-}
-.layout-desktop .detailPagePrimaryContainer,
-.layout-desktop .detailPageContent {
-  padding-left: max(env(safe-area-inset-left), calc(18vw + 5.5%));
-  padding-right: 4%;
-}
-.layout-desktop .detailPagePrimaryContent {
-  width: min(48%, 620px);
-  max-width: 56ch;
-}
-.layout-desktop .detailPagePrimaryContainer {
-  display: block;
-  z-index: 2;
-  position: relative;
-  left: 0;
-  padding-top: 1.5vh;
-}
-.layout-desktop .detailPageSecondaryContainer {
-  margin: 0 !important;
-  padding-bottom: 2em !important;
-  padding-left: max(env(safe-area-inset-left), calc(18vw + 5.5%)) !important;
-}
-.layout-desktop .itemDetailsGroup {
-  margin-top: 0.85em;
-  padding: 1em 1.15em 1.05em !important;
-  background: rgba(var(--darkest), 0.55);
-  border: 1px solid rgba(var(--white), 0.12);
-  border-radius: var(--rounding-large);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  width: fit-content;
-  max-width: 36em;
-}
-
-/* Full-bleed cinematic backdrop */
-.layout-desktop .itemBackdrop {
-  background-attachment: scroll;
-  background-position: center 22%;
-  background-image: none !important;
-  background-size: cover;
-  height: 86vh;
-  min-height: 460px;
-  position: relative;
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
-}
+/* ---------- 1. Page Containers & Backdrop ---------- */
 .layout-desktop .backgroundContainer {
   background-size: cover !important;
   position: fixed;
@@ -1869,249 +1826,356 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   left: 0;
 }
 
-/* Poster back in the UI */
-.layout-desktop .detailImageContainer .card {
+.layout-desktop #itemDetailPage .itemBackdrop {
+  background-attachment: scroll;
+  background-position: center 22%;
+  background-image: none !important;
+  background-size: cover;
+  height: 18vh !important;
+  min-height: 40px !important;
+  max-height: 0px !important;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+.layout-desktop #itemDetailPage .itemBackdrop::after {
+  background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.5) 100%) !important;
+}
+
+.layout-desktop #itemDetailPage .detailPageWrapperContainer {
+  max-width: 1520px !important;
+  margin-top: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 4% !important;
+  padding-right: 4% !important;
+  position: relative !important;
+}
+
+.layout-desktop #itemDetailPage .detailPageContent {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContainer {
+  display: grid !important;
+  /* Column 1 = Poster (20% of viewport, min 220px, max 320px) | Column 2 = Right info */
+  grid-template-columns: clamp(220px, 20vw, 320px) minmax(0, 1fr) !important;
+  gap: 1.5rem 3rem !important;
+  align-items: start !important;
+  padding-top: 1.5rem !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-bottom: 2rem !important;
+  position: relative !important;
+  z-index: 2;
+}
+
+.layout-desktop #itemDetailPage .detailPageSecondaryContainer {
+  max-width: 1520px !important;
+  margin: 0 auto !important;
+  padding-left: 4% !important;
+  padding-right: 4% !important;
+  padding-bottom: 2em !important;
+}
+
+/* ---------- 2. Series / Movie Title Logo ---------- */
+.layout-desktop #itemDetailPage .detailLogo {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  margin: 0 auto 2rem auto !important;
+  height: 16vh;
+  max-height: 140px;
+  width: min(34vw, 440px);
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 10 !important;
+}
+
+/* ---------- 3. Poster (Left Column) ---------- */
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile {
+  grid-column: 1 !important;
+  grid-row: 1 / span 4 !important; /* Spans down alongside the right-hand info */
+  justify-self: stretch !important;
+  margin: 0 !important;
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 5 !important;
+}
+
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
+.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
   display: block !important;
-  position: absolute;
-  top: 12%;
-  left: 4.5%;
-  width: 17vw;
-  max-width: 260px;
-  min-width: 150px;
-  z-index: 3;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important; /* Fills Column 1 cleanly at any screen size */
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 2 / 3 !important;
   border-radius: var(--rounding-large) !important;
   overflow: hidden;
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.5),
     0 0 0 1px rgba(var(--white), 0.08);
 }
-.layout-desktop .detailImageContainer .card .cardImageContainer,
-.layout-desktop .detailImageContainer .card .cardContent {
+
+.layout-desktop #itemDetailPage .detailImageContainer .card .cardImageContainer,
+.layout-desktop #itemDetailPage .detailImageContainer .card .cardContent {
   border-radius: var(--rounding-large) !important;
 }
-.layout-desktop .itemTags {
-  display: none;
+
+/* ---------- 4. Right Info Column (Ribbon, Summary, Metadata, Tracks) ---------- */
+.layout-desktop #itemDetailPage .detailRibbon {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  position: relative !important;
 }
+
+.layout-desktop #itemDetailPage .detailPagePrimaryContent,
+.layout-desktop #itemDetailPage .detailSection {
+  display: contents !important;
+}
+
+/* Title & hidden redundant metadata */
+.layout-desktop .itemTags,
 .layout-desktop .itemName.originalTitle {
   display: none;
 }
-.layout-desktop .detailSectionContent {
-  padding: 0.85em 1.1em 1em !important;
-  margin-top: 0.35em;
-  background: rgba(var(--darkest), 0.52);
-  border: 1px solid rgba(var(--white), 0.12);
-  border-radius: var(--rounding-large);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  max-width: 36em;
-}
 
-/* ---------- Elements ---------- */
-
-/* Detail logo – sits above content column (right of poster) */
-.layout-desktop .detailLogo {
-  left: max(env(safe-area-inset-left), calc(18vw + 5.5%));
-  right: auto;
-  top: 10vh;
-  background-position: left center;
-  background-size: contain;
-  height: 16vh;
-  max-height: 140px;
-  width: min(34vw, 440px);
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
-}
-.detailLogo {
-  position: absolute;
-  z-index: 4;
-}
-
-/* Folder icon visibility */
-.layout-desktop .cardImageIcon .material-icons.folder {
-  display: block !important;
-}
-
-/* Keep writers / studios visible (info panel) */
-.detailsGroupItem.writersGroup,
-.detailsGroupItem.studiosGroup {
-  display: flex;
-}
-
-/* Title weight */
 .layout-desktop .itemName,
 .layout-mobile .itemName {
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-/* Labels via title; keep play icon, hide only decorative secondary icons */
-.layout-desktop .btnShuffle,
-.layout-desktop .listViewUserDataButtons {
-  display: none;
-}
-.layout-desktop .material-icons.detailButton-icon.check,
-.layout-desktop .material-icons.detailButton-icon.favorite,
-.layout-desktop .material-icons.detailButton-icon.more_vert,
-.layout-desktop .material-icons.detailButton-icon.replay,
-.layout-desktop .material-icons.detailButton-icon.theaters {
-  display: none;
-}
-.layout-desktop .btnMoreCommands::after,
-.layout-desktop .btnPlay::after,
-.layout-desktop .btnPlayTrailer::after,
-.layout-desktop .btnPlaystate::after,
-.layout-desktop .btnReplay::after,
-.layout-desktop .btnUserRating::after,
-.layout-desktop .btntheaters::after {
-  content: attr(title);
-}
-
-/* Tighter title block */
 .layout-desktop .itemName.parentNameLast {
   height: auto;
   min-height: 2.2em;
   margin-bottom: 0.35em !important;
 }
+
 .layout-desktop h1.parentName {
   margin: 0.35em 0 0.15em !important;
   padding-bottom: 0.25em;
   height: auto;
 }
+
 .layout-desktop #itemDetailPage .parentName .button-link {
   height: auto;
   width: auto;
   max-width: 90%;
 }
+
 .nameContainer .itemName.infoText.parentNameLast > bdi {
   position: relative;
   top: 0;
 }
 
-/* Action row */
-.layout-desktop .detailPagePrimaryContainer .mainDetailButtons {
+/* Summary / Overview Glass Panel (Grid Row 2) */
+.layout-desktop #itemDetailPage .detailSectionContent {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 44rem !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 3.65rem 1.35em 1.25em !important;
+  background: rgba(var(--darkest), 0.52);
+  border: 1px solid rgba(var(--white), 0.12);
+  border-radius: var(--rounding-large);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Studio / Genres / Directors Glass Panel (Grid Row 3) */
+.layout-desktop #itemDetailPage .itemDetailsGroup {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 44rem !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 1.1em 1.35em !important;
+  background: rgba(var(--darkest), 0.55);
+  border: 1px solid rgba(var(--white), 0.12);
+  border-radius: var(--rounding-large);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+}
+
+.detailsGroupItem.writersGroup,
+.detailsGroupItem.studiosGroup {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem 0.7rem;
-  margin: 0.9em 0 0.85em;
 }
 
-/* ---- Primary Play / Resume: animated, consistent with SpectraFin tactile language ---- */
-@keyframes spectra-play-pulse {
-  0%, 100% {
-    box-shadow:
-      0 4px 18px rgba(var(--accent), 0.22),
-      0 0 24px rgba(var(--accent), 0.12);
-  }
-  50% {
-    box-shadow:
-      0 6px 26px rgba(var(--accent), 0.38),
-      0 0 36px rgba(var(--accent), 0.22);
-  }
+/* Video / Audio / Subtitles Track Glass Panel on Movies (Grid Row 4) */
+.layout-desktop #itemDetailPage .trackSelections:not(:has(.selectContainer:not(.hide))) {
+  display: none !important;
 }
 
-.layout-desktop .btnPlay {
-  background: rgba(var(--white), 0.92) !important;
-  color: rgb(var(--darkest)) !important;
-  margin-right: 0.25rem !important;
-  border-radius: calc(var(--rounding) + 4px) !important;
-  padding: 0.6em 1.35em 0.6em 1.15em !important;
-  font-weight: 700;
-  border: 1px solid rgba(var(--white), 0.35) !important;
-  box-shadow:
-    0 4px 18px rgba(var(--accent), 0.22),
-    0 0 24px rgba(var(--accent), 0.12);
-  animation: spectra-play-pulse 3.2s ease-in-out infinite;
-  transition:
-    background 0.22s ease,
-    color 0.22s ease,
-    transform 0.18s cubic-bezier(0.34, 1.4, 0.64, 1),
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
-}
-.layout-desktop .btnPlay:hover {
-  background: rgb(var(--accent)) !important;
-  color: rgb(var(--darkest)) !important;
-  border-color: rgba(var(--accent), 0.9) !important;
-  transform: translateY(-2px) scale(1.04);
-  animation: none;
-  box-shadow:
-    0 8px 28px rgba(var(--accent), 0.4),
-    0 0 32px rgba(var(--accent), 0.25);
-}
-.layout-desktop .btnPlay:active {
-  transform: translateY(0) scale(0.94) !important;
-  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-  box-shadow:
-    0 2px 12px rgba(var(--accent), 0.28),
-    0 0 16px rgba(var(--accent), 0.14) !important;
-}
-.layout-desktop .detailPagePrimaryContainer .mainDetailButtons .btnPlay::after {
-  content: attr(title);
-  margin: 0 0 0 0.4em;
-  color: inherit;
-  font-weight: 700;
-}
-.layout-desktop .material-icons.detailButton-icon.play_arrow {
-  color: inherit;
-  display: inline-block !important;
-  font-size: 1.2em;
-  vertical-align: -0.12em;
-  transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-.layout-desktop .btnPlay:hover .material-icons.detailButton-icon.play_arrow {
-  transform: scale(1.12);
+/* Plain text when there is only 1 option (disabled select — no box) */
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
+  width: auto !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: rgba(var(--white), 0.95) !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  cursor: default !important;
 }
 
-/* Secondary actions – same language as homeLibraryButton (matte + accent glow) */
-.layout-desktop #itemDetailPage .btnPlayTrailer,
-.layout-desktop #itemDetailPage .btnPlaystate,
-.layout-desktop #itemDetailPage .btnUserRating,
-.layout-desktop #itemDetailPage .btnMoreCommands,
-.layout-desktop #itemDetailPage .btnReplay {
-  background: rgba(var(--white), 0.28) !important;
+/* Glass pill box ONLY when there is an interactive dropdown */
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
+  width: 100% !important;
+  max-width: 26rem !important;
+  background: rgba(var(--white), 0.08) !important;
   color: rgba(var(--white), 0.95) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
-  border-radius: var(--rounding) !important;
-  padding: 0.52em 1.05em !important;
-  font-weight: 600;
-  box-shadow:
-    0 4px 14px rgba(var(--accent), 0.12),
-    0 0 18px rgba(var(--accent), 0.06);
-  transition: all 0.22s ease;
-}
-.layout-desktop #itemDetailPage .btnPlayTrailer:hover,
-.layout-desktop #itemDetailPage .btnPlaystate:hover,
-.layout-desktop #itemDetailPage .btnUserRating:hover,
-.layout-desktop #itemDetailPage .btnMoreCommands:hover,
-.layout-desktop #itemDetailPage .btnReplay:hover {
-  background: rgba(var(--accent), 0.42) !important;
-  border-color: rgba(var(--accent), 0.4) !important;
-  color: rgb(var(--white)) !important;
-  transform: translateY(-2px);
-  box-shadow:
-    0 6px 18px rgba(var(--accent), 0.28),
-    0 0 22px rgba(var(--accent), 0.14);
-}
-.layout-desktop #itemDetailPage .btnPlayTrailer:active,
-.layout-desktop #itemDetailPage .btnPlaystate:active,
-.layout-desktop #itemDetailPage .btnUserRating:active,
-.layout-desktop #itemDetailPage .btnMoreCommands:active,
-.layout-desktop #itemDetailPage .btnReplay:active {
-  transform: translateY(0) scale(0.94) !important;
-  transition: transform 0.1s ease !important;
+  border-radius: var(--rounding-alt) !important;
+  padding: 0.35em 0.75em !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease, border-color 0.2s ease !important;
 }
 
-.layout-desktop .mainAnimatedPages .paging {
-  margin-right: 1em !important;
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):hover,
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):focus {
+  background: rgba(var(--accent), 0.22) !important;
+  border-color: rgba(var(--accent), 0.55) !important;
 }
-.layout-desktop div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
-  margin: 0;
-  padding-bottom: 0.2em;
-  padding-top: 1em;
+
+
+
+
+.layout-desktop #itemDetailPage .trackSelections {
+  grid-column: 2 !important;
+  grid-row: 4 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 44rem !important;
+  margin: 0 !important;
+  padding: 1.1em 1.35em !important;
+  background: rgba(var(--darkest), 0.55) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  border-radius: var(--rounding-large) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.65rem !important;
+  position: relative !important;
 }
-.layout-desktop .listViewUserDataButtons {
-  display: none;
+
+.layout-desktop #itemDetailPage .trackSelections > *:nth-child(n+3) {
+  visibility: visible !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections .selectAudioContainer,
+.layout-desktop #itemDetailPage .trackSelections .selectSubtitlesContainer,
+.layout-desktop #itemDetailPage .trackSelections .selectContainer {
+  position: static !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections > *:nth-child(n+3) {
+  visibility: visible !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections .selectAudioContainer,
+.layout-desktop #itemDetailPage .trackSelections .selectSubtitlesContainer,
+.layout-desktop #itemDetailPage .trackSelections .selectContainer {
+  position: static !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* Hide floating select chevron icon & apply dark color-scheme to native <select> */
+.layout-desktop #itemDetailPage .trackSelections .selectContainer .material-icons,
+.layout-desktop #itemDetailPage .trackSelections .selectContainer > span:not(.selectLabel) {
+  display: none !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
+  color-scheme: dark !important;
+  accent-color: rgb(var(--accent)) !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections select.emby-select option {
+  background-color: #161d1a !important;
+  color: #e6e6e6 !important;
+}
+
+
+
+
+
+/* ---------- 5. Ratings & Media Info Row ---------- */
+.layout-desktop #itemDetailPage .itemMiscInfo-primary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem !important;
+  width: max-content !important;
+  position: relative !important;
+  top: 110px !important;
+  left: 24px !important;
+  margin: 0 0 0.9rem 0 !important;
+}
+
+.layout-desktop #itemDetailPage .itemMiscInfo-primary .mediaInfoItem {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  background: rgba(var(--accent), 0.22) !important;
+  border: 1.5px solid rgba(var(--accent), 0.65) !important;
+  border-radius: 6px !important;
+  padding: 0.15rem 0.5rem !important;
+  line-height: 1.2 !important;
+}
+
+.layout-desktop #itemDetailPage .itemMiscInfo-primary .starRatingContainer {
+  align-items: center !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+.layout-desktop #itemDetailPage .itemMiscInfo-primary .starIcon {
+  color: #f5c518 !important;
+  font-size: 1.4rem !important;
 }
 
 /* Wide screens: keep poster proportional */
@@ -2129,6 +2193,147 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
     left: max(env(safe-area-inset-left), calc(14vw + 5%));
   }
 }
+
+/* Jellyfin Enhanced plugin buttons (Row 2) */
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  order: 10 !important;
+  position: relative !important;
+  top: 102px !important;
+  left: 250px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 0.65rem !important;
+  font-size: 0.85rem !important;
+  border-radius: 8px !important;
+}
+
+/* Hide redundant / duplicate buttons */
+.layout-desktop .btnShuffle,
+.layout-desktop .listViewUserDataButtons,
+.layout-desktop #itemDetailPage .mainDetailButtons > button:first-child:not(.btnPlay):not(.btnResume),
+.layout-desktop #itemDetailPage .mainDetailButtons .btnReplay,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayAll,
+.layout-desktop #itemDetailPage .mainDetailButtons [title*="Replay"],
+.layout-desktop #itemDetailPage .mainDetailButtons [title*="Restart"],
+.layout-desktop #itemDetailPage .mainDetailButtons [title*="Play All"] {
+  display: none !important;
+}
+
+/* Hide the extra ↺ Play button inside Row 2 without touching the real Play button */
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):has(.replay),
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):has(.play_arrow) {
+  display: none !important;
+}
+
+/* Register the ratings row as a CSS layout anchor */
+.layout-desktop #itemDetailPage .itemMiscInfo-primary {
+  anchor-name: --ratings-row;
+}
+
+/* Enhanced: Lock all Jellyfin Enhanced buttons to the vertical center & right edge of the ratings row */
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  position: fixed !important;
+  position-anchor: --ratings-row;
+  top: anchor(center) !important;
+  transform: translateY(-50%) !important;
+  left: calc(anchor(right) + 1rem) !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 0.5rem !important;
+  font-size: 0.85rem !important;
+  border-radius: 8px !important;
+  margin: 0 !important;
+  z-index: 10 !important;
+}
+
+/* Enhanced: Spread the horizontal row of Enhanced buttons (accounting for hidden 1st ↺ Play slot) */
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  left: calc(anchor(right) + 1.2rem) !important;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  left: calc(anchor(right) + 3.85rem) !important;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  left: calc(anchor(right) + 6.5rem) !important;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  left: calc(anchor(right) + 9.15rem) !important;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  left: calc(anchor(right) + 11.8rem) !important;
+}
+.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+  left: calc(anchor(right) + 14.45rem) !important;
+}
+
+
+/* 1. Register the Summary card itself as an anchor so "Ends at ..." locks directly to its top border */
+.layout-desktop #itemDetailPage .detailSectionContent {
+  anchor-name: --summary-card;
+}
+
+/* 2. Lock "Ends at ..." directly onto the top border of the Summary card (scales cleanly at all zoom levels) */
+.layout-desktop #itemDetailPage .itemMiscInfo-primary .endsAt {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  bottom: anchor(top) !important;
+  left: calc(anchor(left) + 1.45rem) !important;
+  top: auto !important;
+  right: auto !important;
+  transform: none !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  color: rgba(var(--darkest), 0.62) !important;
+  text-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none !important;
+  z-index: 30 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- 7. Section Headings & Paging ---------- */
+.layout-desktop .cardImageIcon .material-icons.folder {
+  display: block !important;
+}
+
+.layout-desktop .mainAnimatedPages .paging {
+  margin-right: 1em !important;
+}
+
+.layout-desktop div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
+  margin: 0;
+  padding-bottom: 0.2em;
+  padding-top: 1em;
+}
+
+
+
+
 
 /* ------------------------------------------------------------
    4.2  Cast, scenes, header sizing, aesthetics
@@ -2210,6 +2415,150 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop .cardImageIcon .material-icons.folder {
   display: block !important;
 }
+
+/* ---------- 6. Action Buttons (Play, Secondary & Jellyfin Enhanced) ---------- */
+.layout-desktop #itemDetailPage .mainDetailButtons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin: 0.9em 0 0.85em;
+  position: relative !important;
+}
+
+/* Uniform sizing & layout for standard detail buttons */
+.layout-desktop #itemDetailPage .mainDetailButtons .detailButton {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  height: 44px !important;
+  min-width: auto !important;
+  padding: 0 1.15rem !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  transition: transform 0.15s ease, background 0.15s ease !important;
+}
+
+.layout-desktop #itemDetailPage .mainDetailButtons .detailButton .material-icons {
+  display: inline-flex !important;
+  font-size: 1.15rem !important;
+}
+
+.layout-desktop .btnMoreCommands::after,
+.layout-desktop .btnPlay::after,
+.layout-desktop .btnPlayTrailer::after,
+.layout-desktop .btnPlaystate::after,
+.layout-desktop .btnReplay::after,
+.layout-desktop .btnUserRating::after,
+.layout-desktop .btntheaters::after {
+  content: attr(title);
+}
+
+/* Primary Play / Resume Button */
+@keyframes spectra-play-pulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 18px rgba(var(--accent), 0.22),
+      0 0 24px rgba(var(--accent), 0.12);
+  }
+  50% {
+    box-shadow:
+      0 6px 26px rgba(var(--accent), 0.38),
+      0 0 36px rgba(var(--accent), 0.22);
+  }
+}
+
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume {
+  order: 1 !important;
+  background: rgba(var(--accent), 0.9) !important;
+  color: rgb(var(--darkest)) !important;
+  padding: 0 1.6rem !important;
+  font-weight: 700;
+  border: 1px solid rgba(var(--white), 0.35) !important;
+  box-shadow:
+    0 4px 18px rgba(var(--accent), 0.22),
+    0 0 24px rgba(var(--accent), 0.12);
+  animation: spectra-play-pulse 3.2s ease-in-out infinite;
+}
+
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:hover,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume:hover {
+  background: rgb(var(--accent)) !important;
+  color: rgb(var(--darkest)) !important;
+  border-color: rgba(var(--accent), 0.9) !important;
+  transform: translateY(-2px) scale(1.04);
+  animation: none;
+  box-shadow:
+    0 8px 28px rgba(var(--accent), 0.4),
+    0 0 32px rgba(var(--accent), 0.25);
+}
+
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:active,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume:active {
+  transform: translateY(0) scale(0.94) !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+}
+
+.layout-desktop .btnPlay:hover .material-icons.detailButton-icon.play_arrow {
+  transform: scale(1.12);
+}
+
+/* Secondary Actions (Trailer, Watched, Favorite, More) */
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer { order: 2 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed  { order: 3 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 4 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
+
+.layout-desktop #itemDetailPage .btnPlayTrailer,
+.layout-desktop #itemDetailPage .btnPlaystate,
+.layout-desktop #itemDetailPage .btnUserRating,
+.layout-desktop #itemDetailPage .btnMoreCommands {
+  background: rgba(var(--white), 0.28) !important;
+  color: rgba(var(--white), 0.95) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  box-shadow:
+    0 4px 14px rgba(var(--accent), 0.12),
+    0 0 18px rgba(var(--accent), 0.06);
+}
+
+.layout-desktop #itemDetailPage .btnPlayTrailer:hover,
+.layout-desktop #itemDetailPage .btnPlaystate:hover,
+.layout-desktop #itemDetailPage .btnUserRating:hover,
+.layout-desktop #itemDetailPage .btnMoreCommands:hover {
+  background: rgba(var(--accent), 0.42) !important;
+  border-color: rgba(var(--accent), 0.4) !important;
+  color: rgb(var(--white)) !important;
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 18px rgba(var(--accent), 0.28),
+    0 0 22px rgba(var(--accent), 0.14);
+}
+
+.layout-desktop #itemDetailPage .btnPlayTrailer:active,
+.layout-desktop #itemDetailPage .btnPlaystate:active,
+.layout-desktop #itemDetailPage .btnUserRating:active,
+.layout-desktop #itemDetailPage .btnMoreCommands:active {
+  transform: translateY(0) scale(0.94) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* Line break after More (order 5) so Jellyfin Enhanced buttons stay on Row 2 */
+.layout-desktop #itemDetailPage .mainDetailButtons::after {
+  content: "" !important;
+  flex-basis: 100% !important;
+  width: 100% !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  order: 6 !important;
+}
+
 
 
 /* ------------------------------------------------------------
@@ -2374,295 +2723,5 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
    7. DEVELOPMENT
    ============================================================ */
 
-
-
-/* ============================================================
-   SPECTRAFIN – DETAIL PAGE LAYOUT TEST (Attempt 17 – JF12)
-   Fix: Seasons size = Cast size | Restore logo | Move poster down
-   ============================================================ */
-
-/* ---------- Page centering & kill old 4.1 Media Info Page conflicts ---------- */
-.layout-desktop #itemDetailPage .detailPageWrapperContainer {
-  margin-top: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 3.2rem !important;
-  padding-right: 3.2rem !important;
-  position: relative !important;
-}
-
-.layout-desktop #itemDetailPage .detailPagePrimaryContainer,
-.layout-desktop #itemDetailPage .detailPageContent {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-.layout-desktop #itemDetailPage .detailPageSecondaryContainer {
-  max-width: 1520px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 3.2rem !important;
-  padding-right: 0 !important;
-  margin-top: 0 !important;
-}
-
-/* ---------- Media Info Blocks ---------- */
-.layout-desktop #itemDetailPage .detailPagePrimaryContainer {
-  display: grid !important;
-  grid-template-columns: 360px minmax(0, 1fr) !important;
-  gap: 1.8rem 3.2rem !important;
-  align-items: start !important;
-  margin-bottom: 0 !important;
-  position: relative !important;
-  padding-top: 1.5rem !important;
-}
-
-/* ---------- Poster – position, size & styling ---------- */
-/* Force poster location */
-.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile {
-  grid-column: 1 !important;              /* Places poster in left column (column 1) */
-  
-  justify-self: center !important;        /* Horizontal alignment in column: start | center | end */
-  margin: 4rem !important;                   /* Outer spacing (Top Right Bottom Left). Try -3rem top to overlap backdrop */
-  position: relative !important;          /* Anchor for offsets and z-index */
-  top: -1.5rem !important;                      /* Fine vertical nudge (e.g., 15px or -20px) */
-  left: -9rem !important;                     /* Fine horizontal nudge (e.g., 10px or -10px) */
-  z-index: 5 !important;                  /* Keeps poster above backdrop layers */
-}
-
-/* Force poster size */
-.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
-.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
-.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
-  width: 380px !important;                /* Poster width (try 250px to 320px) */
-  max-width: 340px !important;            /* Prevents stretching wider */
-  height: auto !important;                /* Lets aspect-ratio below set height cleanly without stretching */
-  max-height: none !important;            /* Removes hardcoded height limits */
-  aspect-ratio: 2 / 3 !important;         /* Standard poster proportion (280x420). Use 2 / 3.2 for taller */
-}
-
-/* ---------- Right Info Column ---------- */
-.layout-desktop #itemDetailPage .detailRibbon {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  padding: 0 !important;
-  margin: 0 0 1rem 0 !important;
-  background: transparent !important;
-}
-
-.layout-desktop #itemDetailPage .detailPagePrimaryContent {
-  display: contents !important;
-}
-
-.layout-desktop #itemDetailPage .detailSection {
-  display: contents !important;
-}
-
-/* Summary */
-.layout-desktop #itemDetailPage .detailSectionContent {
-  grid-column: 2 !important;
-  grid-row: 2 !important;
-  margin: 0 0 1.2rem 0 !important;
-  min-width: 38em !important;
-}
-
-/* Studio / Genres */
-.layout-desktop #itemDetailPage .itemDetailsGroup {
-  grid-column: 2 !important;
-  grid-row: 3 !important;
-  margin: 0 !important;
-  min-width: 38em !important;
-}
-
-/* ---------- Seasons – match to Cast & Crew ---------- */
-.layout-desktop #itemDetailPage #listChildrenCollapsible {
-  grid-column: 1 / -1 !important;
-  grid-row: 4 !important;
-  width: 100% !important;
-  margin: 1rem 0 1rem 0 !important;
-  padding: 0 0 0 3.2rem !important;   /* ← moves it right to match Cast */
-}
-
-
-
-/* ---------- 4. Buttons ---------- */
-/* ---------- 4. Buttons ---------- */
-
-/* --- A. BUTTON ROW CONTAINER (Positioning, Alignment & Layout) --- */
-.layout-desktop #itemDetailPage .mainDetailButtons {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 0.75rem !important;
-  position: relative !important;
-}
-
-/* --- B. INDIVIDUAL BUTTON SIZING & SHAPE (Applies to Play, Trailer, Watched, etc.) --- */
-.layout-desktop #itemDetailPage .mainDetailButtons .detailButton {
-  display: inline-flex !important;        /* Aligns button icon and text label side-by-side */
-  flex-direction: row !important;         /* Icon + Text layout: row (horizontal) | column (icon stacked above text) */
-  align-items: center !important;         /* Centers icon and label vertically */
-  justify-content: center !important;     /* Centers icon and label horizontally */
-  gap: 0.45rem !important;                /* Space between the button icon and text label */
-
-  height: 44px !important;                /* Uniform button height (try 38px to 50px) */
-  min-width: auto !important;             /* Minimum width (set e.g. 110px for uniform button widths) */
-  padding: 0 1.15rem !important;          /* Left/Right inner padding around text */
-  margin: 0 !important;                   /* Removes Jellyfin's default uneven button margins */
-  border-radius: 10px !important;         /* Corner roundness (use 999px for full pill buttons) */
-  font-size: 0.95rem !important;          /* Button label text size */
-  font-weight: 600 !important;            /* Button label thickness */
-  transition: transform 0.15s ease, background 0.15s ease !important; /* Smooth hover animation */
-}
-
-/* Restore icons inside standard Jellyfin buttons (Trailer, Watched, Favorites, More) */
-.layout-desktop #itemDetailPage .mainDetailButtons .detailButton .material-icons {
-  display: inline-flex !important;        /* Unhides the icons hidden by your base theme */
-  font-size: 1.15rem !important;          /* Icon size next to button label */
-}
-
-/* --- C. PRIMARY PLAY / RESUME BUTTON HIGHLIGHT --- */
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnResume {
-  order: 1 !important;                    /* Keeps Play / Resume first in line (change 1–6 to reorder) */
-  padding: 0 1.6rem !important;           /* Makes Play button slightly wider than secondary buttons */
-  background: rgba(var(--accent), 0.9) !important;
-}
-
-/* --- D. BUTTON ORDERING (Change numbers 1–6 to rearrange button sequence) --- */
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer {
-  order: 2 !important;                    /* Trailer button position */
-}
-
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed {
-  order: 3 !important;                    /* Watched checkmark button position */
-}
-
-.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating {
-  order: 4 !important;                    /* Add to Favorites heart button position */
-}
-
-.layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands {
-  order: 5 !important;                    /* Three-dots "More" button position */
-}
-
-/* --- E. HIDE DUPLICATE ENHANCED PLAY & STYLE SMALLER ENHANCED ICONS --- */
-/* Hides the extra plain "Play" button added by Jellyfin Enhanced */
-.layout-desktop #itemDetailPage .mainDetailButtons > button:first-child:not(.btnPlay):not(.btnResume) {
-  display: none !important;
-}
-
-/* --- E. ENHANCED ICONS POSITION & SIZE CONTROLS --- */
-.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
-  order: 10 !important;                   /* Keeps Enhanced buttons on the second line */
-
-  /* NUDGE CONTROLS (Adjust these to move the entire Enhanced icon bar) */
-  position: relative !important;          /* Enables top/left nudging without breaking the top row */
-  top: 102px !important;                  /* Vertical nudge (moves icon row under the summary box) */
-  left: 250px !important;                   /* Horizontal nudge */
-
-  /* SIZE CONTROLS */
-  height: 34px !important;                /* Clean button height */
-  min-width: 34px !important;             /* Compact square icon size */
-  padding: 0 0.65rem !important;          /* Inner padding */
-  font-size: 0.85rem !important;          /* Icon size */
-  border-radius: 8px !important;          /* Corner roundness */
-}
-
-/* Forces a full-width invisible break after More (order: 5) so Enhanced icons NEVER jump to Row 1 */
-.layout-desktop #itemDetailPage .mainDetailButtons::after {
-  content: "" !important;
-  flex-basis: 100% !important;
-  width: 100% !important;
-  height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  order: 6 !important;
-}
-
-/* Hides ONLY the extra Jellyfin Enhanced Replay/Play-All button (keeps your green Play button safe) */
-.layout-desktop #itemDetailPage .mainDetailButtons .btnReplay,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayAll,
-.layout-desktop #itemDetailPage .mainDetailButtons [title*="Replay"],
-.layout-desktop #itemDetailPage .mainDetailButtons [title*="Restart"],
-.layout-desktop #itemDetailPage .mainDetailButtons [title*="Play All"] {
-  display: none !important;
-}
-
-
-
-
-/* ---------- 6. Restore the series title logo ---------- */
-.layout-desktop #itemDetailPage .detailLogo {
-  position: relative !important;
-  left: auto !important;
-  top: auto !important;
-  margin: 0 auto 2rem auto !important;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  z-index: 10 !important;
-}
-/* ---------- 7. Misc ---------- */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary {
-  margin-bottom: 0.9rem !important;
-  gap: 0.85rem !important;
-}
-
-/* Reduce the empty hero backdrop spacer at the top of #itemDetailPage */
-.layout-desktop #itemDetailPage .itemBackdrop {
-  height: 18vh !important;      /* Adjust between 12vh and 25vh to taste */
-  min-height: 40px !important;
-  max-height: 0px !important;
-}
-
-
-/* ---------- 8. Ratings ---------- */
-
-/* Placement */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary {
- gap: 0.75rem !important;                /* Space between Year, NL-16 badge, and Star rating */
-  width: max-content !important;          /* Prevents narrow columns from squeezing the horizontal row */
-  position: relative !important;          /* Enables top/left nudging without breaking surrounding elements */
-  top: 110px !important;                    /* Vertical nudge (use negative like -10px to move up, positive to move down) */
-  left: 20px !important;                   /* Horizontal nudge (use negative to move left, positive to move right) */
-  margin: 0 0 0.9rem 0 !important;        /* Outer margin: Top Right Bottom Left */
-}
-
-/* --- B. TEXT SIZE, COLOR & WEIGHT (2014 - 2020, Runtime, etc.) --- */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary .mediaInfoItem {
-  font-size: 1.05rem !important;          /* Text size (try 0.85rem to 1.15rem) */
-  font-weight: 600 !important;            /* Font thickness: 400 (normal), 600 (semi-bold), 700 (bold) */
-  color: rgba(255, 255, 255, 0.88) !important; /* Text brightness & color */
-  margin: 0 !important;                   /* Removes Jellyfin's default uneven right margins so 'gap' controls spacing */
-}
-
-/* Age rating badge */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
-  font-size: 0.85rem !important;          /* Badge text size */
-  font-weight: 700 !important;            /* Bold text inside badge */
-  color: #ffffff !important;              /* Badge text color */
-  background: rgba(var(--accent), 0.22) !important; /* Tinted background matching your theme accent */
-  border: 1.5px solid rgba(var(--accent), 0.65) !important; /* Crisp accent border around NL-16 */
-  border-radius: 6px !important;          /* Corner roundness of the rating box */
-  padding: 0.15rem 0.5rem !important;     /* Inner padding: Top/Bottom Left/Right */
-  line-height: 1.2 !important;            /* Keeps badge height compact */
-}
-
-/* Community Stars */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary .starRatingContainer {
-  align-items: center !important;
-  font-weight: 700 !important;            /* Rating number thickness */
-  color: #ffffff !important;              /* Rating number color */
-}
-
-.layout-desktop #itemDetailPage .itemMiscInfo-primary .starIcon {
-  color: #f5c518 !important;              /* IMDb-style gold star (or use rgba(var(--accent), 1) for theme green) */
-  font-size: 1.4rem !important;          /* Star icon size */
-}
 
 
