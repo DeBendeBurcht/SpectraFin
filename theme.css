@@ -989,6 +989,7 @@ a.overview-expand.emby-button {
   }
 }
 
+
 /* ---------- Dashboard & settings panels ---------- */
 .serverInfo.paperList {
   color: rgba(var(--accent), 0.8);
@@ -1812,18 +1813,15 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 
 /* ------------------------------------------------------------
-   4.1  Item detail / media page (Consolidated JF12 Layout)
+   4.1  Item detail / media page
    ------------------------------------------------------------ */
 
-/* ---------- 1. Page Containers & Backdrop ---------- */
+/* ---------- 1. Page Containers & Grid ---------- */
 .layout-desktop .backgroundContainer {
   background-size: cover !important;
   position: fixed;
+  inset: 0;
   opacity: 1;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
 }
 
 .layout-desktop #itemDetailPage .itemBackdrop {
@@ -1845,29 +1843,21 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 .layout-desktop #itemDetailPage .detailPageWrapperContainer {
   max-width: 1520px !important;
-  margin-top: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 4% !important;
-  padding-right: 4% !important;
+  margin: 0 auto !important;
+  padding: 0 4% !important;
   position: relative !important;
 }
 
 .layout-desktop #itemDetailPage .detailPageContent {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding: 0 !important;
 }
-
 
 .layout-desktop #itemDetailPage .detailPagePrimaryContainer {
   display: grid !important;
-  /* Column 1 = Poster (20% of viewport, min 220px, max 320px) | Column 2 = Right info */
   grid-template-columns: clamp(220px, 20vw, 320px) minmax(0, 1fr) !important;
   gap: 1.5rem 3rem !important;
   align-items: start !important;
   padding-top: 1.5rem !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
   margin-bottom: 2rem !important;
   position: relative !important;
   z-index: 2;
@@ -1876,17 +1866,13 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
   max-width: 1520px !important;
   margin: 0 auto !important;
-  padding-left: 4% !important;
-  padding-right: 4% !important;
-  padding-bottom: 2em !important;
+  padding: 0 4% 2em !important;
 }
 
-/* ---------- 2. Series / Movie Title Logo ---------- */
+/* ---------- 2. Title Logo ---------- */
 .layout-desktop #itemDetailPage .detailLogo {
   position: relative !important;
-  left: auto !important;
-  right: auto !important;
-  top: auto !important;
+  inset: auto !important;
   margin: 0 auto 2rem auto !important;
   height: 16vh;
   max-height: 140px;
@@ -1903,12 +1889,11 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 /* ---------- 3. Poster (Left Column) ---------- */
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile {
   grid-column: 1 !important;
-  grid-row: 1 / span 4 !important; /* Spans down alongside the right-hand info */
+  grid-row: 1 / span 4 !important;
   justify-self: stretch !important;
   margin: 0 !important;
   position: relative !important;
-  top: 0 !important;
-  left: 0 !important;
+  inset: 0 !important;
   width: 100% !important;
   z-index: 5 !important;
 }
@@ -1918,9 +1903,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
   display: block !important;
   position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  width: 100% !important; /* Fills Column 1 cleanly at any screen size */
+  inset: auto !important;
+  width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
   height: auto !important;
@@ -1928,9 +1912,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   aspect-ratio: 2 / 3 !important;
   border-radius: var(--rounding-large) !important;
   overflow: hidden;
-  box-shadow:
-    0 14px 40px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(var(--white), 0.08);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--white), 0.08);
 }
 
 .layout-desktop #itemDetailPage .detailImageContainer .card .cardImageContainer,
@@ -1938,7 +1920,9 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border-radius: var(--rounding-large) !important;
 }
 
-/* ---------- 4. Right Info Column (Ribbon, Summary, Metadata, Tracks) ---------- */
+/* ---------- 4. Right Info Column ---------- */
+
+/* ========== 4.1 Ribbon & Title ========== */
 .layout-desktop #itemDetailPage .detailRibbon {
   grid-column: 2 !important;
   grid-row: 1 !important;
@@ -1953,7 +1937,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   display: contents !important;
 }
 
-/* Title & hidden redundant metadata */
 .layout-desktop .itemTags,
 .layout-desktop .itemName.originalTitle {
   display: none;
@@ -1988,8 +1971,9 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   top: 0;
 }
 
-/* Summary / Overview Glass Panel (Grid Row 2) */
+/* ========== 4.2 Summary Box (Grid Row 2) ========== */
 .layout-desktop #itemDetailPage .detailSectionContent {
+  anchor-name: --summary-card;
   grid-column: 2 !important;
   grid-row: 2 !important;
   box-sizing: border-box !important;
@@ -2008,7 +1992,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   z-index: 1 !important;
 }
 
-/* Studio / Genres / Directors Glass Panel (Grid Row 3) */
+/* ========== 4.3 Details Box (Grid Row 3) ========== */
 .layout-desktop #itemDetailPage .itemDetailsGroup {
   grid-column: 2 !important;
   grid-row: 3 !important;
@@ -2031,114 +2015,12 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   display: flex;
 }
 
-/* Video / Audio / Subtitles Track Glass Panel on Movies (Grid Row 4) */
-.layout-desktop #itemDetailPage .trackSelections:not(:has(.selectContainer:not(.hide))) {
-  display: none !important;
-}
 
-/* Plain text when there is only 1 option (disabled select — no box) */
-.layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
-  width: auto !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  color: rgba(var(--white), 0.95) !important;
-  opacity: 1 !important;
-  font-weight: 500 !important;
-  appearance: none !important;
-  -webkit-appearance: none !important;
-  cursor: default !important;
-}
+/* ---------- 5. Ratings, Enhanced, Video Details & Typography ---------- */
 
-/* Glass pill box ONLY when there is an interactive dropdown */
-.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
-  width: 100% !important;
-  max-width: 26rem !important;
-  background: rgba(var(--white), 0.08) !important;
-  color: rgba(var(--white), 0.95) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-  border-radius: var(--rounding-alt) !important;
-  padding: 0.35em 0.75em !important;
-  font-weight: 500 !important;
-  cursor: pointer !important;
-  transition: background 0.2s ease, border-color 0.2s ease !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):hover,
-.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):focus {
-  background: rgba(var(--accent), 0.22) !important;
-  border-color: rgba(var(--accent), 0.55) !important;
-}
-
-
-
-
-.layout-desktop #itemDetailPage .trackSelections {
-  grid-column: 2 !important;
-  grid-row: 4 !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 44rem !important;
-  margin: 0 !important;
-  padding: 1.1em 1.35em !important;
-  background: rgba(var(--darkest), 0.55) !important;
-  border: 1px solid rgba(var(--white), 0.12) !important;
-  border-radius: var(--rounding-large) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
-  backdrop-filter: blur(12px) saturate(130%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 0.65rem !important;
-  position: relative !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections > *:nth-child(n+3) {
-  visibility: visible !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections .selectAudioContainer,
-.layout-desktop #itemDetailPage .trackSelections .selectSubtitlesContainer,
-.layout-desktop #itemDetailPage .trackSelections .selectContainer {
-  position: static !important;
-  width: 100% !important;
-  margin: 0 !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections > *:nth-child(n+3) {
-  visibility: visible !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections .selectAudioContainer,
-.layout-desktop #itemDetailPage .trackSelections .selectSubtitlesContainer,
-.layout-desktop #itemDetailPage .trackSelections .selectContainer {
-  position: static !important;
-  width: auto !important;
-  margin: 0 !important;
-}
-
-/* Hide floating select chevron icon & apply dark color-scheme to native <select> */
-.layout-desktop #itemDetailPage .trackSelections .selectContainer .material-icons,
-.layout-desktop #itemDetailPage .trackSelections .selectContainer > span:not(.selectLabel) {
-  display: none !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
-  color-scheme: dark !important;
-  accent-color: rgb(var(--accent)) !important;
-}
-
-.layout-desktop #itemDetailPage .trackSelections select.emby-select option {
-  background-color: #161d1a !important;
-  color: #e6e6e6 !important;
-}
-
-
-
-
-
-/* ---------- 5. Ratings & Media Info Row ---------- */
+/* ========== 5.1 Ratings & Ends At ========== */
 .layout-desktop #itemDetailPage .itemMiscInfo-primary {
+  anchor-name: --ratings-row;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem !important;
@@ -2178,36 +2060,36 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   font-size: 1.4rem !important;
 }
 
-/* Wide screens: keep poster proportional */
-@media (min-aspect-ratio: 2.1/1) {
-  .layout-desktop .detailImageContainer .card {
-    width: 14vw;
-    max-width: 230px;
-  }
-  .layout-desktop .detailPagePrimaryContainer,
-  .layout-desktop .detailPageContent,
-  .layout-desktop .detailPageSecondaryContainer {
-    padding-left: max(env(safe-area-inset-left), calc(14vw + 5%)) !important;
-  }
-  .layout-desktop .detailLogo {
-    left: max(env(safe-area-inset-left), calc(14vw + 5%));
-  }
+/* Lock "Ends at ..." onto the top-right border of the Summary card, balanced opposite the buttons */
+.layout-desktop #itemDetailPage .itemMiscInfo-primary .endsAt {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  bottom: calc(anchor(top) + 0.15rem) !important;
+  right: calc(anchor(right) + 1.25rem) !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  color: rgba(var(--darkest), 0.62) !important;
+  text-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none !important;
+  z-index: 30 !important;
 }
 
-/* Jellyfin Enhanced plugin buttons (Row 2) */
-.layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
-  order: 10 !important;
-  position: relative !important;
-  top: 102px !important;
-  left: 250px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  padding: 0 0.65rem !important;
-  font-size: 0.85rem !important;
-  border-radius: 8px !important;
-}
 
-/* Hide redundant / duplicate buttons */
+
+/* ========== 5.2 Jellyfin Enhanced Tweaks ========== */
+/* Hide redundant / duplicate buttons & extra ↺ Play button */
 .layout-desktop .btnShuffle,
 .layout-desktop .listViewUserDataButtons,
 .layout-desktop #itemDetailPage .mainDetailButtons > button:first-child:not(.btnPlay):not(.btnResume),
@@ -2215,22 +2097,13 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlayAll,
 .layout-desktop #itemDetailPage .mainDetailButtons [title*="Replay"],
 .layout-desktop #itemDetailPage .mainDetailButtons [title*="Restart"],
-.layout-desktop #itemDetailPage .mainDetailButtons [title*="Play All"] {
-  display: none !important;
-}
-
-/* Hide the extra ↺ Play button inside Row 2 without touching the real Play button */
+.layout-desktop #itemDetailPage .mainDetailButtons [title*="Play All"],
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):has(.replay),
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):has(.play_arrow) {
   display: none !important;
 }
 
-/* Register the ratings row as a CSS layout anchor */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary {
-  anchor-name: --ratings-row;
-}
-
-/* Enhanced: Lock all Jellyfin Enhanced buttons to the vertical center & right edge of the ratings row */
+/* Lock Jellyfin Enhanced buttons to the vertical center & right edge of the ratings row */
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
   position: fixed !important;
   position-anchor: --ratings-row;
@@ -2246,7 +2119,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   z-index: 10 !important;
 }
 
-/* Enhanced: Spread the horizontal row of Enhanced buttons (accounting for hidden 1st ↺ Play slot) */
+/* Spread the horizontal row of Enhanced buttons (accounting for hidden 1st ↺ Play slot) */
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
   left: calc(anchor(right) + 1.2rem) !important;
 }
@@ -2267,47 +2140,185 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 
 
-/* 1. Register the Summary card itself as an anchor so "Ends at ..." locks directly to its top border */
-.layout-desktop #itemDetailPage .detailSectionContent {
-  anchor-name: --summary-card;
+/* ========== 5.3 Video Details Box ========== */
+.layout-desktop #itemDetailPage .trackSelections:not(:has(.selectContainer:not(.hide))) {
+  display: none !important;
 }
 
-/* 2. Lock "Ends at ..." directly onto the top border of the Summary card (scales cleanly at all zoom levels) */
-.layout-desktop #itemDetailPage .itemMiscInfo-primary .endsAt {
-  position: fixed !important;
-  position-anchor: --summary-card;
-  bottom: anchor(top) !important;
-  left: calc(anchor(left) + 1.45rem) !important;
-  top: auto !important;
-  right: auto !important;
-  transform: none !important;
-  font-size: 1.5rem !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
-  line-height: 1 !important;
-  white-space: nowrap !important;
-  color: rgba(var(--darkest), 0.62) !important;
-  text-shadow: none !important;
+.layout-desktop #itemDetailPage .trackSelections {
+  grid-column: 2 !important;
+  grid-row: 4 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 44rem !important;
+  margin: 0 !important;
+  padding: 1.1em 1.35em !important;
+  background: rgba(var(--darkest), 0.55) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  border-radius: var(--rounding-large) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(12px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.65rem !important;
+  position: relative !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections > *:nth-child(n+3) {
+  visibility: visible !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections .selectAudioContainer,
+.layout-desktop #itemDetailPage .trackSelections .selectSubtitlesContainer,
+.layout-desktop #itemDetailPage .trackSelections .selectContainer {
+  position: static !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* Hide floating select chevron icon */
+.layout-desktop #itemDetailPage .trackSelections .selectContainer .material-icons,
+.layout-desktop #itemDetailPage .trackSelections .selectContainer > span:not(.selectLabel) {
+  display: none !important;
+}
+
+/* Plain text when there is only 1 option (disabled select — no box) */
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
+  width: auto !important;
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  pointer-events: none !important;
-  z-index: 30 !important;
+  color: rgba(var(--white), 0.95) !important;
+  opacity: 1 !important;
+  font-weight: 500 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  cursor: default !important;
+}
+
+/* Glass pill box ONLY when there is an interactive dropdown */
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
+  width: 100% !important;
+  max-width: 26rem !important;
+  color-scheme: dark !important;
+  accent-color: rgb(var(--accent)) !important;
+  background: rgba(var(--white), 0.08) !important;
+  color: rgba(var(--white), 0.95) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  border-radius: var(--rounding-alt) !important;
+  padding: 0.35em 0.75em !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):hover,
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):focus {
+  background: rgba(var(--accent), 0.22) !important;
+  border-color: rgba(var(--accent), 0.55) !important;
+}
+
+.layout-desktop #itemDetailPage .trackSelections select.emby-select option {
+  background-color: #161d1a !important;
+  color: #e6e6e6 !important;
 }
 
 
 
+/* ========== 5.4 Unified 4-Style Typography Across Summary, Details & Tracks ========== */
+/* 1. Quote / Tagline */
+.layout-desktop #itemDetailPage .detailSectionContent .tagline {
+  position: relative !important;
+  font-size: 1.42rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.001em !important;
+  line-height: 1.14 !important;
+  display: inline-block !important;
+  transform: scaleY(1.12) scaleX(0.97) !important;
+  transform-origin: left center !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.9rem !important;
+  padding-left: 0.9rem !important;
+  border-left: none !important;
+  background: linear-gradient(
+    95deg,
+    color-mix(in srgb, rgb(var(--accent)) 62%, #ffffff) 0%,
+    rgba(255, 255, 255, 0.98) 58%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  opacity: 1 !important;
+}
 
+.layout-desktop #itemDetailPage .detailSectionContent .tagline::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0.12em !important;
+  bottom: 0.12em !important;
+  width: 3px !important;
+  border-radius: 999px !important;
+  background: rgb(var(--accent)) !important;
+  box-shadow: 0 0 16px rgba(var(--accent), 0.55) !important;
+}
 
+/* 2. Summary Overview Paragraph */
+.layout-desktop #itemDetailPage .detailSectionContent .detail-clamp-text,
+.layout-desktop #itemDetailPage .detailSectionContent .overview {
+  color: rgba(var(--white), 0.78) !important;
+  font-size: 1.12rem !important;
+  font-weight: 430 !important;
+  letter-spacing: 0.012em !important;
+  line-height: 1.62 !important;
+  max-width: 58ch !important;
+  opacity: 1 !important;
+}
 
+.layout-desktop #itemDetailPage .detailSectionContent a.overview-expand {
+  font-size: 1.26rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: rgba(var(--white), 0.8) !important;
+  transition: color 0.15s ease !important;
+}
 
+.layout-desktop #itemDetailPage .detailSectionContent a.overview-expand:hover {
+  color: rgb(var(--accent)) !important;
+}
 
+/* 3. Category Labels */
+.layout-desktop #itemDetailPage .itemDetailsGroup .detailsGroupItemLabel,
+.layout-desktop #itemDetailPage .itemDetailsGroup .label,
+.layout-desktop #itemDetailPage .trackSelections .selectLabel {
+  display: inline-block !important;
+  min-width: 6.4em !important;
+  width: 6.4em !important;
+  flex-shrink: 0 !important;
+  padding-top: 0.03rem !important;
+  font-size: 0.96rem !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0.02em !important;
+  color: color-mix(in srgb, rgb(var(--accent)) 18%, rgba(var(--white), 0.62)) !important;
+  opacity: 1 !important;
+  margin: 0 !important;
+}
 
-
-
+/* 4. Category Values */
+.layout-desktop #itemDetailPage .itemDetailsGroup .detailsGroupItemValue,
+.layout-desktop #itemDetailPage .itemDetailsGroup .content,
+.layout-desktop #itemDetailPage .itemDetailsGroup .content a,
+.layout-desktop #itemDetailPage .itemDetailsGroup a.button-link,
+.layout-desktop #itemDetailPage .itemDetailsGroup .detailsGroupItem > :not(.label),
+.layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
+  font-size: 1.0rem !important;
+  font-weight: 560 !important;
+  letter-spacing: 0.012em !important;
+  color: rgba(var(--white), 0.9) !important;
+  opacity: 1 !important;
+}
 
 
 
@@ -2458,61 +2469,132 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   content: attr(title);
 }
 
-/* Primary Play / Resume Button */
+/* Primary Play / Resume Button — luminous gradient + periodic cinematic sheen */
 @keyframes spectra-play-pulse {
   0%, 100% {
     box-shadow:
-      0 4px 18px rgba(var(--accent), 0.22),
-      0 0 24px rgba(var(--accent), 0.12);
+      0 6px 20px rgba(var(--accent), 0.28),
+      0 0 26px rgba(var(--accent), 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
   50% {
     box-shadow:
-      0 6px 26px rgba(var(--accent), 0.38),
-      0 0 36px rgba(var(--accent), 0.22);
+      0 8px 28px rgba(var(--accent), 0.46),
+      0 0 38px rgba(var(--accent), 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+
+@keyframes spectra-play-sheen {
+  0%, 72% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
   }
 }
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
 .layout-desktop #itemDetailPage .mainDetailButtons .btnResume {
   order: 1 !important;
-  background: rgba(var(--accent), 0.9) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, rgb(var(--accent)) 84%, #ffffff) 0%,
+    rgb(var(--accent)) 100%
+  ) !important;
   color: rgb(var(--darkest)) !important;
-  padding: 0 1.6rem !important;
-  font-weight: 700;
-  border: 1px solid rgba(var(--white), 0.35) !important;
-  box-shadow:
-    0 4px 18px rgba(var(--accent), 0.22),
-    0 0 24px rgba(var(--accent), 0.12);
-  animation: spectra-play-pulse 3.2s ease-in-out infinite;
+  padding: 0 1.85rem !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  animation: spectra-play-pulse 3.6s ease-in-out infinite;
+}
+
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay::before,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 45% !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  animation: spectra-play-sheen 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
 }
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:hover,
 .layout-desktop #itemDetailPage .mainDetailButtons .btnResume:hover {
-  background: rgb(var(--accent)) !important;
+  background: color-mix(in srgb, rgb(var(--accent)) 88%, #ffffff) !important;
   color: rgb(var(--darkest)) !important;
-  border-color: rgba(var(--accent), 0.9) !important;
-  transform: translateY(-2px) scale(1.04);
-  animation: none;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  transform: translateY(-2px) scale(1.04) !important;
+  animation: none !important;
   box-shadow:
-    0 8px 28px rgba(var(--accent), 0.4),
-    0 0 32px rgba(var(--accent), 0.25);
+    0 10px 30px rgba(var(--accent), 0.48),
+    0 0 36px rgba(var(--accent), 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+}
+
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:hover::before,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume:hover::before {
+  animation: none !important;
+  opacity: 0 !important;
 }
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:active,
 .layout-desktop #itemDetailPage .mainDetailButtons .btnResume:active {
-  transform: translateY(0) scale(0.94) !important;
-  transition: transform 0.1s ease, box-shadow 0.1s ease !important;
+  transform: translateY(0) scale(0.95) !important;
+  transition: transform 0.1s ease !important;
 }
 
-.layout-desktop .btnPlay:hover .material-icons.detailButton-icon.play_arrow {
-  transform: scale(1.12);
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay .material-icons,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume .material-icons {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), font-variation-settings 0.2s ease !important;
 }
 
-/* Secondary Actions (Trailer, Watched, Favorite, More) */
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume {
+  order: 1 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  min-width: 7.6rem !important;
+  padding: 0 1.9rem !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, rgb(var(--accent)) 84%, #ffffff) 0%,
+    rgb(var(--accent)) 100%
+  ) !important;
+  color: rgb(var(--darkest)) !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  animation: spectra-play-pulse 3.6s ease-in-out infinite;
+}
+
+
+/* Secondary Actions (Trailer, Favorite, Watched, More) */
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer { order: 2 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 3 !important; }
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
-.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed  { order: 3 !important; }
-.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 4 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
 .layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
 
 .layout-desktop #itemDetailPage .btnPlayTrailer,
@@ -2558,6 +2640,118 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0 !important;
   order: 6 !important;
 }
+
+/* Anchor button row cleanly above the top-left of the Summary card */
+.layout-desktop #itemDetailPage .mainDetailButtons {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  bottom: calc(anchor(top) + 0.55rem) !important;
+  left: anchor(left) !important;
+  top: auto !important;
+  right: auto !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  width: max-content !important;
+  gap: 0.65rem !important;
+  margin: 0 !important;
+  z-index: 15 !important;
+}
+
+
+/* Slightly taller 48px buttons + larger text to fill the top shelf naturally */
+.layout-desktop #itemDetailPage .mainDetailButtons .detailButton {
+  height: 48px !important;
+  border-radius: var(--rounding-large) !important;
+  font-size: 1.12rem !important;
+  gap: 0.55rem !important;
+}
+
+/* Larger, bolder icons inside both the pills and the 48x48 circles */
+.layout-desktop #itemDetailPage .mainDetailButtons .detailButton .material-icons {
+  display: inline-flex !important;
+  font-size: 1.45rem !important;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 420,
+    'GRAD' 100,
+    'opsz' 30 !important;
+}
+
+
+/* Make secondary buttons crisp 48px icon circles next to Play */
+.layout-desktop #itemDetailPage .btnPlayTrailer,
+.layout-desktop #itemDetailPage .btnPlaystate,
+.layout-desktop #itemDetailPage .btnUserRating,
+.layout-desktop #itemDetailPage .btnMoreCommands {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(var(--white), 0.22) !important;
+  color: rgba(var(--white), 0.95) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  box-shadow:
+    0 4px 14px rgba(var(--accent), 0.12),
+    0 0 18px rgba(var(--accent), 0.06);
+}
+
+
+/* Keep text labels on Play / Resume AND Trailer */
+.layout-desktop .btnPlay::after,
+.layout-desktop .btnPlayTrailer::after {
+  content: attr(title) !important;
+}
+
+.layout-desktop .btnMoreCommands::after,
+.layout-desktop .btnPlaystate::after,
+.layout-desktop .btnReplay::after,
+.layout-desktop .btnUserRating::after,
+.layout-desktop .btntheaters::after {
+  content: none !important;
+}
+
+/* Order: Play (1) -> Trailer (2) -> Favorite (3) -> Watched (4) -> More (5) */
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlay,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnResume     { order: 1 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayTrailer { order: 2 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnUserRating  { order: 3 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlaystate,
+.layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
+.layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
+
+/* Trailer pill styling (matches Play's 24px radius & 48px height in soft glass) */
+.layout-desktop #itemDetailPage .btnPlayTrailer {
+  width: auto !important;
+  min-width: auto !important;
+  height: 48px !important;
+  padding: 0 1.25rem !important;
+  border-radius: var(--rounding-large) !important;
+  background: rgba(var(--white), 0.24) !important;
+  color: rgba(var(--white), 0.95) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+}
+
+/* True 48x48 circles for Favorite, Watched, and More */
+.layout-desktop #itemDetailPage .btnPlaystate,
+.layout-desktop #itemDetailPage .btnUserRating,
+.layout-desktop #itemDetailPage .btnMoreCommands {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(var(--white), 0.22) !important;
+  color: rgba(var(--white), 0.95) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  box-shadow:
+    0 4px 14px rgba(var(--accent), 0.12),
+    0 0 18px rgba(var(--accent), 0.06);
+}
+
+
+
 
 
 
