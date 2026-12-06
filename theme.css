@@ -20,17 +20,18 @@
       4.4  Seasons
       4.5  Music Album & Artist Page + Party Lyrics
    5. MOBILE SPECIFIC
-      5.0  Global mobile safety (kill desktop anchors)
-      5.1  Modern AppBar / Toolbar / Library controls
+      5.0  Global safety (kill desktop anchors)
+      5.1  AppBar / Toolbar / Library controls
       5.2  Cards, progress, overlays, home buttons
-      5.3  Item detail page (stacked glass + sheen/pulse)
+      5.3  Item detail (hero backdrop + stacked glass + sheen)
       5.4  Music album pages
-      5.5  Secondary content, cast, search, prefs
-      5.6  Now-playing bar
-      5.7  Party background = lyrics only
-      5.8  Dialogs, menus, chips, forms
-      5.9  Alphabet index + section titles
-      5.10 Shared list / image media queries
+      5.5  Episodes, seasons, cast, secondary
+      5.6  Search, prefs, forms, dialogs, chips
+      5.7  Now-playing bar
+      5.8  Party background = lyrics only
+      5.9  Alphabet index + tabs
+      5.10 Media-query fallback for critical visuals
+      5.11 Shared list / image media queries
    6. TV SPECIFIC
    7. DEVELOPMENT
    ============================================================ */
@@ -3551,20 +3552,24 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 /* ============================================================
    5. MOBILE SPECIFIC
    ------------------------------------------------------------
-   Full visual + interactive parity with the desktop Spectrafin
-   theme for Jellyfin 12 Modern (MUI) on phones / small tablets.
+   Aggressive full-parity port of Spectrafin for Jellyfin 12
+   Modern layout on phones / small tablets.
 
-   Philosophy
-   - Same glass, accent, sheen, pulse, glints and typography.
-   - Layout is a thoughtful mobile stack (no fixed anchors).
-   - Every control is themed – nothing left as stock Material.
-   - Fun touches (sheen, pulse, hover glints, scale feedback)
-     are present and tuned for touch.
+   Strategy
+   - Dual targeting: .layout-mobile AND @media (max-width: 850px)
+     so styles win even if the layout class is missing / different.
+   - Broader button selectors so stock white Play pills become
+     accent glass with sheen + pulse.
+   - Hero backdrop treatment for mobile detail pages (poster is
+     often hidden via .hide-mobile; image lives in the backdrop).
+   - Every surface themed: cards, lists, chips, dialogs, forms,
+     alphabet index, now-playing, search, prefs.
+   - Fun touches kept and extended (sheen, pulse, glints, scale).
    ============================================================ */
 
 
 /* ------------------------------------------------------------
-   5.0  Global mobile safety – neutralise desktop-only positioning
+   5.0  Global safety – kill desktop-only fixed / anchor layout
    ------------------------------------------------------------ */
 .layout-mobile #itemDetailPage .detailLogo,
 .layout-mobile #itemDetailPage .mainDetailButtons,
@@ -3573,7 +3578,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-mobile #itemDetailPage .itemDetailsGroup,
 .layout-mobile #itemDetailPage .trackSelections,
 .layout-mobile #itemDetailPage .nameContainer,
-.layout-mobile #itemDetailPage .detailImageContainer {
+.layout-mobile #itemDetailPage .detailImageContainer,
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
   position: static !important;
   position-anchor: none !important;
   top: auto !important;
@@ -3587,11 +3593,12 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 
 /* ------------------------------------------------------------
-   5.1  Modern AppBar, Toolbar & Library controls
+   5.1  AppBar, Toolbar, Library controls
    ------------------------------------------------------------ */
 
 /* Primary toolbar – floating glass capsule */
-.layout-mobile body:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type {
+.layout-mobile body:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type,
+body.layout-mobile:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type {
   margin: 0.35em 0.5em 0 !important;
   width: calc(100% - 1em) !important;
   min-height: 48px !important;
@@ -3599,11 +3606,11 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0 8px !important;
   border-radius: var(--rounding-circle) !important;
   box-sizing: border-box !important;
-  background: rgba(var(--darkest), 0.38) !important;
+  background: rgba(var(--darkest), 0.40) !important;
   backdrop-filter: blur(50px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(50px) saturate(150%) !important;
-  border: 1px solid rgba(var(--white), 0.11) !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.30) !important;
 }
 
 /* Logo */
@@ -3618,7 +3625,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background-position: center center !important;
 }
 
-/* Secondary library toolbar – glass bar that CONTAINS the controls */
+/* Secondary library toolbar */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
   margin: 0.28em 0.5em 0.25em !important;
   width: calc(100% - 1em) !important;
@@ -3627,17 +3634,17 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0 8px !important;
   gap: 6px !important;
   border-radius: var(--rounding-circle) !important;
-  background: rgba(var(--darkest), 0.42) !important;
+  background: rgba(var(--darkest), 0.45) !important;
   backdrop-filter: blur(20px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-  border: 1px solid rgba(var(--white), 0.10) !important;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(var(--white), 0.11) !important;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.28) !important;
   overflow: hidden !important;
   display: flex !important;
   align-items: center !important;
 }
 
-/* Keep every button group inside the toolbar – never over posters */
+/* Force controls to stay inside toolbar – never over posters */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained,
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
   position: relative !important;
@@ -3651,20 +3658,15 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   flex-shrink: 0 !important;
 }
 
-/* Play All / Shuffle – compact accent pill (same DNA as desktop) */
+/* Play All / Shuffle – compact accent pill */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained {
   min-width: 0 !important;
   height: 36px !important;
-  background: rgba(var(--accent), 0.30) !important;
-  border: 1px solid rgba(var(--accent), 0.40) !important;
+  background: rgba(var(--accent), 0.32) !important;
+  border: 1px solid rgba(var(--accent), 0.42) !important;
   border-radius: var(--rounding-circle) !important;
   overflow: hidden !important;
-  box-shadow: 0 2px 10px rgba(var(--accent), 0.18) !important;
-  transition: background 0.2s ease, box-shadow 0.2s ease !important;
-}
-.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:active {
-  background: rgba(var(--accent), 0.42) !important;
-  box-shadow: 0 0 18px rgba(var(--accent), 0.28) !important;
+  box-shadow: 0 2px 10px rgba(var(--accent), 0.20) !important;
 }
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButton-contained {
   height: 36px !important;
@@ -3675,7 +3677,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   color: rgba(var(--white), 1) !important;
 }
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-firstButton {
-  background-color: rgba(var(--accent), 0.55) !important;
+  background-color: rgba(var(--accent), 0.58) !important;
   border-radius: var(--rounding-circle) 0 0 var(--rounding-circle) !important;
   clip-path: none !important;
   transform: none !important;
@@ -3687,13 +3689,12 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border-radius: 0 var(--rounding-circle) var(--rounding-circle) 0 !important;
   background: transparent !important;
 }
-/* Desktop “Shuffle” sliding label is desktop-only */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained::after {
   display: none !important;
   content: none !important;
 }
 
-/* Filter / A-Z / View – circular glass icons */
+/* Filter / A-Z / View – circular glass */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
   background: transparent !important;
   border: none !important;
@@ -3707,73 +3708,64 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   min-width: 36px !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  background: rgba(var(--white), 0.13) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-  color: rgba(var(--white), 0.95) !important;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+  background: rgba(var(--white), 0.14) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
+  color: rgba(var(--white), 0.96) !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
 }
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:active {
-  background: rgba(var(--accent), 0.45) !important;
-  border-color: rgba(var(--accent), 0.40) !important;
+  background: rgba(var(--accent), 0.48) !important;
+  border-color: rgba(var(--accent), 0.42) !important;
   transform: scale(0.94) !important;
 }
 
-/* Library selector pill + count chip */
+/* Library selector + count chip */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type,
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) [role="button"]:first-of-type {
-  background: rgba(var(--white), 0.13) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
+  background: rgba(var(--white), 0.14) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
   border-radius: var(--rounding-circle) !important;
-  color: rgba(var(--white), 0.95) !important;
+  color: rgba(var(--white), 0.96) !important;
   padding: 0.28em 0.75em !important;
   font-size: 0.88rem !important;
   font-weight: 600 !important;
   text-transform: none !important;
 }
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiChip-root {
-  background: rgba(var(--white), 0.13) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
+  background: rgba(var(--white), 0.14) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
   border-radius: var(--rounding-circle) !important;
-  color: rgba(var(--white), 0.95) !important;
+  color: rgba(var(--white), 0.96) !important;
   height: auto !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
 }
 
-/* Drawer – glass */
+/* Drawer */
 .layout-mobile body:has(.MuiAppBar-root) .MuiDrawer-paper {
-  background-color: rgba(var(--darkest), 0.84) !important;
+  background-color: rgba(var(--darkest), 0.86) !important;
   backdrop-filter: blur(24px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
   border-right: 1px solid rgba(var(--white), 0.09) !important;
   border-radius: 0 var(--rounding-large) var(--rounding-large) 0 !important;
-  box-shadow: 6px 0 28px rgba(0, 0, 0, 0.40) !important;
+  box-shadow: 6px 0 28px rgba(0, 0, 0, 0.42) !important;
 }
 .layout-mobile body:has(.nowPlayingBar:not(.hide)) .MuiDrawer-paper {
   padding-bottom: 5.8rem !important;
 }
 
-/* Content top spacing under floating bars */
+/* Content top spacing */
 .layout-mobile body:has(.MuiAppBar-root) .mainAnimatedPages,
 .layout-mobile body:has(.MuiAppBar-root) #indexPage,
 .layout-mobile body:has(.MuiAppBar-root) .homeSectionsContainer,
 .layout-mobile body:has(.MuiAppBar-root) .libraryPage {
-  padding-top: 0.4em !important;
-}
-
-/* Extra breathing room when the library second toolbar is present */
-.layout-mobile .libraryPage .padded-top-page,
-.layout-mobile .libraryPage .emby-scroller,
-.layout-mobile .libraryPage .itemsContainer {
-  padding-top: 0.35em !important;
+  padding-top: 0.45em !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.2  Cards, progress, overlays, home buttons, indicators
+   5.2  Cards, progress, overlays, home buttons
    ------------------------------------------------------------ */
-
-/* Progress bars – same language as desktop */
 .layout-mobile .itemProgressBar {
   height: 8px !important;
   border-radius: 20px !important;
@@ -3782,29 +3774,27 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-mobile .itemProgressBarForeground {
   background: rgb(var(--accent)) !important;
   border-radius: 20px !important;
-  box-shadow: 0 0 8px rgba(var(--accent), 0.45) !important;
+  box-shadow: 0 0 8px rgba(var(--accent), 0.50) !important;
 }
 
-/* Overlay play buttons on cards – circular glass, touch-friendly */
 .layout-mobile .cardOverlayButton-br .cardOverlayButton,
 .layout-mobile .cardOverlayButton {
   width: 34px !important;
   height: 34px !important;
   border-radius: 50% !important;
-  background: rgba(var(--darkest), 0.55) !important;
+  background: rgba(var(--darkest), 0.58) !important;
   backdrop-filter: blur(10px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
-  border: 1px solid rgba(var(--white), 0.18) !important;
-  color: rgba(var(--white), 0.95) !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(var(--white), 0.20) !important;
+  color: rgba(var(--white), 0.96) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38) !important;
   transition: transform 0.15s ease, background 0.15s ease !important;
 }
 .layout-mobile .cardOverlayButton:active {
   transform: scale(0.92) !important;
-  background: rgba(var(--accent), 0.55) !important;
+  background: rgba(var(--accent), 0.58) !important;
 }
 
-/* Parental rating badge */
 .layout-mobile .mediaInfoOfficialRating {
   border: 1px solid rgba(var(--white), 1);
   border-radius: 7px;
@@ -3814,7 +3804,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   font-weight: 600;
 }
 
-/* Home library (“My Media”) buttons – denser glass */
 .layout-mobile #indexPage .homeLibraryButton,
 .layout-mobile .homeLibraryButton {
   max-width: none !important;
@@ -3824,113 +3813,136 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   font-size: 0.92rem !important;
   font-weight: 600 !important;
   border-radius: var(--rounding) !important;
-  background: rgba(var(--darkest), 0.45) !important;
+  background: rgba(var(--darkest), 0.48) !important;
   backdrop-filter: blur(18px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-  border: 1px solid rgba(var(--white), 0.12) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(var(--white), 0.13) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
   transition: transform 0.15s ease, background 0.15s ease !important;
 }
 .layout-mobile .homeLibraryButton:active {
   transform: scale(0.96) !important;
-  background: rgba(var(--accent), 0.30) !important;
+  background: rgba(var(--accent), 0.32) !important;
 }
 
-/* Card glint – keep the fun, slightly softer for performance */
+/* Card glint + press */
 .layout-mobile .cardBox:active .cardScalable,
 .layout-mobile .cardBox:hover .cardScalable {
-  filter: brightness(1.06) contrast(1.07) saturate(1.10) !important;
-  transition: filter 0.2s ease !important;
+  filter: brightness(1.07) contrast(1.08) saturate(1.12) !important;
 }
 .layout-mobile .cardBox:active .cardScalable::after,
 .layout-mobile .cardBox:hover .cardScalable::after,
 .layout-mobile .cardBox:active .cardScalable::before,
 .layout-mobile .cardBox:hover .cardScalable::before {
-  opacity: 0.55 !important;
+  opacity: 0.60 !important;
 }
-
-/* Raised cards with subtle accent glow on press */
 .layout-mobile .cardBox {
-  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+  transition: transform 0.18s ease !important;
 }
 .layout-mobile .cardBox:active {
   transform: scale(0.97) !important;
 }
 
+/* Indicators – accent */
+.layout-mobile .countIndicator,
+.layout-mobile .playedIndicator {
+  background: rgba(var(--accent), 1) !important;
+  color: rgba(var(--darkest), 1) !important;
+  border-radius: 0 var(--rounding) !important;
+  font-weight: bold !important;
+}
+
 
 /* ------------------------------------------------------------
-   5.3  Item detail page – stacked glass, full visual parity
+   5.3  Item detail – hero backdrop + stacked glass
    ------------------------------------------------------------ */
 
-/* Primary container = clean vertical stack */
+/* Mobile hero backdrop (poster often hidden; image lives here) */
+.layout-mobile #itemDetailPage .itemBackdrop {
+  height: 42vw !important;
+  min-height: 160px !important;
+  max-height: 280px !important;
+  background-size: cover !important;
+  background-position: center 20% !important;
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%) !important;
+  position: relative !important;
+}
+.layout-mobile #itemDetailPage .itemBackdrop::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(var(--darkest), 0.75) 100%
+  ) !important;
+  pointer-events: none !important;
+}
+
+/* Primary container – vertical stack */
 .layout-mobile #itemDetailPage .detailPagePrimaryContainer {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  gap: 0.7rem !important;
-  padding: 0.45rem 4% 0.75rem !important;
-  margin-bottom: 0.3rem !important;
+  gap: 0.65rem !important;
+  padding: 0.35rem 4% 0.7rem !important;
+  margin-bottom: 0.25rem !important;
+  margin-top: -2.5rem !important; /* pull up into hero fade */
+  position: relative !important;
+  z-index: 3 !important;
 }
 .layout-mobile #itemDetailPage .detailPagePrimaryContent,
 .layout-mobile #itemDetailPage .detailSection {
   display: block !important;
 }
 
-/* Poster – centred, strong presence */
-.layout-mobile #itemDetailPage .detailImageContainer,
-.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
-  width: min(56vw, 210px) !important;
-  max-width: 210px !important;
-  margin: 0.3rem auto 0.1rem !important;
-  padding: 0 !important;
+/* Poster – if shown, centre it; if .hide-mobile, leave hidden */
+.layout-mobile #itemDetailPage .detailImageContainer:not(.hide-mobile) {
+  width: min(52vw, 190px) !important;
+  max-width: 190px !important;
+  margin: 0 auto 0.15rem !important;
   align-self: center !important;
-  z-index: 2 !important;
 }
-.layout-mobile #itemDetailPage .detailImageContainer .card,
-.layout-mobile #itemDetailPage .detailImageContainer .cardBox,
-.layout-mobile #itemDetailPage .detailImageContainer .cardScalable {
+.layout-mobile #itemDetailPage .detailImageContainer:not(.hide-mobile) .card,
+.layout-mobile #itemDetailPage .detailImageContainer:not(.hide-mobile) .cardBox,
+.layout-mobile #itemDetailPage .detailImageContainer:not(.hide-mobile) .cardScalable {
   width: 100% !important;
-  max-width: 100% !important;
   border-radius: var(--rounding-large) !important;
   overflow: hidden !important;
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.52),
-    0 0 0 1px rgba(var(--white), 0.09) !important;
-}
-.layout-mobile #itemDetailPage .detailImageContainer .portraitCard .cardScalable {
-  aspect-ratio: 2 / 3 !important;
-}
-.layout-mobile #itemDetailPage .detailImageContainer .squareCard .cardScalable {
-  aspect-ratio: 1 / 1 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(var(--white), 0.09) !important;
 }
 
 /* Clearlogo */
 .layout-mobile #itemDetailPage .detailLogo {
-  width: min(70vw, 250px) !important;
+  width: min(68vw, 240px) !important;
   height: auto !important;
-  max-height: 3rem !important;
-  margin: 0.2rem auto 0.35rem !important;
+  max-height: 2.9rem !important;
+  margin: 0.15rem auto 0.3rem !important;
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
   filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55)) !important;
   pointer-events: none !important;
+  animation: spectra-logo-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
-/* Title / parent */
+/* Title */
 .layout-mobile #itemDetailPage .nameContainer,
 .layout-mobile #itemDetailPage .itemName,
 .layout-mobile #itemDetailPage .parentName {
   text-align: center !important;
-  margin: 0.08rem 0 !important;
+  margin: 0.06rem 0 !important;
   max-width: none !important;
 }
 .layout-mobile #itemDetailPage .itemName {
-  font-size: 1.32rem !important;
+  font-size: 1.34rem !important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
   color: rgba(var(--white), 0.97) !important;
   letter-spacing: -0.01em !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;
 }
 
 /* Ratings / year / runtime */
@@ -3940,17 +3952,21 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   justify-content: center !important;
   gap: 0.4rem 0.65rem !important;
   width: 100% !important;
-  margin: 0.15rem 0 0.45rem !important;
+  margin: 0.12rem 0 0.4rem !important;
   font-size: 0.9rem !important;
-  color: rgba(var(--white), 0.78) !important;
+  color: rgba(var(--white), 0.80) !important;
 }
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
-  background: rgba(var(--accent), 0.22) !important;
+  background: rgba(var(--accent), 0.24) !important;
   border: 1.5px solid rgba(var(--accent), 0.55) !important;
   border-radius: 6px !important;
   padding: 0.12rem 0.45rem !important;
   font-size: 0.8rem !important;
   font-weight: 700 !important;
+}
+.layout-mobile #itemDetailPage .itemMiscInfo-primary .starRatingContainer,
+.layout-mobile #itemDetailPage .itemMiscInfo-primary .starIcon {
+  color: rgb(var(--accent)) !important;
 }
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .endsAt {
   font-size: 0.92rem !important;
@@ -3958,16 +3974,19 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 
 
-/* ---------- 5.3.1  Action buttons – full desktop DNA on mobile ---------- */
+/* ---------- 5.3.1  Action buttons – broad selectors, full DNA ----------
+   Target every common Play / secondary button class so stock white
+   pills are replaced even if the exact class set differs on mobile.
+   ------------------------------------------------------------------ */
 .layout-mobile #itemDetailPage .mainDetailButtons {
   display: flex !important;
   flex-wrap: nowrap !important;
   justify-content: flex-start !important;
   align-items: center !important;
-  gap: 0.55rem !important;
+  gap: 0.5rem !important;
   width: 100% !important;
-  margin: 0.1rem 0 0.5rem !important;
-  padding: 0.1rem 0 0.3rem !important;
+  margin: 0.08rem 0 0.45rem !important;
+  padding: 0.08rem 0 0.25rem !important;
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -3984,46 +4003,55 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   transform: none !important;
 }
 
-.layout-mobile #itemDetailPage .mainDetailButtons .detailButton {
+/* Base detail / emby buttons in the action row */
+.layout-mobile #itemDetailPage .mainDetailButtons .detailButton,
+.layout-mobile #itemDetailPage .mainDetailButtons .emby-button,
+.layout-mobile #itemDetailPage .mainDetailButtons .raised,
+.layout-mobile #itemDetailPage .mainDetailButtons button {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0.45rem !important;
+  gap: 0.4rem !important;
   height: 46px !important;
   min-height: 46px !important;
   border-radius: var(--rounding-large) !important;
-  font-size: 1.02rem !important;
+  font-size: 1.0rem !important;
   font-weight: 600 !important;
   margin: 0 !important;
   white-space: nowrap !important;
   transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.2s ease !important;
 }
-.layout-mobile #itemDetailPage .mainDetailButtons .detailButton .material-icons {
-  display: inline-flex !important;
-  font-size: 1.35rem !important;
-  font-variation-settings: 'FILL' 0, 'wght' 420, 'GRAD' 100, 'opsz' 30 !important;
-}
 
-/* Primary Play / Resume – accent glass + sheen + pulse (desktop parity) */
+/* PRIMARY Play / Resume – accent glass + sheen + pulse */
+.layout-mobile #itemDetailPage .btnPlay,
+.layout-mobile #itemDetailPage .btnResume,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay,
-.layout-mobile #itemDetailPage .mainDetailButtons .btnResume {
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume,
+.layout-mobile #itemDetailPage button.btnPlay,
+.layout-mobile #itemDetailPage button.btnResume,
+.layout-mobile #itemDetailPage .mainDetailButtons .raised.btnPlay,
+.layout-mobile #itemDetailPage .mainDetailButtons .emby-button.btnPlay {
   position: relative !important;
   overflow: hidden !important;
-  min-width: 6.8rem !important;
-  padding: 0 1.3rem !important;
-  background: rgba(var(--accent), 0.88) !important;
+  min-width: 6.6rem !important;
+  padding: 0 1.25rem !important;
+  height: 46px !important;
+  background: rgba(var(--accent), 0.90) !important;
   color: rgb(var(--darkest)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.40) !important;
+  border-radius: var(--rounding-large) !important;
   box-shadow:
-    0 5px 18px rgba(var(--accent), 0.32),
-    0 0 22px rgba(var(--accent), 0.18),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    0 5px 18px rgba(var(--accent), 0.34),
+    0 0 24px rgba(var(--accent), 0.20),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
     inset 0 -1px 2px rgba(var(--darkest), 0.20) !important;
   font-weight: 700 !important;
+  font-size: 1.02rem !important;
   animation: spectra-play-pulse 3.6s ease-in-out infinite !important;
 }
-/* Sheen sweep */
+.layout-mobile #itemDetailPage .btnPlay::before,
+.layout-mobile #itemDetailPage .btnResume::before,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay::before,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnResume::before {
   content: "" !important;
@@ -4035,53 +4063,52 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.50) 50%,
     rgba(255, 255, 255, 0) 100%
   ) !important;
   pointer-events: none !important;
   z-index: 1 !important;
   animation: spectra-play-sheen 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
 }
-.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:active,
-.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:active {
+.layout-mobile #itemDetailPage .btnPlay:active,
+.layout-mobile #itemDetailPage .btnResume:active {
   transform: scale(0.95) !important;
   animation: none !important;
-  box-shadow:
-    0 2px 10px rgba(var(--accent), 0.28),
-    inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
 }
-.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:active::before,
-.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:active::before {
-  opacity: 0 !important;
-  animation: none !important;
-}
-.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay .material-icons,
-.layout-mobile #itemDetailPage .mainDetailButtons .btnResume .material-icons {
+.layout-mobile #itemDetailPage .btnPlay .material-icons,
+.layout-mobile #itemDetailPage .btnResume .material-icons {
   position: relative !important;
   z-index: 2 !important;
   font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 100, 'opsz' 30 !important;
+  color: rgb(var(--darkest)) !important;
 }
 
-/* Trailer pill */
-.layout-mobile #itemDetailPage .btnPlayTrailer {
-  padding: 0 1.1rem !important;
+/* Trailer */
+.layout-mobile #itemDetailPage .btnPlayTrailer,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer {
+  padding: 0 1.05rem !important;
+  height: 46px !important;
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.16) !important;
+  border-radius: var(--rounding-large) !important;
   color: rgba(var(--white), 0.96) !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
 }
-.layout-mobile #itemDetailPage .btnPlayTrailer:active {
-  transform: scale(0.95) !important;
-  background: rgba(var(--white), 0.30) !important;
+.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .btnPlayTrailer {
+  display: none !important;
 }
 
-/* Circular secondary buttons (Favourite / Watched / More / Download / Shuffle …) */
+/* Circular secondary – Favourite, Watched, More, Download, Shuffle, Replay … */
 .layout-mobile #itemDetailPage .btnPlaystate,
 .layout-mobile #itemDetailPage .btnUserRating,
 .layout-mobile #itemDetailPage .btnMoreCommands,
-.layout-mobile #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):not(.btnPlayTrailer) {
+.layout-mobile #itemDetailPage .btnReplay,
+.layout-mobile #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):not(.btnPlayTrailer),
+.layout-mobile #itemDetailPage .mainDetailButtons .emby-button:not(.btnPlay):not(.btnResume):not(.btnPlayTrailer),
+.layout-mobile #itemDetailPage .mainDetailButtons .paper-icon-button-light,
+.layout-mobile #itemDetailPage .mainDetailButtons button:not(.btnPlay):not(.btnResume):not(.btnPlayTrailer) {
   width: 46px !important;
   min-width: 46px !important;
   max-width: 46px !important;
@@ -4090,51 +4117,53 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border-radius: 50% !important;
   background: rgba(var(--white), 0.20) !important;
   border: 1px solid rgba(var(--white), 0.16) !important;
-  color: rgba(var(--white), 0.95) !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22) !important;
+  color: rgba(var(--white), 0.96) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24) !important;
   backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
 }
 .layout-mobile #itemDetailPage .btnPlaystate:active,
 .layout-mobile #itemDetailPage .btnUserRating:active,
 .layout-mobile #itemDetailPage .btnMoreCommands:active,
-.layout-mobile #itemDetailPage .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):active {
+.layout-mobile #itemDetailPage .mainDetailButtons button:not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):active {
   transform: scale(0.92) !important;
-  background: rgba(var(--accent), 0.40) !important;
-  border-color: rgba(var(--accent), 0.35) !important;
-}
-
-/* Hide trailer on music (square cover) pages */
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .btnPlayTrailer {
-  display: none !important;
+  background: rgba(var(--accent), 0.42) !important;
+  border-color: rgba(var(--accent), 0.38) !important;
 }
 
 
-/* ---------- 5.3.2  Glass summary / details / tracks cards ---------- */
+/* ---------- 5.3.2  Glass summary / details / tracks ---------- */
 .layout-mobile #itemDetailPage .detailSectionContent,
 .layout-mobile #itemDetailPage .itemDetailsGroup,
 .layout-mobile #itemDetailPage .trackSelections {
   width: 100% !important;
   max-width: none !important;
-  margin: 0 0 0.65rem 0 !important;
+  margin: 0 0 0.6rem 0 !important;
   padding: 1.05em 1.15em !important;
-  background: rgba(var(--darkest), 0.55) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
+  background: rgba(var(--darkest), 0.58) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
   border-radius: var(--rounding-large) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34) !important;
   backdrop-filter: blur(18px) saturate(145%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
   box-sizing: border-box !important;
 }
 
-/* Tagline – simplified gradient text + accent bar (mobile-friendly) */
+/* Also catch generic overview containers that may not use those classes */
+.layout-mobile #itemDetailPage .detailPagePrimaryContent > div:not(.mainDetailButtons):not(.nameContainer):not(.itemMiscInfo-primary),
+.layout-mobile #itemDetailPage .overview-container,
+.layout-mobile #itemDetailPage [class*="overview"] {
+  /* only apply glass if they look like content blocks – careful not to over-style */
+}
+
+/* Tagline */
 .layout-mobile #itemDetailPage .detailSectionContent .tagline {
   position: relative !important;
   font-size: 1.14rem !important;
   font-weight: 700 !important;
   letter-spacing: -0.01em !important;
   line-height: 1.28 !important;
-  margin: 0 0 0.55rem 0 !important;
+  margin: 0 0 0.5rem 0 !important;
   padding-left: 0.75em !important;
   border-left: none !important;
   background: linear-gradient(
@@ -4159,7 +4188,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   box-shadow: 0 0 12px rgba(var(--accent), 0.50) !important;
 }
 
-/* Overview */
 .layout-mobile #itemDetailPage .detailSectionContent .detail-clamp-text,
 .layout-mobile #itemDetailPage .detailSectionContent .overview {
   font-size: 0.96rem !important;
@@ -4167,19 +4195,18 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   letter-spacing: 0.01em !important;
   line-height: 1.58 !important;
   max-width: none !important;
-  color: rgba(var(--white), 0.80) !important;
+  color: rgba(var(--white), 0.82) !important;
   opacity: 1 !important;
 }
 .layout-mobile #itemDetailPage .detailSectionContent a.overview-expand {
   font-size: 1.0rem !important;
   font-weight: 600 !important;
-  color: rgba(var(--white), 0.78) !important;
+  color: rgba(var(--white), 0.80) !important;
 }
 .layout-mobile #itemDetailPage .detailSectionContent a.overview-expand:active {
   color: rgb(var(--accent)) !important;
 }
 
-/* Labels / values */
 .layout-mobile #itemDetailPage .itemDetailsGroup .label,
 .layout-mobile #itemDetailPage .itemDetailsGroup .detailsGroupItemLabel,
 .layout-mobile #itemDetailPage .trackSelections .selectLabel {
@@ -4199,7 +4226,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   color: rgba(var(--white), 0.93) !important;
 }
 
-/* Track selects – full-width glass pills */
+/* Track selects */
 .layout-mobile .trackSelections .selectContainer {
   width: 100% !important;
   position: static !important;
@@ -4214,11 +4241,10 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0.45em 0.75em !important;
   font-size: 0.94rem !important;
   font-weight: 540 !important;
-  background: rgba(var(--white), 0.09) !important;
-  border: 1px solid rgba(var(--white), 0.15) !important;
+  background: rgba(var(--white), 0.10) !important;
+  border: 1px solid rgba(var(--white), 0.16) !important;
   border-radius: 11px !important;
   color: rgba(var(--white), 0.93) !important;
-  backdrop-filter: blur(8px) !important;
 }
 .layout-mobile #itemDetailPage .trackSelections select.emby-select:disabled {
   width: auto !important;
@@ -4231,7 +4257,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-mobile .trackSelections .selectContainer #embyselect0,
 .layout-mobile .trackSelections .selectContainer #embyselect2,
 .layout-mobile .trackSelections .selectContainer #embyselect3 {
-  background-color: rgba(var(--darkest), 0.78) !important;
+  background-color: rgba(var(--darkest), 0.80) !important;
   color: rgba(var(--white), 0.92) !important;
 }
 .layout-mobile #itemDetailPage .trackSelections > *:nth-child(n+3) {
@@ -4244,29 +4270,24 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 
 /* ------------------------------------------------------------
-   5.4  Music album / artist pages
+   5.4  Music album pages
    ------------------------------------------------------------ */
-
-/* Kill desktop vinyl hover layers */
 .layout-mobile #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::before,
 .layout-mobile #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::after {
   display: none !important;
   content: none !important;
 }
-
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .detailSectionContent {
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
   padding: 1rem 1.15rem !important;
 }
-
-/* Title + metadata centred */
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .nameContainer,
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemMiscInfo-primary {
   text-align: center !important;
   justify-content: center !important;
-  margin: 0.12rem 0 !important;
+  margin: 0.1rem 0 !important;
 }
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast,
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast > bdi {
@@ -4280,30 +4301,29 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   color: rgba(var(--white), 0.97) !important;
   text-align: center !important;
 }
-
-/* Hide redundant artist line when clearlogo is present */
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard):has(.detailLogo:not(.hide)) .parentName {
   display: none !important;
 }
 
 /* Tracklist glass card */
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent {
+.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent,
+.layout-mobile #itemDetailPage #childrenContent {
   position: relative !important;
   top: 0 !important;
   width: 100% !important;
   max-width: none !important;
-  margin: 0.3rem 0 1.3rem 0 !important;
+  margin: 0.3rem 0 1.2rem 0 !important;
   padding: 0.4rem !important;
-  background: rgba(var(--darkest), 0.55) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
+  background: rgba(var(--darkest), 0.58) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
   border-radius: var(--rounding-large) !important;
   backdrop-filter: blur(18px) saturate(145%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34) !important;
   box-sizing: border-box !important;
 }
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent h2,
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .sectionTitle {
+.layout-mobile #itemDetailPage #childrenContent h2,
+.layout-mobile #itemDetailPage #childrenContent .sectionTitle {
   font-size: 0.95rem !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
@@ -4312,7 +4332,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0.55rem 0.75rem 0.25rem !important;
   margin: 0 !important;
 }
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem {
+.layout-mobile #itemDetailPage #childrenContent .listItem {
   position: relative !important;
   padding: 0.7rem 0.85rem 0.7rem 2.6rem !important;
   min-height: 3rem !important;
@@ -4322,34 +4342,46 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border: 1px solid transparent !important;
   transition: background 0.15s ease, border-color 0.15s ease, padding-left 0.15s ease !important;
 }
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:active {
-  background: linear-gradient(90deg, rgba(var(--accent), 0.30) 0%, rgba(var(--accent), 0.10) 70%, transparent 100%) !important;
-  border-color: rgba(var(--accent), 0.32) !important;
+.layout-mobile #itemDetailPage #childrenContent .listItem:active {
+  background: linear-gradient(90deg, rgba(var(--accent), 0.32) 0%, rgba(var(--accent), 0.10) 70%, transparent 100%) !important;
+  border-color: rgba(var(--accent), 0.34) !important;
   padding-left: 2.95rem !important;
 }
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem::before {
-  left: 0.5rem !important;
-  width: 1.9rem !important;
-  height: 1.9rem !important;
-  font-size: 1.25rem !important;
-}
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemBodyText {
+.layout-mobile #itemDetailPage #childrenContent .listItem .listItemBodyText {
   font-size: 0.96rem !important;
   font-weight: 600 !important;
   color: rgba(var(--white), 0.93) !important;
 }
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .secondary {
+.layout-mobile #itemDetailPage #childrenContent .listItem .secondary {
   color: rgba(var(--white), 0.58) !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.5  Secondary content, cast, seasons, search, prefs, lists
+   5.5  Episodes, seasons, cast, similar, secondary
    ------------------------------------------------------------ */
 .layout-mobile #itemDetailPage .detailPageSecondaryContainer {
   padding: 0 4% 2.2em !important;
   max-width: none !important;
 }
+
+/* Episode / season list items */
+.layout-mobile #itemDetailPage .verticalSection .listItem,
+.layout-mobile #listItems .listItem,
+.layout-mobile .itemsContainer .listItem {
+  border-radius: 14px !important;
+  margin: 0.2rem 0 !important;
+  padding: 0.65rem 0.85rem !important;
+  background: rgba(var(--darkest), 0.40) !important;
+  border: 1px solid rgba(var(--white), 0.08) !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+.layout-mobile #itemDetailPage .verticalSection .listItem:active,
+.layout-mobile .itemsContainer .listItem:active {
+  background: rgba(var(--accent), 0.20) !important;
+  border-color: rgba(var(--accent), 0.28) !important;
+}
+
 .layout-mobile #castContent .card.overflowPortraitCard,
 .layout-mobile #guestCastContent .card.overflowPortraitCard {
   width: 11.2em !important;
@@ -4360,14 +4392,28 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 .layout-mobile #itemDetailPage #listChildrenCollapsible {
   width: 100% !important;
-  margin: 0.55rem 0 0 0 !important;
+  margin: 0.5rem 0 0 0 !important;
   padding: 0 !important;
   transform: none !important;
   grid-column: auto !important;
   grid-row: auto !important;
 }
 
-/* Search field – full-width glass capsule */
+/* Section titles */
+.layout-mobile .sectionTitle,
+.layout-mobile #itemDetailPage .sectionTitle {
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  color: rgba(var(--white), 0.93) !important;
+}
+.layout-mobile .sectionTitleContainer {
+  margin-bottom: 0.35rem !important;
+}
+
+
+/* ------------------------------------------------------------
+   5.6  Search, prefs, forms, dialogs, chips
+   ------------------------------------------------------------ */
 .layout-mobile .searchFields .searchFieldsInner {
   max-width: none !important;
   margin: 10px 0.65rem 0 !important;
@@ -4376,57 +4422,90 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background: linear-gradient(135deg, rgba(var(--white-off), 0.28), rgba(var(--white-off), 0.15)) !important;
   backdrop-filter: blur(20px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
-  border: 1px solid rgba(var(--white), 0.11) !important;
-  box-shadow: 0 6px 20px rgba(var(--darkest), 0.25) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  box-shadow: 0 6px 20px rgba(var(--darkest), 0.28) !important;
 }
 
-/* Preferences / settings rows */
 .layout-mobile #myPreferencesMenuPage .listItem,
 .layout-mobile .listItem-border {
   margin: 8px 0 !important;
   padding: 14px 16px !important;
   border-radius: var(--rounding-large) !important;
-  background: rgba(var(--darkest), 0.40) !important;
-  border: 1px solid rgba(var(--white), 0.10) !important;
+  background: rgba(var(--darkest), 0.42) !important;
+  border: 1px solid rgba(var(--white), 0.11) !important;
   backdrop-filter: blur(12px) !important;
   transition: background 0.15s ease, border-color 0.15s ease !important;
 }
 .layout-mobile #myPreferencesMenuPage .listItem:active,
 .layout-mobile .listItem-border:active {
-  background: rgba(var(--accent), 0.22) !important;
-  border-color: rgba(var(--accent), 0.30) !important;
+  background: rgba(var(--accent), 0.24) !important;
+  border-color: rgba(var(--accent), 0.32) !important;
 }
 
-/* Generic list items on mobile – consistent glass feel */
-.layout-mobile .listItem {
-  border-radius: 12px !important;
-  transition: background 0.15s ease !important;
+.layout-mobile .dialog,
+.layout-mobile .MuiPaper-root.MuiMenu-paper,
+.layout-mobile .MuiPopover-paper,
+.layout-mobile .actionsheet-template {
+  background: rgba(var(--darkest), 0.86) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  border: 1px solid rgba(var(--white), 0.13) !important;
+  border-radius: var(--rounding-large) !important;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.48) !important;
 }
-.layout-mobile .listItem:active {
-  background: rgba(var(--accent), 0.18) !important;
+
+.layout-mobile .MuiChip-root {
+  background: rgba(var(--white), 0.13) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
+  border-radius: var(--rounding-circle) !important;
+  color: rgba(var(--white), 0.96) !important;
+  font-weight: 600 !important;
+}
+.layout-mobile .MuiChip-root.MuiChip-colorPrimary,
+.layout-mobile .MuiChip-root.Mui-selected {
+  background: rgba(var(--accent), 0.42) !important;
+  border-color: rgba(var(--accent), 0.48) !important;
+  color: rgba(var(--white), 1) !important;
+}
+
+.layout-mobile input.emby-input,
+.layout-mobile textarea.emby-textarea,
+.layout-mobile select.emby-select {
+  background: rgba(var(--white), 0.09) !important;
+  border: 1px solid rgba(var(--white), 0.15) !important;
+  border-radius: 12px !important;
+  color: rgba(var(--white), 0.95) !important;
+}
+.layout-mobile input.emby-input:focus,
+.layout-mobile textarea.emby-textarea:focus,
+.layout-mobile select.emby-select:focus {
+  border-color: rgba(var(--accent), 0.55) !important;
+  box-shadow: 0 0 0 2px rgba(var(--accent), 0.24) !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.6  Now-playing bar
+   5.7  Now-playing bar
    ------------------------------------------------------------ */
+.layout-mobile .appfooter:has(.nowPlayingBar:not(.hide)),
+.layout-mobile .nowPlayingBar {
+  /* footer wrapper */
+}
 .layout-mobile .appfooter:has(.nowPlayingBar:not(.hide)) {
   left: 0.5em !important;
   right: 0.5em !important;
   bottom: 0.55em !important;
   width: auto !important;
-  background: rgba(var(--darkest), 0.60) !important;
+  background: rgba(var(--darkest), 0.62) !important;
   backdrop-filter: blur(26px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(26px) saturate(150%) !important;
-  border: 1px solid rgba(var(--white), 0.13) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
   border-radius: var(--rounding-large) !important;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48) !important;
 }
 .layout-mobile body:has(.nowPlayingBar:not(.hide)) .padded-bottom-page {
   padding-bottom: 6.3em !important;
 }
-
-/* Now-playing buttons – circular glass */
 .layout-mobile .nowPlayingBar .nowPlayingBarIconButton,
 .layout-mobile .nowPlayingBar button {
   border-radius: 50% !important;
@@ -4434,17 +4513,13 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 .layout-mobile .nowPlayingBar .nowPlayingBarIconButton:active,
 .layout-mobile .nowPlayingBar button:active {
-  background: rgba(var(--accent), 0.35) !important;
+  background: rgba(var(--accent), 0.38) !important;
   transform: scale(0.92) !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.7  Party / aurora background – lyrics page ONLY
-   ------------------------------------------------------------
-   Desktop party-stage rules are already scoped to .layout-desktop.
-   On mobile we hard-kill residual ::before/::after so normal
-   item / library pages never pick up the rainbow wash.
+   5.8  Party / aurora – lyrics ONLY
    ------------------------------------------------------------ */
 .layout-mobile .backgroundContainer::before,
 .layout-mobile .backgroundContainer::after {
@@ -4455,91 +4530,138 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background: none !important;
   filter: none !important;
 }
-
-/* Soft accent tint only (same family as desktop, lower intensity) */
 .layout-mobile .backgroundContainer {
-  background-color: rgba(var(--accent), 0.20) !important;
+  background-color: rgba(var(--accent), 0.18) !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.8  Dialogs, menus, chips, forms – consistent glass everywhere
-   ------------------------------------------------------------ */
-.layout-mobile .dialog,
-.layout-mobile .MuiPaper-root.MuiMenu-paper,
-.layout-mobile .MuiPopover-paper {
-  background: rgba(var(--darkest), 0.82) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
-  border: 1px solid rgba(var(--white), 0.12) !important;
-  border-radius: var(--rounding-large) !important;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45) !important;
-}
-
-.layout-mobile .MuiChip-root {
-  background: rgba(var(--white), 0.12) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-  border-radius: var(--rounding-circle) !important;
-  color: rgba(var(--white), 0.95) !important;
-  font-weight: 600 !important;
-}
-.layout-mobile .MuiChip-root.MuiChip-colorPrimary,
-.layout-mobile .MuiChip-root.Mui-selected {
-  background: rgba(var(--accent), 0.40) !important;
-  border-color: rgba(var(--accent), 0.45) !important;
-  color: rgba(var(--white), 1) !important;
-}
-
-/* Form inputs */
-.layout-mobile input.emby-input,
-.layout-mobile textarea.emby-textarea,
-.layout-mobile select.emby-select {
-  background: rgba(var(--white), 0.08) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
-  border-radius: 12px !important;
-  color: rgba(var(--white), 0.95) !important;
-  backdrop-filter: blur(8px) !important;
-}
-.layout-mobile input.emby-input:focus,
-.layout-mobile textarea.emby-textarea:focus,
-.layout-mobile select.emby-select:focus {
-  border-color: rgba(var(--accent), 0.55) !important;
-  box-shadow: 0 0 0 2px rgba(var(--accent), 0.22) !important;
-}
-
-
-/* ------------------------------------------------------------
-   5.9  Alphabet index + section titles
+   5.9  Alphabet index + tabs
    ------------------------------------------------------------ */
 .layout-mobile .alphaPicker {
-  background: rgba(var(--darkest), 0.55) !important;
+  background: rgba(var(--darkest), 0.58) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border-radius: var(--rounding) !important;
-  border: 1px solid rgba(var(--white), 0.08) !important;
+  border: 1px solid rgba(var(--white), 0.09) !important;
 }
 .layout-mobile .alphaPicker-letter {
-  color: rgba(var(--white), 0.70) !important;
+  color: rgba(var(--white), 0.72) !important;
   font-weight: 600 !important;
-  transition: color 0.12s ease, background 0.12s ease !important;
 }
 .layout-mobile .alphaPicker-letter:active,
 .layout-mobile .alphaPicker-letter-selected {
   color: rgb(var(--accent)) !important;
-  background: rgba(var(--accent), 0.18) !important;
+  background: rgba(var(--accent), 0.20) !important;
   border-radius: 6px !important;
 }
 
-.layout-mobile .sectionTitle {
-  font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
-  color: rgba(var(--white), 0.92) !important;
+.layout-mobile .emby-tab-button {
+  color: rgba(var(--white), 0.70) !important;
+  font-weight: 600 !important;
+}
+.layout-mobile .emby-tab-button:hover,
+.layout-mobile .emby-tab-button.emby-tab-button-active {
+  color: rgb(var(--accent)) !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.10 Shared list / image size media queries
-   (kept from original theme)
+   5.10 Media-query fallback for critical visuals
+   (wins even if .layout-mobile class is absent)
+   ------------------------------------------------------------ */
+@media (max-width: 850px) {
+  /* Play / Resume – force accent glass */
+  #itemDetailPage .btnPlay,
+  #itemDetailPage .btnResume,
+  #itemDetailPage .mainDetailButtons .btnPlay,
+  #itemDetailPage .mainDetailButtons .btnResume {
+    position: relative !important;
+    overflow: hidden !important;
+    min-width: 6.6rem !important;
+    height: 46px !important;
+    padding: 0 1.25rem !important;
+    background: rgba(var(--accent), 0.90) !important;
+    color: rgb(var(--darkest)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+    border-radius: var(--rounding-large) !important;
+    box-shadow:
+      0 5px 18px rgba(var(--accent), 0.34),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.48) !important;
+    font-weight: 700 !important;
+    animation: spectra-play-pulse 3.6s ease-in-out infinite !important;
+  }
+  #itemDetailPage .btnPlay::before,
+  #itemDetailPage .btnResume::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0; bottom: 0; left: 0;
+    width: 45% !important;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.50), transparent) !important;
+    pointer-events: none !important;
+    animation: spectra-play-sheen 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+  }
+
+  /* Glass info cards */
+  #itemDetailPage .detailSectionContent,
+  #itemDetailPage .itemDetailsGroup,
+  #itemDetailPage .trackSelections {
+    background: rgba(var(--darkest), 0.58) !important;
+    border: 1px solid rgba(var(--white), 0.15) !important;
+    border-radius: var(--rounding-large) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.34) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+    padding: 1.05em 1.15em !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  /* Kill desktop fixed positioning on small screens */
+  #itemDetailPage .detailLogo,
+  #itemDetailPage .mainDetailButtons,
+  #itemDetailPage .itemMiscInfo-primary,
+  #itemDetailPage .detailSectionContent,
+  #itemDetailPage .itemDetailsGroup,
+  #itemDetailPage .trackSelections,
+  #itemDetailPage .nameContainer {
+    position: static !important;
+    position-anchor: none !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+
+  /* Soft background tint */
+  .backgroundContainer {
+    background-color: rgba(var(--accent), 0.18) !important;
+  }
+  .backgroundContainer::before,
+  .backgroundContainer::after {
+    content: none !important;
+    display: none !important;
+    animation: none !important;
+  }
+
+  /* Library toolbar containment */
+  body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained,
+  body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    float: none !important;
+    transform: none !important;
+  }
+  body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   5.11 Shared list / image size media queries
    ------------------------------------------------------------ */
 @media all and (min-width: 105.01em) {
   .listItemImage.listItemImage-large.itemAction.lazy {
