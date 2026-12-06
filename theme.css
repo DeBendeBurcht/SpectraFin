@@ -20,13 +20,15 @@
       4.4  Seasons
       4.5  Music Album & Artist Page + Party Lyrics
    5. MOBILE SPECIFIC
-      5.1  Modern AppBar / Toolbar / Drawer
+      5.0  Global mobile safety (kill desktop anchors)
+      5.1  Modern AppBar / Toolbar / Drawer + library controls
       5.2  Cards, progress, home buttons
-      5.3  Item detail page (stacked)
+      5.3  Item detail page (stacked glass cards)
       5.4  Music album pages
       5.5  Secondary content, cast, search, prefs
       5.6  Now-playing bar
-      5.7  Shared list / image media queries
+      5.7  Prevent party background outside lyrics
+      5.8  Shared list / image media queries
    6. TV SPECIFIC
    7. DEVELOPMENT
    ============================================================ */
@@ -3547,105 +3549,217 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 /* ============================================================
    5. MOBILE SPECIFIC
    ------------------------------------------------------------
-   Stable, consistent mobile port of the desktop Spectrafin look
-   for Jellyfin 12 Modern (MUI) layout.
+   Full feature-parity port of the desktop Spectrafin look for
+   Jellyfin 12 Modern (MUI) layout on phones / small tablets.
 
-   Goals / debugging notes:
-   - Kill every desktop-only fixed / anchor / position-anchor rule
-     that would otherwise leave elements floating or off-screen.
-   - Keep glass, accent, rounding and typography language identical
-     to desktop, but with touch-friendly sizes (≥44px targets) and
-     a clean vertical stack on the detail page.
-   - Avoid fighting general / desktop rules by using .layout-mobile
-     with sufficient specificity (and body:has where needed).
-   - Music album pages get a simplified stacked treatment; vinyl
-     hover effect is disabled (too heavy + desktop-only).
-   - Now-playing bar, drawer and AppBar margins are coordinated so
-     content is never permanently covered.
+   Design goals (from side-by-side screenshots):
+   - Same glass language, accent Play button, circular secondary
+     buttons, and card treatments as desktop.
+   - Library toolbars must never overlap the first row of posters.
+   - Detail pages use stacked glass cards (summary → details → tracks)
+     with clear hierarchy and good contrast.
+   - Music album pages keep a clean cover + metadata + tracklist card.
+   - Party / aurora background is STRICTLY limited to the lyrics page.
    ============================================================ */
 
 
 /* ------------------------------------------------------------
-   5.1  Modern AppBar, Toolbar & Drawer (Jellyfin 12 default)
+   5.0  Global mobile safety – kill desktop-only positioning
    ------------------------------------------------------------ */
-
-/* Primary toolbar – slightly tighter margins and height than desktop */
-.layout-mobile body:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type {
-  margin: 0.4em 0.55em 0 !important;
-  width: calc(100% - 1.1em) !important;
-  min-height: 48px !important;
-  max-height: 48px !important;
-  padding-left: 8px !important;
-  padding-right: 8px !important;
-  border-radius: var(--rounding-circle) !important;
-  box-sizing: border-box !important;
+.layout-mobile #itemDetailPage .detailLogo,
+.layout-mobile #itemDetailPage .mainDetailButtons,
+.layout-mobile #itemDetailPage .itemMiscInfo-primary,
+.layout-mobile #itemDetailPage .detailSectionContent,
+.layout-mobile #itemDetailPage .itemDetailsGroup,
+.layout-mobile #itemDetailPage .trackSelections,
+.layout-mobile #itemDetailPage .nameContainer {
+  position: static !important;
+  position-anchor: none !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
 }
 
-/* Logo sizing – keep readable but not oversized on narrow screens */
+
+/* ------------------------------------------------------------
+   5.1  Modern AppBar, Toolbar & Drawer
+   ------------------------------------------------------------ */
+
+/* Primary toolbar */
+.layout-mobile body:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type {
+  margin: 0.35em 0.5em 0 !important;
+  width: calc(100% - 1em) !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  padding: 0 8px !important;
+  border-radius: var(--rounding-circle) !important;
+  box-sizing: border-box !important;
+  backdrop-filter: blur(50px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(150%) !important;
+  border: 1px solid rgba(var(--white), 0.1) !important;
+  background: rgba(var(--darkest), 0.35) !important;
+}
+
+/* Logo */
 .layout-mobile body:has(.MuiAppBar-root) .MuiToolbar-root .MuiButtonBase-root:has(.MuiButton-startIcon img) .MuiButton-startIcon {
-  width: 108px !important;
-  min-width: 108px !important;
-  height: 30px !important;
-  margin-right: 4px !important;
+  width: 100px !important;
+  min-width: 100px !important;
+  height: 28px !important;
+  margin-right: 2px !important;
 }
 .layout-mobile body:has(.MuiAppBar-root) .MuiToolbar-root .MuiButtonBase-root:has(.MuiButton-startIcon img) .MuiButton-startIcon::before {
   background-size: contain !important;
   background-position: center center !important;
 }
 
-/* Secondary library toolbar (when present) */
+/* Secondary library toolbar – keep controls INSIDE the bar, never over content */
 .layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
-  margin: 0.3em 0.55em 0.25em !important;
-  width: calc(100% - 1.1em) !important;
-  min-height: 42px !important;
+  margin: 0.25em 0.5em 0.2em !important;
+  width: calc(100% - 1em) !important;
+  min-height: 44px !important;
   max-height: 48px !important;
-  padding-left: 8px !important;
-  padding-right: 8px !important;
+  padding: 0 6px !important;
   gap: 6px !important;
   border-radius: var(--rounding-circle) !important;
+  background: rgba(var(--darkest), 0.40) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+  border: 1px solid rgba(var(--white), 0.08) !important;
+  box-shadow: 0 2px 12px rgba(var(--darkest), 0.22) !important;
+  overflow: hidden !important;
 }
 
-/* Drawer – glass + room for the now-playing bar */
+/* Force Play All / Shuffle + filter groups to stay inside the toolbar */
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained,
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  float: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1 !important;
+}
+
+/* Simpler, denser Play All / Shuffle on mobile (no sliding label animation) */
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained {
+  min-width: 0 !important;
+  height: 36px !important;
+  background: rgba(var(--accent), 0.28) !important;
+  border: 1px solid rgba(var(--accent), 0.35) !important;
+  border-radius: var(--rounding-circle) !important;
+  overflow: hidden !important;
+}
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButton-contained {
+  height: 36px !important;
+  min-width: 0 !important;
+  padding: 0 0.85em !important;
+  font-size: 0.82rem !important;
+  color: rgba(var(--white), 1) !important;
+}
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-firstButton {
+  background-color: rgba(var(--accent), 0.55) !important;
+  border-radius: var(--rounding-circle) 0 0 var(--rounding-circle) !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-lastButton {
+  width: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 0 var(--rounding-circle) var(--rounding-circle) 0 !important;
+  background: transparent !important;
+}
+/* Kill the desktop “Shuffle” label pseudo-element on mobile */
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Filter / A-Z / View icon buttons – circular glass, contained */
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  gap: 4px !important;
+  overflow: visible !important;
+}
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(var(--white), 0.12) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  color: rgba(var(--white), 0.95) !important;
+}
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:hover,
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:active {
+  background: rgba(var(--accent), 0.40) !important;
+  border-color: rgba(var(--accent), 0.35) !important;
+}
+
+/* Library selector pill + count chip */
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type,
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) [role="button"]:first-of-type {
+  background: rgba(var(--white), 0.12) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  border-radius: var(--rounding-circle) !important;
+  color: rgba(var(--white), 0.95) !important;
+  padding: 0.3em 0.75em !important;
+  font-size: 0.88rem !important;
+  text-transform: none !important;
+}
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiChip-root {
+  background: rgba(var(--white), 0.12) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  border-radius: var(--rounding-circle) !important;
+  color: rgba(var(--white), 0.95) !important;
+  height: auto !important;
+  font-size: 0.78rem !important;
+}
+
+/* Drawer */
 .layout-mobile body:has(.MuiAppBar-root) .MuiDrawer-paper {
-  background-color: rgba(var(--darkest), 0.80) !important;
+  background-color: rgba(var(--darkest), 0.82) !important;
   backdrop-filter: blur(22px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
   border-right: 1px solid rgba(var(--white), 0.08) !important;
   border-radius: 0 var(--rounding-large) var(--rounding-large) 0 !important;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35) !important;
 }
-
-/* Extra bottom padding only while the now-playing bar is visible */
 .layout-mobile body:has(.nowPlayingBar:not(.hide)) .MuiDrawer-paper {
   padding-bottom: 5.8rem !important;
 }
 
-/* Soften page top padding so content sits comfortably under the floating AppBar */
+/* Content top spacing under floating bars */
 .layout-mobile body:has(.MuiAppBar-root) .mainAnimatedPages,
 .layout-mobile body:has(.MuiAppBar-root) #indexPage,
 .layout-mobile body:has(.MuiAppBar-root) .homeSectionsContainer {
-  padding-top: 0.35em !important;
+  padding-top: 0.25em !important;
+}
+/* Extra room when the second (library) toolbar is present */
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root:has(.MuiToolbar-root:nth-child(2)) ~ .mainAnimatedPages,
+.layout-mobile body:has(.MuiAppBar-root) .MuiAppBar-root:has(.MuiToolbar-root:nth-child(2)) ~ * .mainAnimatedPages {
+  padding-top: 0.5em !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.2  Cards, progress bars, indicators & home buttons
+   5.2  Cards, progress, home buttons, indicators
    ------------------------------------------------------------ */
-
-/* Slightly shorter progress bars feel better on small posters */
 .layout-mobile .itemProgressBar {
   height: 8px !important;
   border-radius: 20px !important;
 }
-
-/* Overlay buttons – still circular glass but a touch larger for fingers */
 .layout-mobile .cardOverlayButton-br .cardOverlayButton {
   width: 32px !important;
   height: 32px !important;
   transform: scale(1.05) !important;
 }
-
-/* Parental rating badge – keep the same visual language */
 .layout-mobile .mediaInfoOfficialRating {
   border: 1px solid rgba(var(--white), 1);
   border-radius: 7px;
@@ -3653,8 +3767,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   color: rgba(var(--white), 1);
   font-size: 100%;
 }
-
-/* Home library (“My Media”) buttons – denser, still glass */
 .layout-mobile #indexPage .homeLibraryButton,
 .layout-mobile .homeLibraryButton {
   max-width: none !important;
@@ -3664,59 +3776,45 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   font-size: 0.92rem !important;
   border-radius: var(--rounding) !important;
 }
-
-/* Reduce the desktop diagonal glint intensity on mobile (performance + less busy) */
+/* Soften desktop glint on mobile */
 .layout-mobile .cardBox:hover .cardScalable,
 .layout-mobile .cardBox:active .cardScalable {
   filter: brightness(1.05) contrast(1.06) saturate(1.08) !important;
 }
 .layout-mobile .cardBox:hover .cardScalable::after,
 .layout-mobile .cardBox:hover .cardScalable::before {
-  opacity: 0.55 !important;
+  opacity: 0.45 !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.3  Item detail page – clean vertical stack
-   ------------------------------------------------------------
-   Desktop uses CSS anchor positioning + fixed placement for logo,
-   summary card, action buttons and “Ends at”. All of that is
-   forced back to normal document flow on mobile.
+   5.3  Item detail page – stacked glass cards (feature parity)
    ------------------------------------------------------------ */
 
-/* Kill desktop grid / fixed / anchor behaviour */
+/* Primary container becomes a clean vertical stack */
 .layout-mobile #itemDetailPage .detailPagePrimaryContainer {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
-  gap: 0.85rem !important;
-  padding: 0.6rem 4% 1rem !important;
-  margin-bottom: 0.5rem !important;
-  position: relative !important;
+  gap: 0.75rem !important;
+  padding: 0.5rem 4% 0.85rem !important;
+  margin-bottom: 0.35rem !important;
 }
-
 .layout-mobile #itemDetailPage .detailPagePrimaryContent,
 .layout-mobile #itemDetailPage .detailSection {
   display: block !important;
 }
 
-/* Poster – centred, constrained width */
+/* Poster – centred, good size */
 .layout-mobile #itemDetailPage .detailImageContainer,
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
-  grid-column: auto !important;
-  grid-row: auto !important;
-  width: min(58vw, 220px) !important;
-  max-width: 220px !important;
-  margin: 0.4rem auto 0.15rem !important;
+  width: min(56vw, 210px) !important;
+  max-width: 210px !important;
+  margin: 0.35rem auto 0.1rem !important;
   padding: 0 !important;
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
   align-self: center !important;
   z-index: 2 !important;
 }
-
 .layout-mobile #itemDetailPage .detailImageContainer .card,
 .layout-mobile #itemDetailPage .detailImageContainer .cardBox,
 .layout-mobile #itemDetailPage .detailImageContainer .cardScalable {
@@ -3725,10 +3823,9 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border-radius: var(--rounding-large) !important;
   overflow: hidden !important;
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.48),
+    0 12px 32px rgba(0, 0, 0, 0.50),
     0 0 0 1px rgba(var(--white), 0.08) !important;
 }
-
 .layout-mobile #itemDetailPage .detailImageContainer .portraitCard .cardScalable {
   aspect-ratio: 2 / 3 !important;
 }
@@ -3736,58 +3833,44 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   aspect-ratio: 1 / 1 !important;
 }
 
-/* Detail logo (clearlogo) – normal flow, smaller */
+/* Clearlogo */
 .layout-mobile #itemDetailPage .detailLogo {
-  position: relative !important;
-  position-anchor: none !important;
-  bottom: auto !important;
-  left: auto !important;
-  top: auto !important;
-  right: auto !important;
-  width: min(72vw, 260px) !important;
+  width: min(70vw, 250px) !important;
   height: auto !important;
-  max-height: 3.1rem !important;
-  margin: 0.35rem auto 0.5rem !important;
+  max-height: 3rem !important;
+  margin: 0.25rem auto 0.4rem !important;
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55)) !important;
   pointer-events: none !important;
-  z-index: 3 !important;
 }
 
-/* Name / title area */
+/* Title / parent name */
 .layout-mobile #itemDetailPage .nameContainer,
 .layout-mobile #itemDetailPage .itemName,
 .layout-mobile #itemDetailPage .parentName {
-  position: static !important;
   text-align: center !important;
-  margin: 0.15rem 0 !important;
+  margin: 0.1rem 0 !important;
   max-width: none !important;
-  pointer-events: auto !important;
 }
-
 .layout-mobile #itemDetailPage .itemName {
-  font-size: 1.28rem !important;
+  font-size: 1.3rem !important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
+  color: rgba(var(--white), 0.96) !important;
 }
 
-/* Ratings / misc info row */
+/* Ratings / year / runtime row */
 .layout-mobile #itemDetailPage .itemMiscInfo-primary {
-  position: static !important;
-  position-anchor: none !important;
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  gap: 0.45rem 0.7rem !important;
+  gap: 0.4rem 0.65rem !important;
   width: 100% !important;
-  margin: 0.25rem 0 0.6rem !important;
-  top: auto !important;
-  left: auto !important;
+  margin: 0.2rem 0 0.5rem !important;
   font-size: 0.9rem !important;
 }
-
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
   background: rgba(var(--accent), 0.22) !important;
   border: 1.5px solid rgba(var(--accent), 0.55) !important;
@@ -3795,47 +3878,36 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 0.12rem 0.45rem !important;
   font-size: 0.8rem !important;
 }
-
-/* Hide the desktop “Ends at” fixed placement – it collides on mobile */
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .endsAt {
-  position: static !important;
-  font-size: 0.95rem !important;
+  font-size: 0.92rem !important;
   color: rgba(var(--white), 0.75) !important;
-  text-shadow: none !important;
 }
 
 
-/* ---------- 5.3.1  Action buttons (Play / Trailer / Favourite / …) ---------- */
+/* ---------- 5.3.1  Action buttons (Play / Resume / Trailer / …) ---------- */
 .layout-mobile #itemDetailPage .mainDetailButtons {
-  position: static !important;
-  position-anchor: none !important;
   display: flex !important;
   flex-wrap: nowrap !important;
   justify-content: flex-start !important;
   align-items: center !important;
   gap: 0.5rem !important;
   width: 100% !important;
-  max-width: 100% !important;
-  margin: 0.15rem 0 0.65rem !important;
-  padding: 0.15rem 0 0.35rem !important;
+  margin: 0.1rem 0 0.55rem !important;
+  padding: 0.1rem 0 0.25rem !important;
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  z-index: 5 !important;
 }
 .layout-mobile #itemDetailPage .mainDetailButtons::-webkit-scrollbar {
   display: none;
 }
-
-/* Reset any desktop fixed / order tricks */
 .layout-mobile #itemDetailPage .mainDetailButtons > * {
   position: static !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  transform: none !important;
   order: unset !important;
   flex-shrink: 0 !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
 }
 
 .layout-mobile #itemDetailPage .mainDetailButtons .detailButton {
@@ -3850,26 +3922,37 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   margin: 0 !important;
 }
 
-/* Primary Play / Resume */
+/* Primary Play / Resume – accent glass (matches desktop) */
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnResume {
-  min-width: 6.6rem !important;
-  padding: 0 1.25rem !important;
+  min-width: 6.8rem !important;
+  padding: 0 1.3rem !important;
   background: rgba(var(--accent), 0.88) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
   color: rgb(var(--darkest)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
-  box-shadow: 0 4px 14px rgba(var(--accent), 0.28) !important;
-  animation: none !important; /* disable desktop pulse on mobile */
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    0 4px 16px rgba(var(--accent), 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  font-weight: 700 !important;
+  animation: none !important;
+}
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:active {
+  transform: scale(0.96) !important;
 }
 
-/* Trailer + circular secondary buttons */
+/* Trailer pill */
 .layout-mobile #itemDetailPage .btnPlayTrailer {
   padding: 0 1.05rem !important;
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
   color: rgba(var(--white), 0.95) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
+/* Circular secondary buttons (Favourite / Watched / More) */
 .layout-mobile #itemDetailPage .btnPlaystate,
 .layout-mobile #itemDetailPage .btnUserRating,
 .layout-mobile #itemDetailPage .btnMoreCommands {
@@ -3881,50 +3964,48 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border-radius: 50% !important;
   background: rgba(var(--white), 0.20) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
+  color: rgba(var(--white), 0.95) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2) !important;
 }
 
-/* Hide trailer button on music (square cover) pages */
+/* Hide trailer on music (square cover) pages */
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .btnPlayTrailer {
   display: none !important;
 }
 
-/* Hide desktop-only Enhanced button positioning leftovers */
+/* Any leftover Enhanced / extra buttons */
 .layout-mobile #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
-  position: static !important;
   height: 40px !important;
   min-width: 40px !important;
+  border-radius: 50% !important;
+  background: rgba(var(--white), 0.16) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
 }
 
 
-/* ---------- 5.3.2  Summary / Details / Track cards ---------- */
+/* ---------- 5.3.2  Glass summary / details / tracks cards ---------- */
 .layout-mobile #itemDetailPage .detailSectionContent,
 .layout-mobile #itemDetailPage .itemDetailsGroup,
 .layout-mobile #itemDetailPage .trackSelections {
-  position: static !important;
-  position-anchor: none !important;
-  grid-column: auto !important;
-  grid-row: auto !important;
   width: 100% !important;
   max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 0 0.75rem 0 !important;
+  margin: 0 0 0.7rem 0 !important;
   padding: 1.05em 1.1em !important;
-  background: rgba(var(--darkest), 0.50) !important;
-  border: 1px solid rgba(var(--white), 0.13) !important;
+  background: rgba(var(--darkest), 0.52) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
   border-radius: var(--rounding-large) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.30) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
   box-sizing: border-box !important;
 }
 
-/* Tagline – simpler treatment (no heavy gradient text on mobile) */
+/* Tagline */
 .layout-mobile #itemDetailPage .detailSectionContent .tagline {
   font-size: 1.12rem !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
   line-height: 1.3 !important;
-  margin: 0 0 0.55rem 0 !important;
+  margin: 0 0 0.5rem 0 !important;
   padding-left: 0.65em !important;
   border-left: 0.22em solid rgb(var(--accent)) !important;
   background: none !important;
@@ -3938,25 +4019,25 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   display: none !important;
 }
 
+/* Overview text */
 .layout-mobile #itemDetailPage .detailSectionContent .detail-clamp-text,
 .layout-mobile #itemDetailPage .detailSectionContent .overview {
   font-size: 0.96rem !important;
   line-height: 1.55 !important;
   max-width: none !important;
-  color: rgba(var(--white), 0.80) !important;
+  color: rgba(var(--white), 0.82) !important;
   opacity: 1 !important;
 }
 
-/* Labels / values inside details & track selects */
+/* Labels / values */
 .layout-mobile #itemDetailPage .itemDetailsGroup .label,
 .layout-mobile #itemDetailPage .itemDetailsGroup .detailsGroupItemLabel,
 .layout-mobile #itemDetailPage .trackSelections .selectLabel {
   min-width: 5em !important;
   width: 5em !important;
   font-size: 0.88rem !important;
-  color: color-mix(in srgb, rgb(var(--accent)) 20%, rgba(var(--white), 0.60)) !important;
+  color: color-mix(in srgb, rgb(var(--accent)) 22%, rgba(var(--white), 0.58)) !important;
 }
-
 .layout-mobile #itemDetailPage .itemDetailsGroup .content,
 .layout-mobile #itemDetailPage .itemDetailsGroup .content a,
 .layout-mobile #itemDetailPage .itemDetailsGroup .detailsGroupItemValue {
@@ -3964,7 +4045,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   color: rgba(var(--white), 0.92) !important;
 }
 
-/* Track selection containers – full width, readable */
+/* Track selects – full-width glass pills */
 .layout-mobile .trackSelections .selectContainer {
   width: 100% !important;
   position: static !important;
@@ -3981,6 +4062,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background: rgba(var(--white), 0.08) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
   border-radius: 10px !important;
+  color: rgba(var(--white), 0.92) !important;
 }
 .layout-mobile .trackSelections .selectContainer #embyselect0,
 .layout-mobile .trackSelections .selectContainer #embyselect2,
@@ -3988,22 +4070,16 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background-color: rgba(var(--darkest), 0.75) !important;
   color: rgba(var(--white), 0.9) !important;
 }
-
-/* Make sure hidden desktop track rules don’t keep children invisible */
 .layout-mobile #itemDetailPage .trackSelections > *:nth-child(n+3) {
   visibility: visible !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.4  Music album / artist pages (square cover)
-   ------------------------------------------------------------
-   Desktop uses fixed anchors for title + metadata and a complex
-   vinyl hover. On mobile we collapse everything into a simple,
-   readable stack and keep the tracklist as a glass card.
+   5.4  Music album / artist pages
    ------------------------------------------------------------ */
 
-/* Disable the desktop vinyl sleeve / disc hover layers */
+/* Disable desktop vinyl hover layers (too heavy + desktop-only) */
 .layout-mobile #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::before,
 .layout-mobile #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::after {
   display: none !important;
@@ -4017,25 +4093,16 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding: 1rem 1.1rem !important;
 }
 
-/* Title + metadata back into normal flow */
+/* Title + metadata centred in normal flow */
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .nameContainer,
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemMiscInfo-primary {
-  position: static !important;
-  position-anchor: none !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  max-width: none !important;
-  margin: 0.2rem 0 !important;
-  pointer-events: auto !important;
   text-align: center !important;
   justify-content: center !important;
+  margin: 0.15rem 0 !important;
 }
-
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast,
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast > bdi {
-  font-size: 1.22rem !important;
+  font-size: 1.25rem !important;
   font-weight: 700 !important;
   white-space: normal !important;
   background: none !important;
@@ -4046,71 +4113,75 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   text-align: center !important;
 }
 
-/* Hide redundant artist line when clearlogo is present (same intent as desktop) */
+/* Hide redundant artist line when clearlogo is present */
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard):has(.detailLogo:not(.hide)) .parentName {
   display: none !important;
 }
 
-/* Tracklist card */
+/* Tracklist glass card */
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent {
   position: relative !important;
   top: 0 !important;
   width: 100% !important;
   max-width: none !important;
-  margin: 0.4rem 0 1.4rem 0 !important;
+  margin: 0.35rem 0 1.3rem 0 !important;
   padding: 0.35rem !important;
-  background: rgba(var(--darkest), 0.50) !important;
-  border: 1px solid rgba(var(--white), 0.13) !important;
+  background: rgba(var(--darkest), 0.52) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
   border-radius: var(--rounding-large) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.30) !important;
   box-sizing: border-box !important;
 }
-
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent h2,
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .sectionTitle {
-  font-size: 0.98rem !important;
+  font-size: 0.95rem !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.07em !important;
   color: rgb(var(--accent)) !important;
-  padding: 0.65rem 0.8rem 0.3rem !important;
+  padding: 0.6rem 0.75rem 0.3rem !important;
   margin: 0 !important;
 }
-
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem {
   position: relative !important;
   padding: 0.68rem 0.8rem 0.68rem 2.55rem !important;
   min-height: 2.9rem !important;
   border-radius: 14px !important;
-  margin: 0 0 0.15rem 0 !important;
+  margin: 0 0 0.12rem 0 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
 }
-
-/* Play badge – always sized for touch */
+.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover,
+.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:active {
+  background: linear-gradient(90deg, rgba(var(--accent), 0.28) 0%, rgba(var(--accent), 0.10) 70%, transparent 100%) !important;
+  border-color: rgba(var(--accent), 0.30) !important;
+  padding-left: 2.9rem !important;
+}
 .layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem::before {
   left: 0.5rem !important;
   width: 1.85rem !important;
   height: 1.85rem !important;
   font-size: 1.2rem !important;
 }
-
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover,
-.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:active {
-  padding-left: 2.9rem !important;
+.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemBodyText {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: rgba(var(--white), 0.92) !important;
+}
+.layout-mobile #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .secondary {
+  color: rgba(var(--white), 0.60) !important;
 }
 
 
 /* ------------------------------------------------------------
    5.5  Secondary content, cast, seasons, search, prefs
    ------------------------------------------------------------ */
-
 .layout-mobile #itemDetailPage .detailPageSecondaryContainer {
   padding: 0 4% 2.2em !important;
   max-width: none !important;
 }
-
-/* Cast / similar cards – a bit more compact */
 .layout-mobile #castContent .card.overflowPortraitCard,
 .layout-mobile #guestCastContent .card.overflowPortraitCard {
   width: 11.2em !important;
@@ -4119,26 +4190,20 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-mobile #similarCollapsible .card.overflowPortraitCard {
   width: 12em !important;
 }
-
-/* Seasons list – reset any desktop grid placement */
 .layout-mobile #itemDetailPage #listChildrenCollapsible {
-  grid-column: auto !important;
-  grid-row: auto !important;
   width: 100% !important;
-  margin: 0.75rem 0 0 0 !important;
+  margin: 0.6rem 0 0 0 !important;
   padding: 0 !important;
   transform: none !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
 }
-
-/* Search field – full width with comfortable side margins */
 .layout-mobile .searchFields .searchFieldsInner {
   max-width: none !important;
-  margin: 10px 0.7rem 0 !important;
+  margin: 10px 0.65rem 0 !important;
   padding: 0.42em 1.05em !important;
   border-radius: var(--rounding-circle) !important;
 }
-
-/* Preferences rows – denser touch targets */
 .layout-mobile #myPreferencesMenuPage .listItem {
   margin: 9px 0 !important;
   padding: 13px 16px !important;
@@ -4150,9 +4215,9 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
    5.6  Now-playing bar
    ------------------------------------------------------------ */
 .layout-mobile .appfooter:has(.nowPlayingBar:not(.hide)) {
-  left: 0.55em !important;
-  right: 0.55em !important;
-  bottom: 0.6em !important;
+  left: 0.5em !important;
+  right: 0.5em !important;
+  bottom: 0.55em !important;
   width: auto !important;
   background: rgba(var(--darkest), 0.58) !important;
   backdrop-filter: blur(24px) saturate(150%) !important;
@@ -4161,15 +4226,37 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border-radius: var(--rounding-large) !important;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42) !important;
 }
-
 .layout-mobile body:has(.nowPlayingBar:not(.hide)) .padded-bottom-page {
   padding-bottom: 6.2em !important;
 }
 
 
 /* ------------------------------------------------------------
-   5.7  Shared list / image size media queries
-   (kept from original theme – affect both mobile & smaller desktops)
+   5.7  Prevent party / aurora background outside lyrics page
+   ------------------------------------------------------------
+   The desktop party-stage rules are already scoped to
+   .layout-desktop + .lyricsContainer. On mobile we explicitly
+   neutralise any residual ::before / ::after on .backgroundContainer
+   so normal item / library pages never pick up the rainbow wash.
+   ------------------------------------------------------------ */
+.layout-mobile .backgroundContainer::before,
+.layout-mobile .backgroundContainer::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+
+/* Keep a subtle accent tint on mobile (matches desktop feel) without the party effect */
+.layout-mobile .backgroundContainer {
+  background-color: rgba(var(--accent), 0.22) !important;
+}
+
+
+/* ------------------------------------------------------------
+   5.8  Shared list / image size media queries
+   (kept from original theme)
    ------------------------------------------------------------ */
 @media all and (min-width: 105.01em) {
   .listItemImage.listItemImage-large.itemAction.lazy {
@@ -4272,6 +4359,5 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 /* ============================================================
    7. DEVELOPMENT
    ============================================================ */
-
 
 
