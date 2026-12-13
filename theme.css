@@ -30,6 +30,8 @@
 @import url('https://cdn.jsdelivr.net/gh/DeBendeBurcht/SpectraFin@latest/colorschemes/purple.css');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+@import url('https://googleapis.com');
+
 
 /* Primary typeface */
 body, h1, h2, h3, h4 {
@@ -205,7 +207,71 @@ button.emby-tab-button:nth-child(3) {
   box-shadow: 1px 1px 5px rgba(var(--dark), 0.25);
 }
 
-/* ---------- Tight-Corner Floating Buttons ---------- */
+/* ---------- Unified Card Overlay Buttons & Indicators (Home + Library) ---------- */
+/* 1. Watched & Count Badges (Top-Left / Top-Right) */
+.playedIndicator,
+.countIndicator {
+  color: rgb(var(--white)) !important;
+}
+.playedIndicator .material-icons,
+.playedIndicator svg {
+  color: rgb(var(--white)) !important;
+  fill: rgb(var(--white)) !important;
+}
+
+/* 2. Center Play Button */
+.cardOverlayFab-primary, /* Play Button state */
+.cardOverlayContainer > .cardOverlayButton:not(.cardOverlayButton-br .cardOverlayButton) {
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.05) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 16px rgba(var(--dark), 0.3) !important;
+  color: rgb(var(--white)) !important;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease !important;
+}
+.cardOverlayFab-primary:hover, /* Play Button hover */
+.cardOverlayContainer > .cardOverlayButton:not(.cardOverlayButton-br .cardOverlayButton):hover {
+  background: radial-gradient(circle, rgba(var(--dark), 0.22) 0%, rgba(var(--accent), 0.3) 68%) !important;
+  border-color: rgba(var(--accent), 0.2) !important;
+  color: rgb(var(--white)) !important;
+  scale: 1.06 !important;
+}
+.cardOverlayFab-primary:active, /* Play Button hold */
+.cardOverlayContainer > .cardOverlayButton:not(.cardOverlayButton-br .cardOverlayButton):active {
+  box-shadow: 0 0 3px 8px rgba(var(--accent), 0.45), 0 6px 24px 4px rgba(var(--dark), 0.55) !important;
+  border-color: rgba(var(--accent), 0.45) !important;
+  scale: 0.96 !important;
+}
+.cardOverlayContainer .MuiTouchRipple-root, /* Disable click ripple wave without hiding card icons */
+.cardOverlayContainer .paper-ripple,
+.cardOverlayContainer .paper-icon-button-light:not(.cardOverlayFab-primary)::after {
+  display: none !important;
+}
+.cardOverlayFab-primary .cardOverlayButtonIcon,
+.cardOverlayFab-primary .material-icons {
+  color: rgb(var(--white)) !important;
+  font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 100, 'opsz' 35 !important;
+}
+.cardOverlayFab-primary svg {
+  display: none !important;
+}
+.cardOverlayFab-primary:has(svg)::after {
+  content: "\e037" !important;
+  font-family: 'Material Symbols Rounded' !important;
+  font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 100, 'opsz' 30 !important;
+  font-size: 2.1rem !important;
+  line-height: 1 !important;
+  color: rgb(var(--white)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-left: 2px !important;
+}
+
+/* 3. Tight-Corner Floating Buttons (Watched / Favorite / More) */
+/* ---------- Tight-Corner Floating Buttons (Watched / Favorite / More) ---------- */
 .cardOverlayButton-br {
   position: absolute !important;
   top: 8px !important;
@@ -217,30 +283,75 @@ button.emby-tab-button:nth-child(3) {
   flex-direction: column !important;
   gap: 6px !important;
 }
+
 .cardOverlayButton-br .cardOverlayButton {
   width: 28px !important;
   height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
   background: rgba(var(--white-off), 0.35) !important;
   backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
   border: 1px solid rgba(var(--white), 0.1) !important;
-  border-radius: var(--rounding-circle) !important;
+  border-radius: 50% !important;
   box-shadow: 1px 1px 4px rgba(var(--dark), 0.25) !important;
+  color: rgb(var(--white)) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin: 0 !important;
-  font-size: 0.9rem !important;
   transform: scale(1.15) !important;
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease !important;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, color 0.2s ease !important;
 }
+
+.cardOverlayButton-br .cardOverlayButton .cardOverlayButtonIcon,
+.cardOverlayButton-br .cardOverlayButton .material-icons,
+.cardOverlayButton-br .cardOverlayButton svg {
+  font-size: 0.9rem !important;
+  line-height: 1 !important;
+  color: rgb(var(--white)) !important;
+  fill: rgb(var(--white)) !important;
+  font-variation-settings: 'FILL' 0, 'wght' 320, 'GRAD' 100, 'opsz' 30 !important;
+  transition: color 0.2s ease, fill 0.2s ease, font-variation-settings 0.2s ease !important;
+}
+
+/* Active Watched & Favorite State (Home & Library Views — Only fills when active) */
+.cardOverlayButton-br .cardOverlayButton[data-played="true"],
+.cardOverlayButton-br .cardOverlayButton[data-isfavorite="true"],
+.cardOverlayButton-br .cardOverlayButton:has(.playstatebutton-icon-played, .ratingbutton-icon-withrating) {
+  background: rgba(var(--accent), 0.28) !important;
+  border-color: rgba(var(--accent), 0.5) !important;
+}
+
+.cardOverlayButton-br .cardOverlayButton .playstatebutton-icon-played,
+.cardOverlayButton-br .cardOverlayButton .ratingbutton-icon-withrating,
+.cardOverlayButton-br .cardOverlayButton[data-played="true"] .cardOverlayButtonIcon,
+.cardOverlayButton-br .cardOverlayButton[data-isfavorite="true"] .cardOverlayButtonIcon,
+.cardOverlayButton-br .cardOverlayButton[data-played="true"] .material-icons,
+.cardOverlayButton-br .cardOverlayButton[data-isfavorite="true"] .material-icons,
+.cardOverlayButton-br .cardOverlayButton[data-played="true"] svg,
+.cardOverlayButton-br .cardOverlayButton[data-isfavorite="true"] svg {
+  color: rgb(var(--accent)) !important;
+  fill: rgb(var(--accent)) !important;
+  font-variation-settings: 'FILL' 1, 'wght' 450, 'GRAD' 100, 'opsz' 30 !important;
+}
+
+/* Hover State (Tints circle & icon, keeps outline) */
 .cardOverlayButton-br .cardOverlayButton:hover {
   transform: scale(1.1) !important;
   background: rgba(var(--accent), 0.35) !important;
   border-color: rgba(var(--accent), 0.3) !important;
 }
-.cardOverlayButton-br .cardOverlayButtonIcon {
-  font-size: 0.85rem !important;
+
+.cardOverlayButton-br .cardOverlayButton:hover .cardOverlayButtonIcon,
+.cardOverlayButton-br .cardOverlayButton:hover .material-icons,
+.cardOverlayButton-br .cardOverlayButton:hover svg {
+  color: rgb(var(--accent)) !important;
+  fill: rgb(var(--accent)) !important;
 }
+
+
 
 /* ---------- Cinematic Faded-Curve Diagonal Glint ---------- */
 .cardScalable {
@@ -291,12 +402,22 @@ button.emby-tab-button:nth-child(3) {
   transition: background-position 1.05s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease !important;
 }
 
+
 /* ---------- UI Cleanups & Native Transitions ---------- */
-.cardBox:hover .cardOverlayContainer {
+.cardOverlayContainer {
+  opacity: 0 !important;
+  pointer-events: none !important;
   background-color: transparent !important;
   background: transparent !important;
   backdrop-filter: none !important;
+  transition: opacity 0.2s ease !important;
 }
+
+.cardBox:hover .cardOverlayContainer {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
 .cardIndicators, .playedIndicator, .countIndicator {
   transition: opacity 0.25s ease, filter 0.25s ease !important;
   opacity: 1;
@@ -417,12 +538,13 @@ fieldset {
   border-radius: 0 var(--rounding) !important;
   box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5);
   background: rgba(var(--accent), 1) !important;
-  color: rgba(var(--darkest), 1) !important;
+  color: rgb(var(--white)) !important;
   font-weight: bold;
   position: absolute;
   right: 0;
   top: 0;
 }
+
 .missingIndicator,
 .unairedIndicator {
   box-shadow: 1px 1px 5px 1px rgba(var(--darkest), 0.5);
@@ -1216,7 +1338,7 @@ body:has(.MuiAppBar-root) .MuiButton-root[aria-current="page"] {
   border-radius: var(--rounding-circle) !important;
 }
 body:has(.MuiAppBar-root) .MuiButton-root:hover,
-body:has(.MuiAppBar-root) .MuiIconButton-root:hover {
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.cardOverlayButton):hover {
   background-color: rgba(var(--accent), 0.35) !important;
   color: rgb(var(--darkest)) !important;
   border-radius: var(--rounding-circle) !important;
@@ -1309,8 +1431,8 @@ body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected) .MuiTouchRipple-child 
 .headerSyncButton,
 .headerCastButton,
 .headerSearchButton,
-.paper-icon-button-light,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton) {
+.paper-icon-button-light:not(.cardOverlayButton),
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton) {
   position: relative;
   background: transparent !important;
   border-radius: var(--rounding) !important;
@@ -1323,14 +1445,13 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton) {
 .headerSyncButton::before,
 .headerCastButton::before,
 .headerSearchButton::before,
-.paper-icon-button-light::before,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton)::before {
+.paper-icon-button-light:not(.cardOverlayButton)::before,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton)::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background: rgba(var(--accent), 0);
-
   outline-offset: -1px;
   z-index: -1;
   transition: all 0.3s ease !important;
@@ -1341,23 +1462,22 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton)::before {
 .headerSyncButton:hover::before,
 .headerCastButton:hover::before,
 .headerSearchButton:hover::before,
-.paper-icon-button-light:hover::before,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):hover::before {
+.paper-icon-button-light:not(.cardOverlayButton):hover::before,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):hover::before {
   background: rgba(var(--accent), 0.38) !important;
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   outline-color: rgba(var(--white), 0.14);
   border-radius: 50%;
   box-shadow: 0 4px 14px rgba(var(--accent), 0.25);
-
 }
 
-
-.paper-icon-button-light:hover,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):hover {
-color: rgb(var(--accent)) !important;
-filter: brightness(1.1)  !important;
+.paper-icon-button-light:not(.cardOverlayButton):hover,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):hover {
+  color: rgb(var(--accent)) !important;
+  filter: brightness(1.1) !important;
 }
+
 
 
 /* ---------- Snappy tactile click states for Header Icon Buttons ---------- */
@@ -2769,10 +2889,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 
 
-
-
-
-
 /* ------------------------------------------------------------
    4.3  Now-playing music bar (desktop)
    ------------------------------------------------------------ */
@@ -2808,6 +2924,732 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   font-size: 95% !important;
   width: 13.6em !important;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------------------------------------------
+   4.5  Music Album & Artist Page (Desktop)
+   ------------------------------------------------------------ */
+
+/* ---------- 4.5.1 Album Cover, Opening Sleeve & Iridescent Vinyl Disc ---------- */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
+  width: clamp(260px, calc(100cqi - 54.5rem), 340px) !important;
+  overflow: visible !important;
+}
+
+/* Layer -2 (.detailImageContainer::before): Theme-tinted inner paper sleeve */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 2px !important;
+  border-radius: var(--rounding-large) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, rgb(var(--accent)) 28%, #e4eeea) 0%,
+    color-mix(in srgb, rgb(var(--accent)) 16%, #18231e) 18%,
+    #111815 100%
+  ) !important;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(var(--accent), 0.30),
+    0 0 0 1px rgba(var(--white), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  opacity: 0 !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard):hover::before {
+  opacity: 1 !important;
+  transform: translateY(-7px) !important;
+}
+
+/* Layer -1 (.detailImageContainer::after): Iridescent vinyl disc sliding out above back-sleeve */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 11% !important;
+  left: 11% !important;
+  width: 78% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(
+      circle,
+      rgba(var(--darkest), 0.98) 0% 5.5%,
+      rgba(255, 255, 255, 0.42) 6% 7.4%,
+      rgb(var(--accent)) 7.8% 25.5%,
+      rgba(6, 10, 8, 0.96) 26% 28.5%,
+      transparent 29%
+    ),
+    conic-gradient(
+      from 20deg,
+      rgba(var(--accent), 0.36) 0deg,
+      rgba(130, 170, 255, 0.28) 38deg,
+      rgba(255, 135, 210, 0.24) 72deg,
+      rgba(10, 14, 12, 0.2) 115deg,
+      rgba(var(--accent), 0.38) 175deg,
+      rgba(120, 235, 220, 0.30) 215deg,
+      rgba(195, 130, 255, 0.24) 252deg,
+      rgba(10, 14, 12, 0.2) 300deg,
+      rgba(var(--accent), 0.36) 360deg
+    ),
+    radial-gradient(
+      circle,
+      #0c120f 0% 34%,
+      #16221c 39%,
+      #0b100e 44%,
+      #192821 49%,
+      #0b100e 54%,
+      #18261f 59%,
+      #0b100e 64%,
+      #17241e 68%,
+      #090d0b 72%
+    ) !important;
+  box-shadow:
+    0 -4px 26px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(var(--accent), 0.32),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.32),
+    inset 0 2px 10px rgba(var(--accent), 0.42) !important;
+  opacity: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  will-change: transform, opacity !important;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard):hover::after {
+  opacity: 1 !important;
+  transform: translateY(-38%) rotate(35deg) !important;
+}
+
+/* Layer 0 (.card & .cardBox): Transparent outer corners + solid inner backing shield */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .card,
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .cardBox {
+  position: relative !important;
+  opacity: 1 !important;
+  background-color: transparent !important;
+  border-radius: var(--rounding-large) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease !important;
+}
+
+/* Solid opaque shield inside .cardBox so the vinyl behind it can never bleed through */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .cardBox::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px !important;
+  border-radius: var(--rounding-large) !important;
+  background-color: rgb(var(--darkest)) !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .cardScalable {
+  position: relative !important;
+  z-index: 1 !important;
+  background-color: transparent !important;
+  border-radius: var(--rounding-large) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .cardImageContainer,
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .cardContent {
+  opacity: 1 !important;
+  border-radius: var(--rounding-large) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard):hover .card {
+  transform: translateY(2px) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard):hover .cardBox {
+  box-shadow:
+    0 -10px 24px rgba(var(--white), 0.16),
+    0 -3px 14px rgba(var(--accent), 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+
+
+
+
+
+/* ---------- 4.5.2 Music Header, Metadata Bar & Genre Box ---------- */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .btnPlayTrailer {
+  display: none !important;
+}
+
+/* Hide redundant artist text when Artist clearlogo is visible */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard):has(.detailLogo:not(.hide)) .parentName {
+  display: none !important;
+}
+
+/* Hide redundant artist text when Artist clearlogo is visible */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard):has(.detailLogo:not(.hide)) .parentName {
+  display: none !important;
+}
+
+/* Line 1: Album Title anchored cleanly in the top-left of the Summary card */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .nameContainer {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  top: calc(anchor(top) + 0.95rem) !important;
+  left: calc(anchor(left) + 1.35rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-width: 41rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast,
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast > bdi {
+  opacity: 1 !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: rgba(var(--white), 0.96) !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast,
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast > bdi {
+  opacity: 1 !important;
+  font-size: 1.55rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  background: linear-gradient(
+    95deg,
+    color-mix(in srgb, rgb(var(--accent)) 45%, #ffffff) 0%,
+    rgba(255, 255, 255, 0.98) 62%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Top Summary card: sized cleanly for the 2 anchored rows (Album Title + Metadata row) */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .detailSectionContent {
+  display: block !important;
+  height: 5.45rem !important;
+  min-height: 5.45rem !important;
+  max-height: 5.45rem !important;
+  padding: 0 1.35rem !important;
+  background: rgba(var(--darkest), 0.46) !important;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(var(--white), 0.12) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemDetailsGroup {
+  background: rgba(var(--darkest), 0.46) !important;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(var(--white), 0.12) !important;
+}
+
+/* Line 2: Anchor 6 tracks 19m 2016 + Enhanced icons directly beneath the Album Title */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemMiscInfo-primary {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  top: calc(anchor(top) + 3.15rem) !important;
+  left: calc(anchor(left) + 1.35rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  align-items: center !important;
+  z-index: 6 !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .detailSectionContent .overview,
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .detailSectionContent .detail-clamp-text,
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .detailSectionContent .tagline {
+  display: none !important;
+}
+
+/* Hide redundant artist list on all music album pages (already shown under each song) */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .parentName {
+  display: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- 4.5.3 Tracklist Card & Base Song Rows ---------- */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent {
+  position: relative !important;
+  top: -6.6rem !important;
+  z-index: 5 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 44rem !important;
+  margin: 0 0 -2rem calc(clamp(260px, calc(100cqi - 54.5rem), 340px) + 4.05rem) !important;
+  background: rgba(var(--darkest), 0.46) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+  border-radius: var(--rounding-large) !important;
+  padding: 0.45rem !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(var(--white), 0.12) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .itemsContainer {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent h2,
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .sectionTitle {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: rgb(var(--accent)) !important;
+  padding: 0.75rem 0.9rem 0.4rem !important;
+  margin: 0 !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem {
+  position: relative !important;
+  contain: none !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 16px !important;
+  border: 1px solid transparent !important;
+  border-bottom: 1px solid rgba(var(--white), 0.06) !important;
+  padding: 0.62rem 0.95rem 0.62rem 2.85rem !important;
+  /* Replace margin: 0 !important; inside .listItem in 4.5.3 with: */
+  margin: 0 0 0.2rem 0 !important;
+ !important;
+  min-height: 2.85rem !important;
+  cursor: pointer !important;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:last-child {
+  border-bottom-color: transparent !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:last-child {
+  border-bottom-color: transparent !important;
+  margin-bottom: 0 !important;
+}
+
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemAside,
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemImage {
+  display: none !important;
+}
+
+
+
+
+
+
+
+
+/* ---------- 4.5.4 Song Hover, Play Badge & Typography ---------- */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent), 0.28) 0%,
+    rgba(var(--accent), 0.10) 65%,
+    rgba(var(--white), 0.04) 100%
+  ) !important;
+  border-color: rgba(var(--accent), 0.35) !important;
+  padding-left: 3.45rem !important;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  transform: none !important;
+}
+
+/* Tactile click compression on the song row */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:active {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent), 0.44) 0%,
+    rgba(var(--accent), 0.18) 70%,
+    rgba(var(--white), 0.08) 100%
+  ) !important;
+  border-color: rgba(var(--accent), 0.65) !important;
+  transform: scale(0.988) !important;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease !important;
+}
+
+/* Larger outlined Play icon on hover with optical centering inside the circle */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem::before {
+  content: "\e037" !important;
+  font-family: "Material Symbols Rounded" !important;
+  font-size: 1.42rem !important;
+  line-height: 1 !important;
+  font-variation-settings: "FILL" 0, "wght" 420, "GRAD" 100, "opsz" 30 !important;
+  box-sizing: border-box !important;
+  position: absolute !important;
+  left: 0.72rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) scale(0.82) !important;
+  width: 2.1rem !important;
+  height: 2.1rem !important;
+  padding-left: 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  background: rgba(var(--accent), 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: rgb(var(--white)) !important;
+  box-shadow:
+    0 2px 12px rgba(var(--accent), 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.18s ease,
+    font-variation-settings 0.2s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover::before {
+  opacity: 1 !important;
+  transform: translateY(-50%) scale(1) !important;
+}
+
+/* Fills solid & pops forward cleanly on click */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:active::before {
+  opacity: 1 !important;
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 100, "opsz" 30 !important;
+  transform: translateY(-50%) translateX(1.5px) scale(0.94) !important;
+  background: rgba(var(--accent), 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    0 0 16px rgba(var(--accent), 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.14s ease,
+    font-variation-settings 0.14s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .itemsContainer .listItem .listItemIndex {
+  position: absolute !important;
+  left: 1.05rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 1.85rem !important;
+  text-align: left !important;
+  color: rgba(var(--white), 0.45) !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  pointer-events: none !important;
+  transition: opacity 0.18s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .itemsContainer .listItem:hover .listItemIndex {
+  opacity: 0 !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemBody {
+  position: static !important;
+  contain: none !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemBodyText {
+  position: static !important;
+  contain: none !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  color: rgba(var(--white), 0.92) !important;
+  transition: color 0.18s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemBodyText::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: 16px !important;
+  cursor: pointer !important;
+  z-index: 6 !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover .listItemBodyText {
+  color: rgb(var(--white)) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .secondary {
+  color: rgba(var(--white), 0.62) !important;
+  margin: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+  transition: color 0.18s ease !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover .secondary {
+  color: rgb(var(--accent)) !important;
+}
+
+
+/* Proximity border reveal: illuminates neighboring song outlines when hovering nearby */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent:hover .listItem {
+  border-color: rgba(var(--white), 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:has(+ .listItem:hover),
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover + .listItem {
+  border-color: rgba(var(--accent), 0.24) !important;
+  background: rgba(var(--accent), 0.06) !important;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(var(--accent), 0.18) !important;
+}
+
+
+
+
+
+
+
+
+/* ---------- 4.5.6 Party Stage Lyrics (3D Drum Compression, Responsive Width & Stage Flashes) ---------- */
+@keyframes spectra-party-drift {
+  0% {
+    transform: translate(-6%, -4%) rotate(0deg) scale(1.18);
+  }
+  33% {
+    transform: translate(7%, -6%) rotate(120deg) scale(1.34);
+  }
+  66% {
+    transform: translate(-5%, 6%) rotate(240deg) scale(1.24);
+  }
+  100% {
+    transform: translate(-6%, -4%) rotate(360deg) scale(1.18);
+  }
+}
+
+@keyframes spectra-party-flash {
+  0%, 18%, 24%, 62%, 68%, 100% {
+    opacity: 0;
+    transform: translate(-20%, -15%) scale(0.9);
+  }
+  20% {
+    opacity: 0.22;
+    transform: translate(15%, -10%) scale(1.15);
+  }
+  64% {
+    opacity: 0.18;
+    transform: translate(-12%, 14%) scale(1.2);
+  }
+}
+
+/* Exponential 3D cylinder curve: tight vertical spacing & small scale at top/bottom, expansive in center */
+@keyframes spectra-lyric-viewport-curve {
+  0% {
+    transform: translateY(2.6rem) scale(0.42);
+    opacity: 0.22;
+    text-shadow: none;
+  }
+  22% {
+    transform: translateY(1.1rem) scale(0.66);
+    opacity: 0.52;
+    text-shadow: 0 0 8px rgba(var(--accent), 0.12);
+  }
+  42% {
+    transform: translateY(0.15rem) scale(0.96);
+    opacity: 0.82;
+    text-shadow: 0 0 14px rgba(var(--accent), 0.35);
+  }
+  50% {
+    transform: translateY(0) scale(1.65);
+    opacity: 1;
+    text-shadow:
+      0 0 32px rgba(var(--accent), 1),
+      0 0 68px rgba(var(--deep-blue), 0.6),
+      0 6px 24px rgba(0, 0, 0, 0.75);
+  }
+  58% {
+    transform: translateY(-0.15rem) scale(0.96);
+    opacity: 0.82;
+    text-shadow: 0 0 14px rgba(var(--accent), 0.35);
+  }
+  78% {
+    transform: translateY(-1.1rem) scale(0.66);
+    opacity: 0.52;
+    text-shadow: 0 0 8px rgba(var(--accent), 0.12);
+  }
+  100% {
+    transform: translateY(-2.6rem) scale(0.42);
+    opacity: 0.22;
+    text-shadow: none;
+  }
+}
+
+/* Full-screen aurora ONLY while the active lyrics page is visible (:not(.hide)) */
+.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: -18vmax !important;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(var(--accent), 0.36) 0%, transparent 45%),
+    radial-gradient(circle at 78% 32%, rgba(var(--deep-blue), 0.30) 0%, transparent 46%),
+    radial-gradient(circle at 65% 76%, rgba(var(--cherry-red), 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 30% 74%, rgba(var(--honey-yellow), 0.20) 0%, transparent 44%) !important;
+  filter: blur(58px) saturate(160%) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  animation: spectra-party-drift 34s ease-in-out infinite !important;
+}
+
+/* Soft blurred white stage flashes ONLY while the active lyrics page is visible (:not(.hide)) */
+.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: -10vmax !important;
+  background:
+    radial-gradient(circle at 32% 38%, rgba(255, 255, 255, 0.75) 0%, transparent 32%),
+    radial-gradient(circle at 72% 62%, rgba(255, 255, 255, 0.65) 0%, transparent 36%) !important;
+  filter: blur(75px) !important;
+  mix-blend-mode: screen !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  animation: spectra-party-flash 9s ease-in-out infinite !important;
+}
+
+/* Open floating lyric stage — spans screen width with safe horizontal margins */
+.layout-desktop .lyricsContainer {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: calc(100vw - 8rem) !important;
+  margin: 0 auto 6.5rem !important;
+  padding: 2rem 3rem !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  scroll-behavior: smooth !important;
+}
+
+/* Responsive lyric lines — dynamically fit screen width with safe margin when scaled to 1.65x */
+.layout-desktop #lyricsPage .lyricsLine,
+.layout-desktop .lyricsContainer .lyricsLine {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: min(56rem, 56vw) !important;
+  margin: 0.95rem auto !important;
+  padding: 0.2rem 1rem !important;
+  text-align: center !important;
+  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif !important;
+  font-size: clamp(1.35rem, 1.9vw, 1.85rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform-origin: center center !important;
+  will-change: transform, opacity !important;
+  cursor: pointer !important;
+  animation: spectra-lyric-viewport-curve linear both !important;
+  animation-timeline: view(block) !important;
+  animation-range: cover 4% cover 96% !important;
+}
+
+.layout-desktop .lyricsContainer .lyricsLine * {
+  color: #ffffff !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+/* Hovering any line brings it sharp & glowing */
+.layout-desktop .lyricsContainer .lyricsLine:hover {
+  opacity: 1 !important;
+  color: #ffffff !important;
+  text-shadow:
+    0 0 28px rgba(var(--accent), 0.95),
+    0 0 52px rgba(var(--deep-blue), 0.55) !important;
+}
+
+/* Keep party aurora & stage flashes paused by default, and run ONLY while music is actively playing */
+.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::before,
+.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::after {
+  animation-play-state: paused !important;
+}
+
+.layout-desktop body:has(.page:not(.hide) .lyricsContainer):has(.nowPlayingBar .pause, .nowPlayingBar [title*="Pause"]) .backgroundContainer::before,
+.layout-desktop body:has(.page:not(.hide) .lyricsContainer):has(.nowPlayingBar .pause, .nowPlayingBar [title*="Pause"]) .backgroundContainer::after {
+  animation-play-state: running !important;
+}
+
+
+
 
 
 
@@ -2954,5 +3796,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 /* ============================================================
    7. DEVELOPMENT
    ============================================================ */
+
 
 
