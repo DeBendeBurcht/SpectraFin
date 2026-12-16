@@ -739,26 +739,29 @@ a[data-role="button"] {
 /* ------------------------------------------------------------
    3.4  Media player / OSD / sliders
    ------------------------------------------------------------ */
-/* Media player volume slider (rotated) */
+/* Media player volume slider — horizontal bar, appears above the mute button */
 .osdVolumeSliderContainer {
-  flex-grow: 1;
-  min-width: 3em;
-  min-height: 4em;
-  width: 6.5em;
-  height: 2em;
-  padding: 20px 2px !important;
+  flex-grow: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 15em;
+  height: 1em;
+  padding: 9px 16px !important;
+  box-sizing: content-box;
   opacity: 0;
   visibility: hidden;
   position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0; /* anchored to .volumeButtons (made position:relative below), sits above the mute button */
   transition: opacity 0.3s ease 1s, visibility 0s linear 1s;
   pointer-events: none;
-  transform-origin: top left;
-  transform: rotate(-90deg);
-  background: rgba(var(--dark), 0.25) !important;
-  backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(var(--white), 0.1) !important;
+  transform: none !important; /* JF applies an inline rotation to this popup; kill it */
+  /* Theme-consistent chip: no backdrop blur inside the player (flash fix), so a denser dark
+     fill with a light hairline edge reads as the same glass material */
+  background: linear-gradient(135deg, rgba(var(--darkest), 0.82), rgba(var(--dark), 0.70)) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
   border-radius: var(--rounding) !important;
-  box-shadow: 0 4px 12px rgba(var(--darkest), 0.2);
+  box-shadow: 0 6px 18px rgba(var(--darkest), 0.4);
 }
 .buttonMute {
   position: relative;
@@ -779,22 +782,27 @@ a[data-role="button"] {
   pointer-events: auto;
   transition: opacity 0.3s ease, visibility 0s;
 }
+/* Horizontal track: no rotation, pinned left/right inside the pill, vertically centered.
+   JF's JS also inline-rotates the track for the old vertical look — !important cancels it */
 .osdVolumeSliderContainer .sliderBubbleTrack {
-  left: 0;
-  margin: 4.1em 5em;
+  left: 16px !important;
+  right: 16px !important;
+  top: 50%;
+  margin: 0 !important;
   position: absolute;
-  right: 0;
-  transform: rotate(90deg);
+  transform: none !important;
 }
 .osdVolumeSlider.mdl-slider.mdl-js-slider.mdl-slider-hoverthumb {
   display: initial;
   position: absolute;
-  left: 4% !important;
-  max-width: 92% !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 .volumeButtons {
   display: flex;
   margin: 0 1em 0 0.29em;
+  position: relative; /* containing block for the absolute-positioned volume popup */
 }
 
 /* ---------- OSD glass panels ---------- */
@@ -2186,6 +2194,16 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 #videoOsdPage * {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+/* The player header was styled as a glass pill on menus (inset margins + shadow, rounded corners);
+   inside the player that left a stray shadow band across the top */
+.osdHeader.skinHeader-withBackground {
+  box-shadow: none !important;
+  border: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+  width: 100% !important;
+  border-radius: 0 !important;
 }
 
 /* Rating star color & parental rating badge (base; desktop/mobile refine below) */
