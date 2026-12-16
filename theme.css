@@ -95,12 +95,18 @@ body, h1, h2, h3, h4 {
 
 /* (detail-page title/tab/hidden-element cleanups moved to 4.1 sub-section 0, where the rest of the detail system lives) */
 
-/* ---------- Floating Progress Bar ---------- */
+/* ---------- Floating Progress Bar ----------
+   Track uses the same glass recipe as the non-hovered play fab (§3.1 cardOverlayFab-primary):
+   radial dark→off-white tint + blur(4px) + hairline edge + soft drop shadow */
 .itemProgressBar {
-  backdrop-filter: blur(2px);
-  background: rgba(var(--white-off), 0.35) !important;
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.05) !important;
+  box-shadow: 0 4px 16px rgba(var(--dark), 0.3) !important;
+  box-sizing: border-box;
   height: 10px;
-  border-radius: 30px;
+  border-radius: var(--rounding-circle);
 }
 .itemProgressBarForeground {
   background: rgb(var(--accent));
@@ -199,12 +205,13 @@ body, h1, h2, h3, h4 {
   min-height: 28px !important;
   padding: 0 !important;
   margin: 0 !important;
-  background: rgba(var(--white-off), 0.35) !important;
-  backdrop-filter: blur(2px) !important;
-  -webkit-backdrop-filter: blur(2px) !important;
-  border: 1px solid rgba(var(--white), 0.1) !important;
+  /* Same glass recipe as the resting play fab / progress track: radial tint + blur(4px) + hairline + soft shadow */
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.05) !important;
   border-radius: 50% !important;
-  box-shadow: 1px 1px 4px rgba(var(--dark), 0.25) !important;
+  box-shadow: 0 2px 8px rgba(var(--dark), 0.3) !important;
   color: rgb(var(--white)) !important;
   display: flex !important;
   align-items: center !important;
@@ -2410,18 +2417,26 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   display: none !important;
 }
 
-/* Plain text when there is only 1 option (disabled select ” no box) */
+/* Plain text when there is only 1 option (disabled select — no box) */
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
   width: auto !important;
   background: transparent !important;
   border: none !important;
-  padding: 0 !important;
+  border-radius: 8px !important; /* grey select fill renders as a rounded rect */
+  box-shadow: -0.55em 0 0 rgba(0, 0, 0, 0.35), 0.55em 0 0 rgba(0, 0, 0, 0.35) !important; /* could not figure out a propper solution withouut a box shadow so box shadow it is. */
+  padding: 0.2em 0 !important;
   color: rgba(var(--white), 0.95) !important;
   opacity: 1 !important;
   font-weight: 500 !important;
   appearance: none !important;
   -webkit-appearance: none !important;
   cursor: default !important;
+}
+
+/* Same for the grey fill the base .detailTrackSelect rule paints on every track select */
+.layout-desktop #itemDetailPage .trackSelections .selectContainer .detailTrackSelect,
+.layout-desktop #itemDetailPage .trackSelections .selectContainer select {
+  border-radius: 8px !important;
 }
 
 /* Glass pill box ONLY when there is an interactive dropdown (aligned with plain track text above) */
@@ -2858,6 +2873,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     0 4px 14px rgba(var(--accent), 0.12),
     0 0 18px rgba(var(--accent), 0.06);
 }
+
+
 
 .layout-desktop #itemDetailPage .btnPlayTrailer:hover,
 .layout-desktop #itemDetailPage .btnPlaystate:hover,
