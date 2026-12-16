@@ -18,7 +18,7 @@
       4.2  Cast, scenes, header sizing, aesthetics
       4.3  Now-playing music bar
      4.4  Seasons
-     4.5  Music album & artist (vinyl, tracklist, party-stage lyrics)
+     4.5  Music album & artist (vinyl, DVD-case series poster, tracklist, party-stage lyrics)
    5. MOBILE SPECIFIC
    6. TV SPECIFIC
    7. DEVELOPMENT
@@ -2912,6 +2912,8 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard):hover::after {
   opacity: 1 !important;
   transform: translateY(-38%) rotate(35deg) !important;
+  /* delay only applies going in: sleeve starts opening first, disc slides out just after; it slips back immediately on mouse-out */
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, opacity 0.22s ease 0.14s !important;
 }
 
 /* Layer 0 (.card & .cardBox): Transparent outer corners + solid inner backing shield */
@@ -2958,6 +2960,166 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
     0 -10px 24px rgba(var(--white), 0.16),
     0 -3px 14px rgba(var(--accent), 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+/* ---------- Series Poster: DVD Case Nudge & Disc Slide ----------
+   Sibling of the vinyl effect (squareCard = sleeve + vinyl).
+   Series posters use .portraitCard: case nudges open, DVD slides out of the top. */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) {
+  overflow: visible !important;
+}
+
+/* Layer -2: DVD case back panel — container pseudo-element, sized to the poster image box via CSS anchors */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard)::before {
+  content: "" !important;
+  position: absolute !important;
+  top: anchor(top) !important;
+  left: anchor(left) !important;
+  bottom: auto !important;
+  width: anchor-size(--posterCard width) !important;
+  height: anchor-size(--posterCard height) !important; /* exact poster-image box — no title-strip overshoot */
+  border-radius: var(--rounding-large) !important;
+  /* solid light "paper" — the record sleeve's white-ish tone, flattened to one color as requested */
+  background-color: color-mix(in srgb, rgb(var(--accent)) 24%, #e8f0ec) !important;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(var(--accent), 0.30),
+    0 0 0 1px rgba(var(--white), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset -1px 0 0 rgba(255, 255, 255, 0.45),
+    inset -9px 0 18px rgba(0, 0, 0, 0.45),
+    inset 4px 0 8px rgba(0, 0, 0, 0.45) !important; /* sleeve-style light rim lines top & right + spine/open-edge creases */
+  opacity: 0 !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  transform-origin: bottom left !important; /* constant in BOTH states — an origin that flips at un-hover was causing the deflate/snap */
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+}
+
+/* lid opens upward (translateY), slight shrink tucks it behind the poster, small rotation for the hand-opened feel — tuned by hand */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard):hover::before {
+  opacity: 1 !important;
+  transform: scaleY(0.97) scaleX(0.97) translateY(-22px) rotate(-2deg) !important;
+}
+
+/* Layer -1: the DVD — mirror-silver disc w/ characteristic hub + mirror band, hidden behind poster until hover */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 12% !important;
+  left: 10% !important;
+  width: 75% !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  background:
+    /* thin translucent rim band on the outer ~5% — the polycarbonate edge of a real disc, brighter toward the very edge */
+    radial-gradient(
+      circle,
+      transparent 0% 94%,
+      rgba(255, 255, 255, 0.16) 95.5%,
+      rgba(255, 255, 255, 0.38) 98.5%,
+      rgba(255, 255, 255, 0.05) 100%
+    ),
+    /* spindle hole: transparent center + crisp white hub ring (mask punches the hole so the conic never shows through) */
+    radial-gradient(
+      circle,
+      transparent 0% 6%,
+      rgba(255, 255, 255, 0.85) 6.5% 9%,
+      rgba(150, 158, 170, 0.60) 9.5% 11%,
+      transparent 11.5%
+    ),
+    /* inner mirror band: bright reflective ring between hub and data area */
+    radial-gradient(
+      circle,
+      transparent 0% 12%,
+      rgba(255, 255, 255, 0.55) 14% 20%,
+      rgba(230, 236, 244, 0.35) 22% 28%,
+      transparent 30%
+    ),
+    /* rainbow diffraction sheen over mirror silver */
+    conic-gradient(
+      from 30deg,
+      rgba(255, 255, 255, 0.30) 0deg,
+      rgba(180, 220, 255, 0.35) 35deg,
+      rgba(255, 190, 230, 0.30) 75deg,
+      rgba(190, 255, 220, 0.32) 120deg,
+      rgba(210, 200, 255, 0.30) 170deg,
+      rgba(255, 220, 190, 0.32) 220deg,
+      rgba(190, 230, 255, 0.30) 280deg,
+      rgba(255, 255, 255, 0.30) 360deg
+    ),
+    /* mirror-silver base: darker mid-ring so the disc reads reflective, not flat */
+    radial-gradient(
+      circle,
+      #e8ecf2 0% 30%,
+      #c9cfda 45%,
+      #aeb6c4 62%,
+      #d4d9e2 80%,
+      #eef1f6 100%
+    ) !important;
+  -webkit-mask-image: radial-gradient(circle, transparent 0% 6%, #000 6.5% 100%); /* real spindle hole */
+  mask-image: radial-gradient(circle, transparent 0% 6%, #000 6.5% 100%);
+  box-shadow:
+    0 0 0 8px rgba(255, 255, 255, 0.30),      /* translucent outer edge — thick enough to actually read at poster scale */
+    inset 0 0 8px rgba(255, 255, 255, 0.40),  /* haze just inside the rim — light diffusing in, not a hard line */
+    0 -4px 26px rgba(0, 0, 0, 0.65),
+    0 0 26px rgba(var(--accent), 0.28),
+    inset 0 2px 12px rgba(255, 255, 255, 0.45) !important;
+  opacity: 0 !important;
+  z-index: -1 !important; /* behind the opaque cardBox shield → only the part above the poster is visible (v1 arrangement) */
+  pointer-events: none !important;
+  will-change: transform, opacity !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease !important;
+}
+
+/* case nudges first (instant), disc slides out of the top just after — same delayed-out / instant-back pattern as the vinyl */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard):hover::after {
+  opacity: 1 !important;
+  transform: translateY(-52%) rotate(220deg) !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s, opacity 0.25s ease 0.18s !important;
+}
+
+/* Layer 0: card/cardBox made transparent + opaque shield inside cardBox hides the tucked disc */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardImageContainer {
+  anchor-name: --posterCard; /* anchor to the poster IMAGE — .card also wraps the title strip below it */
+}
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .card,
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardBox {
+  position: relative !important;
+  opacity: 1 !important;
+  background-color: transparent !important;
+  border-radius: var(--rounding-large) !important;
+  transform-origin: bottom left !important; /* constant hinge in both states — no snap/deflate on un-hover */
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease !important;
+}
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardBox::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px !important;
+  border-radius: var(--rounding-large) !important;
+  background-color: rgb(var(--darkest)) !important;
+  opacity: 1 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardScalable {
+  position: relative !important;
+  z-index: 1 !important;
+  background-color: transparent !important;
+  border-radius: var(--rounding-large) !important;
+}
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardImageContainer,
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardContent {
+  opacity: 1 !important;
+  border-radius: var(--rounding-large) !important;
+}
+
+/* the poster itself tips slightly — transform-origin bottom-left so it reads as hinged at the spine.
+   Transition matches the case panel exactly (0.45s, same easing); transitions live in both states,
+   so un-hovering plays the identical animation in reverse. The disc keeps its one-way 0.18s delay. */
+.layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard):hover .card {
+  transform: translateY(-2px) rotate(-2.5deg) !important; /* origin comes from the base rule — same in both directions */
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* ---------- 4.5.5.2 Music Header, Metadata Bar & Genre Box ---------- */
