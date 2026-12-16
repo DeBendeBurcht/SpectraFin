@@ -1,5 +1,5 @@
 /* ============================================================
-   SPECTRAFIN – Consolidated Theme (ordered / deduped)
+   SPECTRAFIN â€“ Consolidated Theme (ordered / deduped)
    ------------------------------------------------------------
    Structure (search these banners while coding):
 
@@ -10,18 +10,19 @@
       3.2  Scrollbars, rounding, indicators, focus, forms
       3.3  Glass, dialogs, header, home library, logo, login
       3.4  Media player / OSD / sliders
-      3.5  Sidebar, detail typography, dashboard / prefs
-      3.6  JF12 modern AppBar / menus / library toolbar
+      3.5  Sidebar, detail typography, dashboard / prefs (+ JF12 AppBar material & drawers)
+      3.6  JF12 AppBar bridge, menus / library toolbar (+ circular sizing appendix)
       3.7  Search page
    4. DESKTOP SPECIFIC
-      4.1  Item detail / media page (poster, actions, panels)
+     4.1  Item detail / media page (track base, grid, poster, ribbon, summary, details, ratings, sections, buttons)
       4.2  Cast, scenes, header sizing, aesthetics
       4.3  Now-playing music bar
+     4.4  Seasons
+     4.5  Music album & artist (vinyl, tracklist, party-stage lyrics)
    5. MOBILE SPECIFIC
    6. TV SPECIFIC
    7. DEVELOPMENT
    ============================================================ */
-
 
 /* ============================================================
    1. IMPORTS / ICONS / TYPEFACES
@@ -29,9 +30,8 @@
 
 @import url('https://cdn.jsdelivr.net/gh/DeBendeBurcht/SpectraFin@latest/colorschemes/purple.css');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap'); /* used by party-stage lyrics */
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
-@import url('https://googleapis.com');
-
 
 /* Primary typeface */
 body, h1, h2, h3, h4 {
@@ -39,7 +39,7 @@ body, h1, h2, h3, h4 {
   letter-spacing: 0.02em;
 }
 
-/* Material Symbols Rounded – medium weight, outlined style */
+/* Material Symbols Rounded â€“ medium weight, outlined style */
 .material-icons {
   font-family: 'Material Symbols Rounded';
   font-variation-settings:
@@ -48,7 +48,6 @@ body, h1, h2, h3, h4 {
     'GRAD' 100,
     'opsz' 30;
 }
-
 
 /* ============================================================
    2. GENERAL SETTINGS & VARIABLES
@@ -60,7 +59,6 @@ body, h1, h2, h3, h4 {
   --white-off: 200, 210, 220;       /* Cool off-white #C8D2DC */
 
   /* ---------- Accent helper colors ---------- */
-  --jade-green: 0, 175, 115;        /* Brighter jade #00AF73 */
   --honey-yellow: 255, 196, 87;     /* Warm honey #FFC457 */
   --cherry-red: 215, 54, 86;        /* Softened cherry #D73656 */
   --deep-blue: 80, 120, 250;        /* Complementary blue #5078FA */
@@ -71,7 +69,6 @@ body, h1, h2, h3, h4 {
   --rounding-large: 24px;           /* Large rounded panels */
   --rounding-circle: 100px;         /* Fully rounded / pill shape */
 }
-
 
 /* ============================================================
    3. GENERAL FUNCTIONS & FEATURES
@@ -94,99 +91,10 @@ body, h1, h2, h3, h4 {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* ---------- Track selection (audio / subtitles) layout ---------- */
-.trackSelections > *:nth-child(n+3) {
-  visibility: hidden;
-}
-.trackSelections {
-  position: relative !important;
-}
-.selectAudioContainer,
-.selectSubtitlesContainer {
-  position: absolute;
-}
-.trackSelections .emby-select {
-  width: 386px;
-  overflow: hidden;
-  text-overflow: ellipsis !important;
-}
-.trackSelections .selectContainer #embyselect0,
-.trackSelections .selectContainer #embyselect2,
-.trackSelections .selectContainer #embyselect3 {
-  padding-right: 40px !important;
-  background-color: rgba(var(--dark), 0.75) !important;
-  color: rgba(var(--white), 0.9) !important;
-  backdrop-filter: blur(5px);
-}
-.trackSelections .selectContainer {
-  width: 480px !important;
-}
+/* (track selection styling lives with the rest of the detail-page system â€” see "Track selection base" in 4.1) */
 
-/* ---------- Detail section content ordering ---------- */
-.detailSection {
-  display: -webkit-box;
-  display: -moz-box;
-  display: box;
-  -webkit-box-orient: vertical;
-  -moz-box-orient: vertical;
-  box-orient: vertical;
-}
-.detailSection .detailSectionContent { -webkit-box-ordinal-group: 1; -moz-box-ordinal-group: 1; box-ordinal-group: 1; }
-.detailSection .recordingFields      { -webkit-box-ordinal-group: 2; -moz-box-ordinal-group: 2; box-ordinal-group: 2; }
-.detailSection .trackSelections      { -webkit-box-ordinal-group: 3; -moz-box-ordinal-group: 3; box-ordinal-group: 3; }
-.detailSection .itemDetailsGroup     { -webkit-box-ordinal-group: 4; -moz-box-ordinal-group: 4; box-ordinal-group: 4; }
+/* (detail-page title/tab/hidden-element cleanups moved to 4.1 sub-section 0, where the rest of the detail system lives) */
 
-/* ---------- Title / logo visibility logic ---------- */
-#itemDetailPage .itemName.infoText.parentNameLast > bdi:first-child,
-#itemDetailPage .parentName > bdi:first-child {
-  opacity: 0;
-}
-.hide + .detailPageWrapperContainer .itemName > bdi:first-child,
-.hide + .parentName > bdi:first-child {
-  opacity: 1 !important;
-}
-
-/* ---------- Hide trailer tab ---------- */
-button.emby-tab-button:nth-child(3) {
-  display: none;
-}
-
-/* ---------- Hide shuffle and replay buttons ---------- */
-.btnShuffle,
-.btnReplay {
-  display: none;
-}
-
-/* ---------- Hide external links (IMDb / TMDB / Trakt) ---------- */
-.itemExternalLinks {
-  display: none;
-}
-
-/* ---------- Description line clamp ---------- */
-.detail-clamp-text {
-  -webkit-line-clamp: 5 !important;
-}
-
-/* ---------- Rating star color ---------- */
-.starIcon {
-  color: rgba(var(--honey-yellow), 0.8);
-}
-
-/* ---------- Parental rating badge ---------- */
-.mediaInfoOfficialRating {
-  box-shadow: 0 2px 4px rgba(var(--darkest), 0.2);
-  transition: background 0.2s ease;
-  border: 1px solid rgba(var(--white), 1);
-  border-radius: 7px;
-  background-color: rgba(var(--white), 0.13);
-  color: rgba(var(--white), 1);
-  font-size: 109%;
-}
-.mediaInfoOfficialRating:hover {
-  background-color: rgba(var(--white), 0.2);
-}
-
-/* ---------- Posters  and animations, beautifull interactions before dropping into media ---------- */
 /* ---------- Floating Progress Bar ---------- */
 .itemProgressBar {
   backdrop-filter: blur(2px);
@@ -316,7 +224,7 @@ button.emby-tab-button:nth-child(3) {
   transition: color 0.2s ease, fill 0.2s ease, font-variation-settings 0.2s ease !important;
 }
 
-/* Active Watched & Favorite State (Home & Library Views — Only fills when active) */
+/* Active Watched & Favorite State (Home & Library Views â€” Only fills when active) */
 .cardOverlayButton-br .cardOverlayButton[data-played="true"],
 .cardOverlayButton-br .cardOverlayButton[data-isfavorite="true"],
 .cardOverlayButton-br .cardOverlayButton:has(.playstatebutton-icon-played, .ratingbutton-icon-withrating) {
@@ -351,14 +259,11 @@ button.emby-tab-button:nth-child(3) {
   fill: rgb(var(--accent)) !important;
 }
 
-
-
 /* ---------- Cinematic Faded-Curve Diagonal Glint ---------- */
 .cardScalable {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 12px !important;
-  mask-image: linear-gradient(to bottom, black, black) !important;
   transition: filter 0.6s ease !important;
 }
 /* Effect Layer 1: Enhanced Sharp Beam (Prominent White Exposure) */
@@ -402,18 +307,20 @@ button.emby-tab-button:nth-child(3) {
   transition: background-position 1.05s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease !important;
 }
 
-
 /* ---------- UI Cleanups & Native Transitions ---------- */
+/* ---------- Unified card overlay behavior ---------- */
+/* Overlay hidden by default, revealed on hover â€” NOTE: TV/touch have no hover, controls stay invisible there */
 .cardOverlayContainer {
   opacity: 0 !important;
   pointer-events: none !important;
-  background-color: transparent !important;
-  background: transparent !important;
+  background: transparent !important; /* background-color was redundant â€” background shorthand overrides it anyway */
   backdrop-filter: none !important;
   transition: opacity 0.2s ease !important;
 }
 
-.cardBox:hover .cardOverlayContainer {
+.cardBox:hover .cardOverlayContainer,
+.card:focus .cardOverlayContainer, /* keep TV focus usable */
+.card.show-focus:focus .cardOverlayContainer {
   opacity: 1 !important;
   pointer-events: auto !important;
 }
@@ -423,12 +330,12 @@ button.emby-tab-button:nth-child(3) {
   opacity: 1;
   filter: blur(0px);
 }
+/* Quirk on purpose: watched/count badges fade out while the pointer is on the card */
 .card:hover .cardIndicators, .card:hover .playedIndicator, .card:hover .countIndicator, .cardBox:hover .cardIndicators {
   opacity: 0 !important;
   filter: blur(4px) !important;
   pointer-events: none !important;
 }
-
 
 /* ------------------------------------------------------------
    3.2  Scrollbars, rounding, indicators, focus, forms
@@ -458,7 +365,7 @@ progress::-webkit-progress-value,
   border-bottom-left-radius: var(--rounding);
   border-bottom-right-radius: var(--rounding);
 }
-.cardOverlayContainer {
+.cardOverlayContainer { /* rounded glass pill revealed on hover (see above) */
   border-radius: var(--rounding) !important;
   background: rgba(var(--accent-off), 0.42);
 }
@@ -507,11 +414,7 @@ fieldset {
   border-radius: var(--rounding);
   border: none;
 }
-.mdl-slider::-moz-range-thumb,
-.mdl-slider::-ms-thumb,
-.mdl-slider::-webkit-slider-thumb {
-  border-radius: var(--rounding);
-}
+/* (mdl-slider thumb radius is set in 3.4 â€” the round version here was dead) */
 
 /* ---------- Card & list indicators ---------- */
 .cardIndicators,
@@ -632,16 +535,14 @@ a[data-role="button"]:hover {
   font-size: 120% !important;
 }
 .emby-checkbox:checked + span + .checkboxOutline {
-  border: 0.01em solid rgba(var(--accent)) !important;
+  border: 0; /* 0.01em was invisible anyway â€” checked = pure accent fill */
   background-color: rgba(var(--accent)) !important;
 }
 
 /* ---------- Glass material system ---------- */
 @supports (backdrop-filter: blur(15px)) {
-  .dialog,
-  .mainDrawer,
-  .toast,
-  .appfooter {
+  /* Real glass treatment for dialog/drawer/footer is below at blur(21px) â€” this only adds .toast here */
+  .toast {
     backdrop-filter: blur(15px);
     background-color: rgba(var(--darkest), 0.75) !important;
   }
@@ -657,6 +558,7 @@ a[data-role="button"]:hover {
 }
 
 /* ---------- Dialogs, drawers and toasts ---------- */
+/* Main glass recipe: blur(21px) + --dark tint (the blur(15px)+--darkest variant above only styles .toast) */
 .dialog,
 .mainDrawer,
 .appfooter {
@@ -682,8 +584,7 @@ a[data-role="button"]:hover {
   padding: 0.4em 0 !important;
   margin: 0.35em 0.75em !important;
 }
-.navMenuOption-selected,
-.selectionCommandsPanel {
+.selectionCommandsPanel { /* selected-state bg lives in the dedicated navMenuOption-selected rule */
   color: rgba(var(--darkest), 1) !important;
   background-color: rgba(var(--accent), 0.55) !important;
   backdrop-filter: blur(4px);
@@ -697,11 +598,10 @@ a[data-role="button"] {
 }
 
 /* ---------- Header transparency ---------- */
+/* Merged: the !important version already covered semiTransparent variants */
+.skinHeader,
 .skinHeader.semiTransparent,
 .skinHeader-withBackground {
-  background-color: transparent;
-}
-.skinHeader {
   background-color: transparent !important;
 }
 
@@ -724,15 +624,16 @@ a[data-role="button"] {
     0 0 24px rgba(var(--accent), 0.10) !important;
   transition: all 0.25s ease !important;
 }
+/* Hover merged: old duplicate rule with accent-0.5 + full circle radius was overriding this */
 #indexPage .homeLibraryButton:hover,
 .homeLibraryButton:hover {
-  background: rgba(var(--accent), 0.38) !important;
+  background: rgba(var(--accent), 0.5) !important;
+  border-radius: var(--rounding-circle) !important;
   box-shadow:
     0 6px 22px rgba(var(--accent), 0.28),
     0 0 28px rgba(var(--accent), 0.15) !important;
   transform: translateY(-2px);
 }
-#indexPage .homeLibraryButton:hover,
 .emby-tab-button:hover {
   background-color: rgba(var(--accent), 0.5) !important;
   border-radius: var(--rounding-circle) !important;
@@ -756,13 +657,8 @@ a[data-role="button"] {
     0 0 16px rgba(var(--accent), 0.10) !important;
 }
 
-
 /* ---------- Logo replacement ---------- */
-.adminDrawerLogo img,
-imgLogoIcon,
-.pageTitleWithLogo {
-  content: url(https://cdn.jsdelivr.net/gh/DeBendeBurcht/SpectraFin@latest/images/logo/spectra-logo-original.png) !important;
-}
+/* content: url() only works on pseudo-elements â€” the old .adminDrawerLogo rule was dead */
 .pageTitleWithLogo {
   background-image: url(https://cdn.jsdelivr.net/gh/DeBendeBurcht/SpectraFin@latest/images/logo/spectra-logo-original.png) !important;
 }
@@ -790,9 +686,7 @@ imgLogoIcon,
 #loginPage .squareCard {
   width: 33%;
 }
-#loginPage form {
-  padding-top: 4em;
-}
+/* (form max-width is set above with #loginPage .readOnlyContent) */
 #loginPage .sectionTitle {
   margin-left: auto !important;
   margin-right: auto !important;
@@ -826,19 +720,20 @@ imgLogoIcon,
   margin: 0 0 0 0.15em;
 }
 
-
-/* ---------- Logo pulse glow animation ---------- */
+/* ---------- Logo pulse glow animation (completes the background-image rule above) ---------- */
 .pageTitleWithLogo {
   animation: pulse-glow 6.9s infinite;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.pageTitleWithLogo:hover {
+  transform: scale(1.02, 1);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
 }
 @keyframes pulse-glow {
   0%, 100% { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4)); }
   33% { filter: drop-shadow(6px -2px 8px rgba(255, 196, 87, 0.3)); }
   66% { filter: drop-shadow(0 0 2px rgba(240, 4, 240, 0.3)); }
-}
-.pageTitleWithLogo:hover {
-  transform: scale(1.02, 1);
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
 }
 
 /* ------------------------------------------------------------
@@ -940,7 +835,6 @@ imgLogoIcon,
   border-radius: 50% !important;
 }
 
-
 /* ---------- Slider thumb styling ---------- */
 .mdl-slider::-moz-range-thumb,
 .mdl-slider::-webkit-slider-thumb {
@@ -1000,6 +894,7 @@ progress::-webkit-progress-value,
 #dashboardPage .transcodingProgress > div {
   background-color: rgba(var(--accent), 0.35) !important;
 }
+/* Wins over the glassy fill above (same specificity, later wins) â€” opaque accent on all slider tracks */
 .mdl-slider-background-lower {
   background-color: rgb(var(--accent));
 }
@@ -1029,15 +924,9 @@ progress::-webkit-progress-value,
 .navMenuOption-selected {
   border-radius: var(--rounding-alt) !important;
   width: 85% !important;
-  margin: auto !important;
+  margin: 4px auto !important;
   text-align: center !important;
   height: 45px !important;
-  margin-top: 4px !important;
-  margin-bottom: 4px !important;
-}
-.navMenuOption,
-.navMenuOption-selected {
-  width: 86% !important;
 }
 .navMenuOption:hover {
   width: 89% !important;
@@ -1111,14 +1000,31 @@ a.overview-expand.emby-button {
   }
 }
 
-
 /* ---------- Dashboard & settings panels ---------- */
+/* ---------- Dashboard headings & rows ---------- */
 .serverInfo.paperList {
   color: rgba(var(--accent), 0.8);
   padding-top: 1.5em;
   padding-bottom: 1.5em;
   padding-left: 1.65em;
 }
+#server-subheader,
+#devices-subheader,
+#livetv-subheader,
+#advanced-subheader,
+#plugins-subheader {
+  color: rgba(var(--accent), 0.7);
+}
+.listItemIcon:not(.listItemIcon-transparent) {
+  margin: 0 0.2em 0 0.1em;
+}
+.checkboxList.paperList {
+  border-radius: var(--rounding);
+}
+
+/* ---------- Emotion hashed classes (dashboard) ----------
+   NOTE: .css-* hashes rotate with every Jellyfin build.
+   If panels here lose styling after an update, re-grab the hashes in DevTools and update this block. */
 .css-4yt2of {
   background-color: rgb(var(--darkest));
   color: rgb(var(--accent));
@@ -1132,18 +1038,12 @@ a.overview-expand.emby-button {
   color: rgb(var(--accent));
   background-image: linear-gradient(rgba(var(--dark-highlight), 0.3), rgba(var(--dark-highlight), 0.3));
 }
-#server-subheader,
-#devices-subheader,
-#livetv-subheader,
-#advanced-subheader,
-#plugins-subheader {
-  color: rgba(var(--accent), 0.7);
-}
 .css-17c09up,
 .css-1ip8vbj {
   border-radius: var(--rounding);
   margin: 0.35em;
 }
+/* nav pill: base / selected / hover */
 .css-17c09up.Mui-selected,
 .css-1ip8vbj.Mui-selected {
   background-color: rgba(var(--accent), 1) !important;
@@ -1160,12 +1060,7 @@ a.overview-expand.emby-button {
   border-radius: var(--rounding);
   margin: 0.35em;
 }
-.listItemIcon:not(.listItemIcon-transparent) {
-  margin: 0 0.2em 0 0.1em;
-}
-.checkboxList.paperList {
-  border-radius: var(--rounding);
-}
+/* remaining dashboard panels/cards */
 .css-fknfom {
   background-image: linear-gradient(rgba(var(--accent), 0.08), rgba(var(--accent), 0.08));
   color: rgb(var(--accent));
@@ -1268,36 +1163,8 @@ a.overview-expand.emby-button {
   margin: 0 0.25em 0 0.5em;
 }
 
-
-/* Modern React / MUI palette bridge (pairs with 3.6 JF12 toolbar polish) */
-:root,
-:root[data-theme],
-[data-theme] {
-  --jf-palette-primary-main: rgb(var(--accent));
-  --jf-palette-primary-light: rgba(var(--accent), 0.85);
-  --jf-palette-primary-dark: rgba(var(--accent), 0.7);
-  --jf-palette-primary-contrastText: rgb(var(--darkest));
-  --jf-palette-secondary-main: rgb(var(--accent-off, var(--accent)));
-  --jf-palette-secondary-contrastText: rgb(var(--darkest));
-  --jf-palette-background-default: rgb(var(--darkest));
-  --jf-palette-background-paper: rgba(var(--darkest), 0.92);
-  --jf-palette-text-primary: rgba(var(--white), 0.95);
-  --jf-palette-text-secondary: rgba(var(--white-off), 0.85);
-  --jf-palette-divider: rgba(var(--accent), 0.18);
-  --jf-palette-action-hover: rgba(var(--accent), 0.12);
-  --jf-palette-action-selected: rgba(var(--accent), 0.22);
-  --jf-palette-AppBar-defaultBg: transparent;
-  --jf-palette-AppBar-transparentBg: transparent;
-  --jf-palette-AppBar-gradient: none;
-  --jf-card-borderRadius: var(--rounding);
-  --mui-palette-primary-main: rgb(var(--accent));
-  --mui-palette-background-default: rgb(var(--darkest));
-  --mui-palette-background-paper: rgba(var(--darkest), 0.92);
-  --mui-palette-text-primary: rgba(var(--white), 0.95);
-  --mui-shape-borderRadius: var(--rounding);
-}
-
 /* ---------- Glass material on modern AppBar ---------- */
+/* Every rule below is wrapped in body:has(.MuiAppBar-root) so legacy-layout pages stay untouched */
 body:has(.MuiAppBar-root) .MuiAppBar-root,
 body:has(.MuiAppBar-root) .MuiAppBar-root.MuiAppBar-colorDefault,
 body:has(.MuiAppBar-root) .MuiAppBar-root.MuiAppBar-colorTransparent {
@@ -1344,7 +1211,6 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.cardOverlayButton):hover {
   border-radius: var(--rounding-circle) !important;
 }
 
-
 /* ---------- Glass material behind top navigation bar Navigations ---------- */
 body:has(.MuiAppBar-root) .MuiButton-root:not(.Mui-selected),
 body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected),
@@ -1380,7 +1246,6 @@ body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected):hover,
   transform: scale(0.96) !important;
 }
 
-
 body:has(.MuiAppBar-root) .MuiButton-root:not(.Mui-selected):hover::before,
 body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected):hover::before,
 .emby-tab-button:not(.emby-tab-button-active):hover::before {
@@ -1390,7 +1255,7 @@ body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected):hover::before,
   outline-color: rgba(var(--white), 0.14);
   border-radius: var(--rounding-circle);
   box-shadow: 0 4px 18px rgba(var(--accent), 0.25), 0 0 24px rgba(var(--accent), 0.12);
-  inset: 4px -6px;           /* slightly smaller so it doesn’t go under neighbours */
+  inset: 4px -6px;           /* slightly smaller so it doesnâ€™t go under neighbours */
 }
 
 /* Shrinks the overall button slightly more when clicked */
@@ -1424,7 +1289,6 @@ body:has(.MuiAppBar-root) .MuiButton-root:not(.Mui-selected) .MuiTouchRipple-chi
 body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected) .MuiTouchRipple-child {
     background-color: rgba(var(--white), 0.2) !important;
 }
-
 
 /* ---------- Header icon buttons (SyncPlay / Cast / Search) ---------- */
 .headerButton,
@@ -1478,8 +1342,6 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOv
   filter: brightness(1.1) !important;
 }
 
-
-
 /* ---------- Snappy tactile click states for Header Icon Buttons ---------- */
 .headerButton:active,
 .headerSyncButton:active,
@@ -1508,7 +1370,6 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):active::bef
   /* Snelle transitie voor de achtergrondkrimp */
   transition: inset 0.1s ease, background 0.1s ease, box-shadow 0.1s ease !important;
 }
-
 
 /* ---------- Modern logo replacement ---------- */
 body:has(.MuiAppBar-root) .MuiToolbar-root .MuiButtonBase-root:has(.MuiButton-startIcon img) .MuiButton-startIcon img,
@@ -1597,10 +1458,35 @@ body:has(.MuiAppBar-root) .MuiAppBar-root:has(.MuiToolbar-root:nth-child(2)) ~ *
   }
 }
 
-
 /* ------------------------------------------------------------
    3.6  JF12 modern AppBar / menus / library toolbar
    ------------------------------------------------------------ */
+
+/* ---------- 0. JF12 palette bridge (feeds every MUI surface + legacy var() fallbacks) ---------- */
+:root,
+:root[data-theme],
+[data-theme] {
+  /* Verified against _base/_theme.scss: these are the vars Jellyfin actually consumes via var().
+     Runtime-injected values win here because this stylesheet loads after theirs (plain CSS order beats !important ties). */
+  --jf-palette-primary-main: rgb(var(--accent));            /* .button-submit, icon-button hover */
+  --jf-palette-primary-light: rgba(var(--accent), 0.85);
+  --jf-palette-primary-dark: rgba(var(--accent), 0.7);      /* .button-submit:hover */
+  --jf-palette-primary-contrastText: rgb(var(--darkest));
+  --jf-palette-secondary-main: rgb(var(--accent-off));       /* focus rings, .paper-icon-button-light.show-focus */
+  --jf-palette-secondary-contrastText: rgb(var(--darkest));
+  --jf-palette-background-default: rgb(var(--darkest));      /* .backgroundContainer, .dialog, .wizardStartForm */
+  --jf-palette-background-paper: rgba(var(--darkest), 0.92); /* MUI paper surfaces (menus, dropdowns) */
+  --jf-palette-text-primary: rgba(var(--white), 0.95);
+  --jf-palette-text-secondary: rgba(var(--white-off), 0.85); /* .skinHeader, secondary texts */
+  --jf-palette-divider: rgba(var(--accent), 0.18);           /* .emby-collapsible-button, .actionsheetDivider */
+  --jf-palette-action-hover: rgba(var(--accent), 0.12);
+  --jf-palette-action-selected: rgba(var(--accent), 0.22);
+  --jf-palette-AppBar-defaultBg: transparent;                /* .skinHeader-withBackground, .detailRibbon */
+  --jf-palette-AppBar-transparentBg: transparent;            /* .skinHeader.semiTransparent */
+  --jf-palette-AppBar-gradient: none;
+  --jf-card-borderRadius: var(--rounding);                   /* cards, .paperList, .visualCardBox */
+  /* --mui-* removed: nothing in JF12 reads var(--mui-*) â€” MUI's own themeCssVars emits --mui-* itself */
+}
 
 /* ---------- 1. Strengthen existing menu glass ---------- */
 body:has(.MuiAppBar-root) .MuiMenu-paper,
@@ -1631,7 +1517,7 @@ body:has(.MuiAppBar-root) .MuiMenu-paper .MuiMenuItem-root.Mui-selected:hover {
   color: rgb(var(--darkest)) !important;
 }
 
-/* ---------- 2. Library page second toolbar – clean glass bar ---------- */
+/* ---------- 2. Library page second toolbar â€“ clean glass bar ---------- */
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
   background: rgba(var(--darkest), 0.35) !important;
   backdrop-filter: blur(18px) saturate(130%) !important;
@@ -1648,7 +1534,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
   box-shadow: 0 2px 14px rgba(var(--darkest), 0.2) !important;
 }
 
-/* Library selector (Movies / Shows etc.) – soft glass pill met vloeiende transitie */
+/* Library selector (Movies / Shows etc.) â€“ soft glass pill met vloeiende transitie */
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type,
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) [role="button"]:first-of-type {
   background: rgba(var(--white), 0.12) !important;
@@ -1658,7 +1544,6 @@ body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) [role=
   padding: 0.4em 0.9em !important;
   text-transform: none !important;
   font-weight: 500 !important;
-  padding-left: -40px !important;
   /* FIX: Zorgt voor een vloeiende overgang wanneer de muis de knop verlaat */
   transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
               border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
@@ -1685,7 +1570,6 @@ body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiCh
   padding: 0.18em 0.7em !important;
 }
 
-
 /* ---------- 3. Play All / Shuffle pill ---------- */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained {
   position: relative !important;
@@ -1703,7 +1587,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained {
   overflow: hidden !important;
   isolation: isolate !important;
   height: 40px !important;
-  /* Locked size – never collapses */
+  /* Locked size â€“ never collapses */
   min-width: 148px !important;
   transition: background 0.25s ease, box-shadow 0.25s ease !important;
 }
@@ -1729,7 +1613,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButton-c
     opacity 0.2s ease !important;
 }
 
-/* Play All button – the pill that slides */
+/* Play All button â€“ the pill that slides */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-firstButton {
   background-color: rgba(var(--accent), 0.45) !important;
   border-radius: var(--rounding-circle) !important;
@@ -1775,7 +1659,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:has(.MuiButt
   opacity: 0 !important;
 }
 
-/* Show “Shuffle” text in the original Play All position */
+/* Show â€œShuffleâ€ text in the original Play All position */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:has(.MuiButtonGroup-lastButton:hover)::after {
   content: "Shuffle" !important;
   position: absolute !important;
@@ -1795,7 +1679,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:has(.MuiButt
   to   { opacity: 1; transform: translateY(-50%) translateX(0); }
 }
 
-/* Make Shuffle icon a clean circle – FIXED: Keeps sizes identical at all times to stop the icon shifting */
+/* Make Shuffle icon a clean circle â€“ FIXED: Keeps sizes identical at all times to stop the icon shifting */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-lastButton {
   width: 40px !important;
   min-width: 40px !important;
@@ -1821,23 +1705,13 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiTouchRip
   content: none !important;
 }
 
-
-/* ---------- Background Right-side icon group (Filter / A-Z / View) ---------- */
-body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
-  background: rgba(var(--white), 0.10) !important;
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(var(--white), 0.12) !important;
-  border-radius: var(--rounding-circle) !important;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(var(--darkest), 0.18);
-}
-
-/* ---------- Filter / Next / Previous – soft glass circles ---------- */
+/* ---------- Background Right-side icon group (Filter / A-Z / View) â€“ flat glass circles ---------- */
+/* Merged: the glass-panel recipe above was fully overwritten by this flat version */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
   background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border-radius: var(--rounding-circle) !important;
   overflow: visible !important;
   gap: 6px !important; /* Separates the icons cleanly */
 }
@@ -1854,7 +1728,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Refined Hover State – Circular Glow */
+/* Refined Hover State â€“ Circular Glow */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:hover {
   background: rgba(var(--accent), 0.35) !important;
   color: rgb(var(--accent)) !important;
@@ -1863,26 +1737,20 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:h
   box-shadow: 0 4px 12px rgba(var(--accent), 0.2) !important;
 }
 
-/* 4. Snappy Active State – Tactile Click compression */
+/* 4. Snappy Active State â€“ Tactile Click compression */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:active {
   transform: scale(0.92) !important;
   background: rgba(var(--accent), 0.5) !important;
 }
 
-/* Force the internal Material UI touch ripple effect to respect the new circular boundary */
-body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-root {
-  border-radius: 50% !important;
-  overflow: hidden !important;
-}
-
 /* ============================================================
-   SPECTRAFIN – Force Circular Sizing on Selected/Hover Effects
+   SPECTRAFIN â€“ Force Circular Sizing on Selected/Hover Effects
    ============================================================ */
 
 /* Force all underlying structural highlight layers to be perfect circular shapes */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root::before,
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root::after,
-body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-root,
+body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-main .MuiTouchRipple-root,
 body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-root *,
 body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="TouchRipple"],
 body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVisible"] {
@@ -1891,15 +1759,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVis
   width: 100% !important;
   height: 100% !important;
   transform: none !important;
+  overflow: hidden !important; /* constrains the expanding wave inside the circular mask */
 }
-
-/* Constrain any expanding wave effects safely within the strict circular border mask */
-body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-root {
-  overflow: hidden !important;
-}
-
-
-/* ============================================================
 
 /* ------------------------------------------------------------
    3.7  Search page
@@ -1918,23 +1779,46 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
     margin: 20px auto 0 auto !important; /* Uses auto margins to center horizontally */
 }
 
-
 /* ============================================================
    4. DESKTOP SPECIFIC
    ------------------------------------------------------------
    Desktop-only layout, detail/media page, and desktop chrome.
    ============================================================ */
 
-
-
-
-
-
-
-
 /* ------------------------------------------------------------
    4.1 Item detail / media page
    ------------------------------------------------------------ */
+
+/* ---------- Track selection base (shared by all layouts; desktop overrides follow in sub-section 4) ---------- */
+/* JF12 track form children in source order: 1 source, 2 video, 3 audio, 4 subtitles.
+   Audio + subtitles get hidden here; the desktop rule further down re-shows them as inline pills. */
+.trackSelections > .selectContainer:nth-child(n+3) {
+  visibility: hidden;
+}
+.trackSelections {
+  position: relative !important;
+}
+.selectAudioContainer,
+.selectSubtitlesContainer {
+  position: absolute;
+}
+.trackSelections .emby-select {
+  width: 386px;
+  overflow: hidden;
+  text-overflow: ellipsis !important;
+}
+.trackSelections .selectContainer #embyselect0,
+.trackSelections .selectContainer #embyselect2,
+.trackSelections .selectContainer #embyselect3,
+.trackSelections .selectContainer .detailTrackSelect { /* JF12 class â€” the embyselect IDs are the legacy fallback */
+  padding-right: 40px !important;
+  background-color: rgba(var(--dark), 0.75) !important;
+  color: rgba(var(--white), 0.9) !important;
+  backdrop-filter: blur(5px);
+}
+.trackSelections .selectContainer {
+  width: 480px !important;
+}
 
 /* ---------- 1. Page Containers & Grid ---------- */
 .layout-desktop .backgroundContainer {
@@ -1949,6 +1833,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background-position: center 22%;
   background-image: none !important;
   background-size: cover;
+  /* min-height beats max-height, so the 18vh is fiction â€” band is effectively 40px */
   height: 18vh !important;
   min-height: 40px !important;
   max-height: 0px !important;
@@ -1998,10 +1883,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding-top: 0 !important;
 }
 
-
-
-
-
 /* ---------- 2. Title Logo (3D layered depth + subtle rim highlight in centered stage) ---------- */
 @keyframes spectra-logo-reveal {
   from {
@@ -2040,11 +1921,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   animation: spectra-logo-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
-
-
-
-
-/* ---------- 3. Poster (Left Column — dynamic aspect ratio for Movies, Shows & Music) ---------- */
+/* ---------- 3. Poster (Left Column â€” dynamic aspect ratio for Movies, Shows & Music) ---------- */
 .layout-desktop #itemDetailPage .itemDetailsGroup {
   anchor-name: --details-card;
 }
@@ -2063,10 +1940,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   z-index: 5 !important;
 }
 
-/* Keep square album/music covers compact so they don't blow up to 430x430 */
-.layout-desktop #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
-  width: clamp(220px, calc(100cqi - 56rem), 340px) !important;
-}
+/* (square card compact width is defined once, in 4.5.5.1) */
 
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
 .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
@@ -2097,8 +1971,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop #itemDetailPage .detailImageContainer .card .cardContent {
   border-radius: var(--rounding-large) !important;
 }
-
-
 
 /* ---------- 4. Right Info Column ---------- */
 
@@ -2195,7 +2067,51 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   display: flex;
 }
 
+/* ---------- 0. Base detail-page cleanups (all layouts; desktop overrides follow below) ---------- */
 
+/* Title/logo visibility logic â€” hidden until the clearlogo state reveals them (see .hide rules) */
+#itemDetailPage .itemName.infoText.parentNameLast > bdi:first-child,
+#itemDetailPage .parentName > bdi:first-child {
+  opacity: 0;
+}
+.hide + .detailPageWrapperContainer .itemName > bdi:first-child,
+.hide + .parentName > bdi:first-child {
+  opacity: 1 !important;
+}
+
+/* Hide trailer tab */
+button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorders tabs */
+  display: none;
+}
+
+/* Hide shuffle and replay buttons & external links (IMDb / TMDB / Trakt) */
+.btnShuffle,
+.btnReplay,
+.itemExternalLinks {
+  display: none;
+}
+
+/* Description line clamp */
+.detail-clamp-text {
+  -webkit-line-clamp: 5 !important;
+}
+
+/* Rating star color & parental rating badge (base; desktop/mobile refine below) */
+.starIcon {
+  color: rgba(var(--honey-yellow), 0.8);
+}
+.mediaInfoOfficialRating {
+  box-shadow: 0 2px 4px rgba(var(--darkest), 0.2);
+  transition: background 0.2s ease;
+  border: 1px solid rgba(var(--white), 1);
+  border-radius: 7px;
+  background-color: rgba(var(--white), 0.13);
+  color: rgba(var(--white), 1);
+  font-size: 109%;
+}
+.mediaInfoOfficialRating:hover {
+  background-color: rgba(var(--white), 0.2);
+}
 
 /* ---------- 5. Ratings, Enhanced, Video Details & Typography ---------- */
 
@@ -2279,10 +2195,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   }
 }
 
-
-
 /* ========== 5.2 Jellyfin Enhanced Tweaks ========== */
-/* Hide redundant / duplicate buttons & extra ↺ Play button */
+/* Hide redundant / duplicate buttons & extra â†º Play button */
 .layout-desktop .btnShuffle,
 .layout-desktop .listViewUserDataButtons,
 .layout-desktop #itemDetailPage .mainDetailButtons > button:first-child:not(.btnPlay):not(.btnResume),
@@ -2312,7 +2226,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   z-index: 10 !important;
 }
 
-/* Spread the horizontal row of Enhanced buttons (accounting for hidden 1st ↺ Play slot) */
+/* Spread the horizontal row of Enhanced buttons (accounting for hidden 1st â†º Play slot) */
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
   left: calc(anchor(right) + 1.2rem) !important;
 }
@@ -2342,7 +2256,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
     right: anchor(right) !important;
   }
 }
-
 
 /* ========== 5.3 Video Details Box ========== */
 .layout-desktop #itemDetailPage .trackSelections:not(:has(.selectContainer:not(.hide))) {
@@ -2387,7 +2300,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   display: none !important;
 }
 
-/* Plain text when there is only 1 option (disabled select — no box) */
+/* Plain text when there is only 1 option (disabled select â€” no box) */
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
   width: auto !important;
   background: transparent !important;
@@ -2421,7 +2334,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   transition: background 0.2s ease, border-color 0.2s ease !important;
 }
 
-
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):hover,
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:not(:disabled):focus {
   background: rgba(var(--accent), 0.22) !important;
@@ -2432,8 +2344,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   background-color: #161d1a !important;
   color: #e6e6e6 !important;
 }
-
-
 
 /* ========== 5.4 Unified 4-Style Typography Across Summary, Details & Tracks ========== */
 /* 1. Quote / Tagline */
@@ -2529,13 +2439,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   opacity: 1 !important;
 }
 
-
-
-
-
-
-
-
 /* ---------- 7. Section Headings & Paging ---------- */
 .layout-desktop .cardImageIcon .material-icons.folder {
   display: block !important;
@@ -2550,10 +2453,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   padding-bottom: 0.2em;
   padding-top: 1em;
 }
-
-
-
-
 
 /* ------------------------------------------------------------
    4.2  Cast, scenes, header sizing, aesthetics
@@ -2601,7 +2500,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   margin: 0 !important;
 }
 .layout-desktop .homeLibraryButton,
-.layout-desktop .emby-tab-button {
+.layout-desktop .emby-tab-button { /* legacy tabs â€” desktop only; the MUI toolbar tabs are handled in 3.6 */
   margin: 0.5em !important;
 }
 .layout-desktop .skinHeader {
@@ -2613,30 +2512,26 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   height: 45px !important;
 }
 
-/* ---------- Animations ---------- */
-/* (shared pulse-glow and card hover already defined in general) */
-
 /* ---------- Aesthetics ---------- */
+/* (pulse-glow & card hover animations live in the general sections) */
 .layout-desktop .detailRibbon {
   background: transparent !important;
   padding-top: 0.35em;
   padding-bottom: 0.35em;
 }
 /* Subtle bottom fade only on detail backdrop so text stays readable */
-.layout-desktop .itemBackdrop::after {
+.layout-desktop .itemBackdrop::after { /* (duplicate of 4.1 rule â€” same value, kept as the readable one) */
   background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.5) 100%) !important;
 }
-/* Keep original global tint – do not change home / library */
+/* Subtle accent wash on the backdrop â€” behind everything, tints the library wallpaper purple on every page */
 .backgroundContainer {
   background-color: rgba(var(--accent), 0.37) !important;
 }
 
 /* ---------- Miscellaneous ---------- */
-.layout-desktop .cardImageIcon .material-icons.folder {
-  display: block !important;
-}
+/* (.cardImageIcon .material-icons.folder display:block also set in sub-section 7 above) */
 
-/* ---------- 6. Action Buttons (Play, Secondary & Jellyfin Enhanced) ---------- */
+/* ---------- 8. Action Buttons (Play, Secondary & Jellyfin Enhanced) ---------- */
 .layout-desktop #itemDetailPage .mainDetailButtons {
   position: fixed !important;
   position-anchor: --summary-card;
@@ -2704,7 +2599,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
 .layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
 
-/* Primary Play / Resume Button — translucent glass bevel, sheen sweep & icon hover pop */
+/* Primary Play / Resume Button â€” translucent glass bevel, sheen sweep & icon hover pop */
 @keyframes spectra-play-pulse {
   0%, 100% {
     box-shadow:
@@ -2821,7 +2716,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
     'opsz' 30 !important;
 }
 
-
 /* Trailer pill */
 .layout-desktop #itemDetailPage .btnPlayTrailer {
   width: auto !important;
@@ -2887,8 +2781,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   order: 6 !important;
 }
 
-
-
 /* ------------------------------------------------------------
    4.3  Now-playing music bar (desktop)
    ------------------------------------------------------------ */
@@ -2909,7 +2801,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 
 /* ------------------------------------------------------------
-   4.4  Seasons – match to Cast & Crew (desktop)
+   4.4  Seasons â€“ match to Cast & Crew (desktop)
    ------------------------------------------------------------ */
 .layout-desktop #itemDetailPage #listChildrenCollapsible {
   grid-column: 1 / -1 !important;
@@ -2925,24 +2817,11 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   width: 13.6em !important;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ------------------------------------------------------------
    4.5  Music Album & Artist Page (Desktop)
    ------------------------------------------------------------ */
 
-/* ---------- 4.5.1 Album Cover, Opening Sleeve & Iridescent Vinyl Disc ---------- */
+/* ---------- 4.5.5.1 Album Cover, Opening Sleeve & Iridescent Vinyl Disc ---------- */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
   width: clamp(260px, calc(100cqi - 54.5rem), 340px) !important;
   overflow: visible !important;
@@ -3081,18 +2960,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
     inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
 }
 
-
-
-
-
-
-/* ---------- 4.5.2 Music Header, Metadata Bar & Genre Box ---------- */
+/* ---------- 4.5.5.2 Music Header, Metadata Bar & Genre Box ---------- */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .btnPlayTrailer {
-  display: none !important;
-}
-
-/* Hide redundant artist text when Artist clearlogo is visible */
-.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard):has(.detailLogo:not(.hide)) .parentName {
   display: none !important;
 }
 
@@ -3116,20 +2985,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   z-index: 6 !important;
 }
 
-.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast,
-.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast > bdi {
-  opacity: 1 !important;
-  font-size: 1.45rem !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
-  color: rgba(var(--white), 0.96) !important;
-  margin: 0 !important;
-  min-height: 0 !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-
+/* Album title styling (merged from a dead duplicate: the earlier 1.45rem/700 version never applied) */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast,
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .itemName.infoText.parentNameLast > bdi {
   opacity: 1 !important;
@@ -3191,32 +3047,9 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   display: none !important;
 }
 
-/* Hide redundant artist list on all music album pages (already shown under each song) */
-.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .parentName {
-  display: none !important;
-}
+/* (.parentName display:none already set earlier in this section â€” no duplicate needed) */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ---------- 4.5.3 Tracklist Card & Base Song Rows ---------- */
+/* ---------- 4.5.5.3 Tracklist Card & Base Song Rows ---------- */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent {
   position: relative !important;
   top: -6.6rem !important;
@@ -3263,9 +3096,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   border: 1px solid transparent !important;
   border-bottom: 1px solid rgba(var(--white), 0.06) !important;
   padding: 0.62rem 0.95rem 0.62rem 2.85rem !important;
-  /* Replace margin: 0 !important; inside .listItem in 4.5.3 with: */
   margin: 0 0 0.2rem 0 !important;
- !important;
   min-height: 2.85rem !important;
   cursor: pointer !important;
   transition:
@@ -3277,27 +3108,15 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:last-child {
   border-bottom-color: transparent !important;
-}
-
-.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:last-child {
-  border-bottom-color: transparent !important;
   margin-bottom: 0 !important;
 }
-
 
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemAside,
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem .listItemImage {
   display: none !important;
 }
 
-
-
-
-
-
-
-
-/* ---------- 4.5.4 Song Hover, Play Badge & Typography ---------- */
+/* ---------- 4.5.5.4 Song Hover, Play Badge & Typography ---------- */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent .listItem:hover {
   background: linear-gradient(
     90deg,
@@ -3453,7 +3272,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   color: rgb(var(--accent)) !important;
 }
 
-
 /* Proximity border reveal: illuminates neighboring song outlines when hovering nearby */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent:hover .listItem {
   border-color: rgba(var(--white), 0.08) !important;
@@ -3469,14 +3287,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
     inset 0 1px 0 rgba(var(--accent), 0.18) !important;
 }
 
-
-
-
-
-
-
-
-/* ---------- 4.5.6 Party Stage Lyrics (3D Drum Compression, Responsive Width & Stage Flashes) ---------- */
+/* ---------- 4.5.5 Party Stage Lyrics (3D Drum Compression, Responsive Width & Stage Flashes) ---------- */
 @keyframes spectra-party-drift {
   0% {
     transform: translate(-6%, -4%) rotate(0deg) scale(1.18);
@@ -3549,8 +3360,9 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   }
 }
 
-/* Full-screen aurora ONLY while the active lyrics page is visible (:not(.hide)) */
-.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::after {
+/* Full-screen aurora ONLY while the lyrics page is open â€” .lyricPage is the page root, hidden when navigated away
+   (the old :has(.lyricsContainer) guard leaked: a phantom/retained lyrics node kept the aurora on library pages) */
+.layout-desktop body:has(.lyricPage:not(.hide)) .backgroundContainer::after {
   content: "" !important;
   position: fixed !important;
   inset: -18vmax !important;
@@ -3565,8 +3377,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   animation: spectra-party-drift 34s ease-in-out infinite !important;
 }
 
-/* Soft blurred white stage flashes ONLY while the active lyrics page is visible (:not(.hide)) */
-.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::before {
+/* Soft blurred white stage flashes ONLY while the lyrics page is open (same .lyricPage guard as above) */
+.layout-desktop body:has(.lyricPage:not(.hide)) .backgroundContainer::before {
   content: "" !important;
   position: fixed !important;
   inset: -10vmax !important;
@@ -3580,7 +3392,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   animation: spectra-party-flash 9s ease-in-out infinite !important;
 }
 
-/* Open floating lyric stage — spans screen width with safe horizontal margins */
+/* Open floating lyric stage â€” spans screen width with safe horizontal margins */
 .layout-desktop .lyricsContainer {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -3593,8 +3405,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   scroll-behavior: smooth !important;
 }
 
-/* Responsive lyric lines — dynamically fit screen width with safe margin when scaled to 1.65x */
-.layout-desktop #lyricsPage .lyricsLine,
+/* Responsive lyric lines â€” dynamically fit screen width with safe margin when scaled to 1.65x */
+.layout-desktop #lyricPage .lyricsLine, /* real JF12 id is #lyricPage (legacy controller lyrics.html) */
 .layout-desktop .lyricsContainer .lyricsLine {
   position: relative !important;
   display: block !important;
@@ -3638,22 +3450,15 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 }
 
 /* Keep party aurora & stage flashes paused by default, and run ONLY while music is actively playing */
-.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::before,
-.layout-desktop body:has(.page:not(.hide) .lyricsContainer) .backgroundContainer::after {
+.layout-desktop body:has(.lyricPage:not(.hide)) .backgroundContainer::before,
+.layout-desktop body:has(.lyricPage:not(.hide)) .backgroundContainer::after {
   animation-play-state: paused !important;
 }
 
-.layout-desktop body:has(.page:not(.hide) .lyricsContainer):has(.nowPlayingBar .pause, .nowPlayingBar [title*="Pause"]) .backgroundContainer::before,
-.layout-desktop body:has(.page:not(.hide) .lyricsContainer):has(.nowPlayingBar .pause, .nowPlayingBar [title*="Pause"]) .backgroundContainer::after {
+.layout-desktop body:has(.lyricPage:not(.hide)):has(.nowPlayingBar .pause, .nowPlayingBar [title*="Pause"]) .backgroundContainer::before,
+.layout-desktop body:has(.lyricPage:not(.hide)):has(.nowPlayingBar .pause, .nowPlayingBar [title*="Pause"]) .backgroundContainer::after {
   animation-play-state: running !important;
 }
-
-
-
-
-
-
-
 
 /* ============================================================
    5. MOBILE SPECIFIC
@@ -3663,11 +3468,12 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 /* ---------- Views ---------- */
 
-/* Track selection adjustments */
+/* Track selection adjustments â€” NOTE: legacy #embyselect0/2/3 IDs, JF12 uses .detailTrackSelect */
 .layout-mobile .trackSelections .selectContainer #embyselect0,
 .layout-mobile .trackSelections .selectContainer #embyselect2,
-.layout-mobile .trackSelections .selectContainer #embyselect3 {
-  background-color: rgba(var(--darkest), 0.75) !important;
+.layout-mobile .trackSelections .selectContainer #embyselect3,
+.layout-mobile .trackSelections .selectContainer .detailTrackSelect {
+  background-color: rgba(var(--darkest), 0.75) !important; /* .detailTrackSelect duplicate removed â€” same selector set */
 }
 .layout-mobile .trackSelections .emby-select {
   width: 275px;
@@ -3700,6 +3506,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 /* (shared glass + rounding system) */
 
 /* ---------- Miscellaneous / Media Queries ---------- */
+/* Intentionally unscoped: list-image sizing follows viewport width on every layout
+   (desktop windows can get narrow too); the sectionTabs rules inside are .layout-desktop-scoped */
 @media all and (min-width: 105.01em) {
   .listItemImage.listItemImage-large.itemAction.lazy {
     height: 190px;
@@ -3745,7 +3553,6 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   }
 }
 
-
 /* ============================================================
    6. TV SPECIFIC
    ------------------------------------------------------------
@@ -3768,7 +3575,8 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
 
 /* ---------- Elements ---------- */
 .layout-tv {
-  font-size: 190% !important;
+  /* JF12 TV layout already scales its own root font â€” 190% on top was double-scaling; tune visually */
+  font-size: 110% !important;
 }
 .layout-tv .backdropImage {
   filter: blur(16px) saturate(120%) contrast(120%) brightness(40%);
@@ -3783,19 +3591,21 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root .MuiTouchRipple-r
   transition: box-shadow 0.3s ease;
 }
 
-/* ---------- Animations ---------- */
-/* (shared card focus + pulse-glow) */
-
-/* ---------- Aesthetics ---------- */
-/* (shared glass, rounding, indicators) */
-
-/* ---------- Miscellaneous ---------- */
+/* (shared card focus, glass, rounding & indicators come from the general sections) */
 /* Additional TV Live-TV / next-up rules can be expanded here later */
-
 
 /* ============================================================
    7. DEVELOPMENT
+   ------------------------------------------------------------
+   Maintenance notes — known fragile spots & deferred work.
    ============================================================ */
 
-
+/* [HASH-ROT]   Dashboard Emotion classes (.css-*) in 3.5 break silently on Jellyfin updates —
+                re-grab hashes in DevTools and replace the block marked "Emotion hashed classes". */
+/* [FRAGILE]    button.emby-tab-button:nth-child(3) trailer-tab hide in 4.1 is positional;
+                breaks if tab order changes. Prefer a data attribute if JF ever adds one. */
+/* [TEARDOWN]   3.6 (JF12 AppBar) uses expanded body:has() selectors; a native CSS nesting
+                rewrite would cut roughly 40% of its bytes. Needs a visual test session. */
+/* [TODO]       Mobile (5) & TV (6) are desktop-first and known broken on real devices;
+                both need a scoping/QA pass on actual hardware before desktop-parity promises. */
 
