@@ -1,5 +1,5 @@
 /* ============================================================
-   SPECTRAFIN â€“ Consolidated Theme (ordered / deduped)
+   SPECTRAFIN ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Consolidated Theme (ordered / deduped)
    ------------------------------------------------------------
    Structure (search these banners while coding):
 
@@ -39,7 +39,7 @@ body, h1, h2, h3, h4 {
   letter-spacing: 0.02em;
 }
 
-/* Material Symbols Rounded â€“ medium weight, outlined style */
+/* Material Symbols Rounded ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ medium weight, outlined style */
 .material-icons {
   font-family: 'Material Symbols Rounded';
   font-variation-settings:
@@ -91,7 +91,7 @@ body, h1, h2, h3, h4 {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* (track selection styling lives with the rest of the detail-page system â€” see "Track selection base" in 4.1) */
+/* (track selection styling lives with the rest of the detail-page system ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â see "Track selection base" in 4.1) */
 
 /* (detail-page title/tab/hidden-element cleanups moved to 4.1 sub-section 0, where the rest of the detail system lives) */
 
@@ -224,7 +224,7 @@ body, h1, h2, h3, h4 {
   transition: color 0.2s ease, fill 0.2s ease, font-variation-settings 0.2s ease !important;
 }
 
-/* Active Watched & Favorite State (Home & Library Views â€” Only fills when active) */
+/* Active Watched & Favorite State (Home & Library Views ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Only fills when active) */
 .cardOverlayButton-br .cardOverlayButton[data-played="true"],
 .cardOverlayButton-br .cardOverlayButton[data-isfavorite="true"],
 .cardOverlayButton-br .cardOverlayButton:has(.playstatebutton-icon-played, .ratingbutton-icon-withrating) {
@@ -309,11 +309,11 @@ body, h1, h2, h3, h4 {
 
 /* ---------- UI Cleanups & Native Transitions ---------- */
 /* ---------- Unified card overlay behavior ---------- */
-/* Overlay hidden by default, revealed on hover â€” NOTE: TV/touch have no hover, controls stay invisible there */
+/* Overlay hidden by default, revealed on hover ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â NOTE: TV/touch have no hover, controls stay invisible there */
 .cardOverlayContainer {
   opacity: 0 !important;
   pointer-events: none !important;
-  background: transparent !important; /* background-color was redundant â€” background shorthand overrides it anyway */
+  background: transparent !important; /* background-color was redundant ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â background shorthand overrides it anyway */
   backdrop-filter: none !important;
   transition: opacity 0.2s ease !important;
 }
@@ -414,7 +414,7 @@ fieldset {
   border-radius: var(--rounding);
   border: none;
 }
-/* (mdl-slider thumb radius is set in 3.4 â€” the round version here was dead) */
+/* (mdl-slider thumb radius is set in 3.4 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â the round version here was dead) */
 
 /* ---------- Card & list indicators ---------- */
 .cardIndicators,
@@ -535,13 +535,13 @@ a[data-role="button"]:hover {
   font-size: 120% !important;
 }
 .emby-checkbox:checked + span + .checkboxOutline {
-  border: 0; /* 0.01em was invisible anyway â€” checked = pure accent fill */
+  border: 0; /* 0.01em was invisible anyway ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â checked = pure accent fill */
   background-color: rgba(var(--accent)) !important;
 }
 
 /* ---------- Glass material system ---------- */
 @supports (backdrop-filter: blur(15px)) {
-  /* Real glass treatment for dialog/drawer/footer is below at blur(21px) â€” this only adds .toast here */
+  /* Real glass treatment for dialog/drawer/footer is below at blur(21px) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â this only adds .toast here */
   .toast {
     backdrop-filter: blur(15px);
     background-color: rgba(var(--darkest), 0.75) !important;
@@ -658,7 +658,7 @@ a[data-role="button"] {
 }
 
 /* ---------- Logo replacement ---------- */
-/* content: url() only works on pseudo-elements â€” the old .adminDrawerLogo rule was dead */
+/* content: url() only works on pseudo-elements ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â the old .adminDrawerLogo rule was dead */
 .pageTitleWithLogo {
   background-image: url(https://cdn.jsdelivr.net/gh/DeBendeBurcht/SpectraFin@latest/images/logo/spectra-logo-original.png) !important;
 }
@@ -894,7 +894,7 @@ progress::-webkit-progress-value,
 #dashboardPage .transcodingProgress > div {
   background-color: rgba(var(--accent), 0.35) !important;
 }
-/* Wins over the glassy fill above (same specificity, later wins) â€” opaque accent on all slider tracks */
+/* Wins over the glassy fill above (same specificity, later wins) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â opaque accent on all slider tracks */
 .mdl-slider-background-lower {
   background-color: rgb(var(--accent));
 }
@@ -1182,7 +1182,8 @@ body:has(.MuiAppBar-root) .MuiAppBar-root.MuiAppBar-colorTransparent {
   padding-bottom: 0 !important;
 }
 
-body:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type {
+/* :not(.videoOsd-appBar) keeps this pill off the player's own toolbar (styled right below) */
+body:has(.MuiAppBar-root) .MuiToolbar-root:not(.videoOsd-appBar):first-of-type {
   backdrop-filter: blur(50px) saturate(150%) !important;
   -webkit-backdrop-filter: blur(50px) saturate(150%) !important;
   border: 1px solid rgba(var(--white), 0.1) !important;
@@ -1197,6 +1198,53 @@ body:has(.MuiAppBar-root) .MuiToolbar-root:first-of-type {
   gap: 8px !important;
   box-sizing: border-box !important;
 }
+/* Same pill, minus the glass, over the media player: the player's own top bar (back/title/sync/cast inside
+   .osdHeader > .videoOsd-appBar) is the only toolbar with the videoOsd-appBar class. Equal specificity to
+   the rule above, later in the file, so it wins. */
+body:has(.MuiAppBar-root) .osdHeader .MuiToolbar-root.videoOsd-appBar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+/* Player top bar glass: circle under the Back button, rounded panel under the Sync/Cast cluster ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â
+   same material as the bottom OSD buttons; the title stays glass-free with a drop shadow instead */
+/* extra specificity doubling: Jellyfin's Emotion-injected button skin (hashed css-* rules) loads after
+   theme.css and at equal specificity was winning ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dark rounded square instead of the glass circle */
+.osdHeader.osdHeader > .videoOsd-appBar.videoOsd-appBar button[aria-label="Back"].MuiIconButton-root {
+  background: linear-gradient(135deg, rgba(var(--white-off), 0.35), rgba(var(--white-off), 0.2)) !important;
+  backdrop-filter: blur(50px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(150%) !important;
+  border: 1px solid rgba(var(--white), 0.1) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 12px rgba(var(--darkest), 0.35) !important;
+  flex: 0 0 auto !important; /* never stretch in the flex row */
+}
+/* Sync/Cast cluster: push to the far right by letting the title row absorb the slack, keep the pill
+   last-of-type (the first MuiBox-root wraps Back+title) */
+.osdHeader .videoOsd-appBar > .MuiTypography-root {
+  flex: 1 1 auto !important;
+  margin: 0 1.75em !important;
+}
+.osdHeader .videoOsd-appBar > div.MuiBox-root:last-of-type {
+  background: linear-gradient(135deg, rgba(var(--white-off), 0.35), rgba(var(--white-off), 0.2)) !important;
+  backdrop-filter: blur(50px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(150%) !important;
+  border: 1px solid rgba(var(--white), 0.1) !important;
+  border-radius: var(--rounding-circle) !important;
+  padding: 2px 6px !important;
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  margin-right: 2em !important; /* clear the screen-corner padding the bar sits in */
+  width: auto !important;
+}
+.osdHeader .videoOsd-appBar .MuiTypography-root {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
 body:has(.MuiAppBar-root) .MuiButton-root.MuiButton-textPrimary.Mui-selected,
 body:has(.MuiAppBar-root) .MuiTab-root.Mui-selected,
 body:has(.MuiAppBar-root) .MuiButton-root[aria-current="page"] {
@@ -1205,7 +1253,7 @@ body:has(.MuiAppBar-root) .MuiButton-root[aria-current="page"] {
   border-radius: var(--rounding-circle) !important;
 }
 body:has(.MuiAppBar-root) .MuiButton-root:hover,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.cardOverlayButton):hover {
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button):hover {
   background-color: rgba(var(--accent), 0.35) !important;
   color: rgb(var(--darkest)) !important;
   border-radius: var(--rounding-circle) !important;
@@ -1255,7 +1303,7 @@ body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected):hover::before,
   outline-color: rgba(var(--white), 0.14);
   border-radius: var(--rounding-circle);
   box-shadow: 0 4px 18px rgba(var(--accent), 0.25), 0 0 24px rgba(var(--accent), 0.12);
-  inset: 4px -6px;           /* slightly smaller so it doesnâ€™t go under neighbours */
+  inset: 4px -6px;           /* slightly smaller so it doesnÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢t go under neighbours */
 }
 
 /* Shrinks the overall button slightly more when clicked */
@@ -1295,8 +1343,8 @@ body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected) .MuiTouchRipple-child 
 .headerSyncButton,
 .headerCastButton,
 .headerSearchButton,
-.paper-icon-button-light:not(.cardOverlayButton),
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton) {
+.paper-icon-button-light:not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button),
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button) {
   position: relative;
   background: transparent !important;
   border-radius: var(--rounding) !important;
@@ -1309,8 +1357,8 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOv
 .headerSyncButton::before,
 .headerCastButton::before,
 .headerSearchButton::before,
-.paper-icon-button-light:not(.cardOverlayButton)::before,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton)::before {
+.paper-icon-button-light:not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button)::before,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1326,8 +1374,8 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOv
 .headerSyncButton:hover::before,
 .headerCastButton:hover::before,
 .headerSearchButton:hover::before,
-.paper-icon-button-light:not(.cardOverlayButton):hover::before,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):hover::before {
+.paper-icon-button-light:not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button):hover::before,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button):hover::before {
   background: rgba(var(--accent), 0.38) !important;
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
@@ -1336,8 +1384,8 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOv
   box-shadow: 0 4px 14px rgba(var(--accent), 0.25);
 }
 
-.paper-icon-button-light:not(.cardOverlayButton):hover,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):hover {
+.paper-icon-button-light:not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button):hover,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOverlayButton):not(.osdHeader button, .videoOsdBottom button):hover {
   color: rgb(var(--accent)) !important;
   filter: brightness(1.1) !important;
 }
@@ -1347,8 +1395,8 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.cardOv
 .headerSyncButton:active,
 .headerCastButton:active,
 .headerSearchButton:active,
-.paper-icon-button-light:active,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):active {
+.paper-icon-button-light:not(.osdHeader button, .videoOsdBottom button):active,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.osdHeader button, .videoOsdBottom button):active {
   /* Krimpt het icoon licht in voor directe fysieke feedback */
   transform: scale(0.88) !important;
   /* Snelle overgang voor de klik */
@@ -1359,8 +1407,8 @@ body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):active {
 .headerSyncButton:active::before,
 .headerCastButton:active::before,
 .headerSearchButton:active::before,
-.paper-icon-button-light:active::before,
-body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):active::before {
+.paper-icon-button-light:not(.osdHeader button, .videoOsdBottom button):active::before,
+body:has(.MuiAppBar-root) .MuiIconButton-root:not(.headerUserButton):not(.osdHeader button, .videoOsdBottom button):active::before {
   /* Trekt de glazen cirkel strakker naar binnen (hover staat op 4px 4px) */
   inset: 6px 6px !important;
   /* Maakt de achtergrondkleur tijdens de klik net iets intenser */
@@ -1485,7 +1533,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root:has(.MuiToolbar-root:nth-child(2)) ~ *
   --jf-palette-AppBar-transparentBg: transparent;            /* .skinHeader.semiTransparent */
   --jf-palette-AppBar-gradient: none;
   --jf-card-borderRadius: var(--rounding);                   /* cards, .paperList, .visualCardBox */
-  /* --mui-* removed: nothing in JF12 reads var(--mui-*) â€” MUI's own themeCssVars emits --mui-* itself */
+  /* --mui-* removed: nothing in JF12 reads var(--mui-*) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â MUI's own themeCssVars emits --mui-* itself */
 }
 
 /* ---------- 1. Strengthen existing menu glass ---------- */
@@ -1517,7 +1565,7 @@ body:has(.MuiAppBar-root) .MuiMenu-paper .MuiMenuItem-root.Mui-selected:hover {
   color: rgb(var(--darkest)) !important;
 }
 
-/* ---------- 2. Library page second toolbar â€“ clean glass bar ---------- */
+/* ---------- 2. Library page second toolbar ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ clean glass bar ---------- */
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
   background: rgba(var(--darkest), 0.35) !important;
   backdrop-filter: blur(18px) saturate(130%) !important;
@@ -1534,7 +1582,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
   box-shadow: 0 2px 14px rgba(var(--darkest), 0.2) !important;
 }
 
-/* Library selector (Movies / Shows etc.) â€“ soft glass pill met vloeiende transitie */
+/* Library selector (Movies / Shows etc.) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ soft glass pill met vloeiende transitie */
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type,
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) [role="button"]:first-of-type {
   background: rgba(var(--white), 0.12) !important;
@@ -1587,7 +1635,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained {
   overflow: hidden !important;
   isolation: isolate !important;
   height: 40px !important;
-  /* Locked size â€“ never collapses */
+  /* Locked size ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ never collapses */
   min-width: 148px !important;
   transition: background 0.25s ease, box-shadow 0.25s ease !important;
 }
@@ -1613,7 +1661,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButton-c
     opacity 0.2s ease !important;
 }
 
-/* Play All button â€“ the pill that slides */
+/* Play All button ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ the pill that slides */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-firstButton {
   background-color: rgba(var(--accent), 0.45) !important;
   border-radius: var(--rounding-circle) !important;
@@ -1659,7 +1707,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:has(.MuiButt
   opacity: 0 !important;
 }
 
-/* Show â€œShuffleâ€ text in the original Play All position */
+/* Show ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“ShuffleÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â text in the original Play All position */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:has(.MuiButtonGroup-lastButton:hover)::after {
   content: "Shuffle" !important;
   position: absolute !important;
@@ -1679,7 +1727,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained:has(.MuiButt
   to   { opacity: 1; transform: translateY(-50%) translateX(0); }
 }
 
-/* Make Shuffle icon a clean circle â€“ FIXED: Keeps sizes identical at all times to stop the icon shifting */
+/* Make Shuffle icon a clean circle ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ FIXED: Keeps sizes identical at all times to stop the icon shifting */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiButtonGroup-lastButton {
   width: 40px !important;
   min-width: 40px !important;
@@ -1705,7 +1753,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-contained .MuiTouchRip
   content: none !important;
 }
 
-/* ---------- Background Right-side icon group (Filter / A-Z / View) â€“ flat glass circles ---------- */
+/* ---------- Background Right-side icon group (Filter / A-Z / View) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ flat glass circles ---------- */
 /* Merged: the glass-panel recipe above was fully overwritten by this flat version */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text {
   background: transparent !important;
@@ -1728,7 +1776,7 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-/* Refined Hover State â€“ Circular Glow */
+/* Refined Hover State ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Circular Glow */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:hover {
   background: rgba(var(--accent), 0.35) !important;
   color: rgb(var(--accent)) !important;
@@ -1737,14 +1785,14 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:h
   box-shadow: 0 4px 12px rgba(var(--accent), 0.2) !important;
 }
 
-/* 4. Snappy Active State â€“ Tactile Click compression */
+/* 4. Snappy Active State ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Tactile Click compression */
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:active {
   transform: scale(0.92) !important;
   background: rgba(var(--accent), 0.5) !important;
 }
 
 /* ============================================================
-   SPECTRAFIN â€“ Force Circular Sizing on Selected/Hover Effects
+   SPECTRAFIN ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ Force Circular Sizing on Selected/Hover Effects
    ============================================================ */
 
 /* Force all underlying structural highlight layers to be perfect circular shapes */
@@ -1810,7 +1858,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVis
 .trackSelections .selectContainer #embyselect0,
 .trackSelections .selectContainer #embyselect2,
 .trackSelections .selectContainer #embyselect3,
-.trackSelections .selectContainer .detailTrackSelect { /* JF12 class â€” the embyselect IDs are the legacy fallback */
+.trackSelections .selectContainer .detailTrackSelect { /* JF12 class ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â the embyselect IDs are the legacy fallback */
   padding-right: 40px !important;
   background-color: rgba(var(--dark), 0.75) !important;
   color: rgba(var(--white), 0.9) !important;
@@ -1833,7 +1881,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVis
   background-position: center 22%;
   background-image: none !important;
   background-size: cover;
-  /* min-height beats max-height, so the 18vh is fiction â€” band is effectively 40px */
+  /* min-height beats max-height, so the 18vh is fiction ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â band is effectively 40px */
   height: 18vh !important;
   min-height: 40px !important;
   max-height: 0px !important;
@@ -1921,7 +1969,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVis
   animation: spectra-logo-reveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
-/* ---------- 3. Poster (Left Column â€” dynamic aspect ratio for Movies, Shows & Music) ---------- */
+/* ---------- 3. Poster (Left Column ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â dynamic aspect ratio for Movies, Shows & Music) ---------- */
 .layout-desktop #itemDetailPage .itemDetailsGroup {
   anchor-name: --details-card;
 }
@@ -2069,7 +2117,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVis
 
 /* ---------- 0. Base detail-page cleanups (all layouts; desktop overrides follow below) ---------- */
 
-/* Title/logo visibility logic â€” hidden until the clearlogo state reveals them (see .hide rules) */
+/* Title/logo visibility logic ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â hidden until the clearlogo state reveals them (see .hide rules) */
 #itemDetailPage .itemName.infoText.parentNameLast > bdi:first-child,
 #itemDetailPage .parentName > bdi:first-child {
   opacity: 0;
@@ -2080,7 +2128,7 @@ body:has(.MuiAppBar-root) .MuiButtonGroup-text .MuiButton-root [class*="focusVis
 }
 
 /* Hide trailer tab */
-button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorders tabs */
+button.emby-tab-button:nth-child(3) { /* positional ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â breaks if JF reorders tabs */
   display: none;
 }
 
@@ -2196,7 +2244,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 }
 
 /* ========== 5.2 Jellyfin Enhanced Tweaks ========== */
-/* Hide redundant / duplicate buttons & extra â†º Play button */
+/* Hide redundant / duplicate buttons & extra ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Ãƒâ€šÃ‚Âº Play button */
 .layout-desktop .btnShuffle,
 .layout-desktop .listViewUserDataButtons,
 .layout-desktop #itemDetailPage .mainDetailButtons > button:first-child:not(.btnPlay):not(.btnResume),
@@ -2226,7 +2274,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   z-index: 10 !important;
 }
 
-/* Spread the horizontal row of Enhanced buttons (accounting for hidden 1st â†º Play slot) */
+/* Spread the horizontal row of Enhanced buttons (accounting for hidden 1st ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Ãƒâ€šÃ‚Âº Play slot) */
 .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) ~ :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
   left: calc(anchor(right) + 1.2rem) !important;
 }
@@ -2300,7 +2348,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   display: none !important;
 }
 
-/* Plain text when there is only 1 option (disabled select â€” no box) */
+/* Plain text when there is only 1 option (disabled select ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no box) */
 .layout-desktop #itemDetailPage .trackSelections select.emby-select:disabled {
   width: auto !important;
   background: transparent !important;
@@ -2500,7 +2548,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   margin: 0 !important;
 }
 .layout-desktop .homeLibraryButton,
-.layout-desktop .emby-tab-button { /* legacy tabs â€” desktop only; the MUI toolbar tabs are handled in 3.6 */
+.layout-desktop .emby-tab-button { /* legacy tabs ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â desktop only; the MUI toolbar tabs are handled in 3.6 */
   margin: 0.5em !important;
 }
 .layout-desktop .skinHeader {
@@ -2520,10 +2568,10 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   padding-bottom: 0.35em;
 }
 /* Subtle bottom fade only on detail backdrop so text stays readable */
-.layout-desktop .itemBackdrop::after { /* (duplicate of 4.1 rule â€” same value, kept as the readable one) */
+.layout-desktop .itemBackdrop::after { /* (duplicate of 4.1 rule ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â same value, kept as the readable one) */
   background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.5) 100%) !important;
 }
-/* Subtle accent wash on the backdrop â€” behind everything, tints the library wallpaper purple on every page */
+/* Subtle accent wash on the backdrop ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â behind everything, tints the library wallpaper purple on every page */
 .backgroundContainer {
   background-color: rgba(var(--accent), 0.37) !important;
 }
@@ -2599,7 +2647,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlayed      { order: 4 !important; }
 .layout-desktop #itemDetailPage .mainDetailButtons .btnMoreCommands { order: 5 !important; }
 
-/* Primary Play / Resume Button â€” translucent glass bevel, sheen sweep & icon hover pop */
+/* Primary Play / Resume Button ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â translucent glass bevel, sheen sweep & icon hover pop */
 @keyframes spectra-play-pulse {
   0%, 100% {
     box-shadow:
@@ -2801,7 +2849,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 }
 
 /* ------------------------------------------------------------
-   4.4  Seasons â€“ match to Cast & Crew (desktop)
+   4.4  Seasons ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ match to Cast & Crew (desktop)
    ------------------------------------------------------------ */
 .layout-desktop #itemDetailPage #listChildrenCollapsible {
   grid-column: 1 / -1 !important;
@@ -2969,7 +3017,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   overflow: visible !important;
 }
 
-/* Layer -2: DVD case back panel — container pseudo-element, sized to the poster image box via CSS anchors */
+/* Layer -2: DVD case back panel ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â container pseudo-element, sized to the poster image box via CSS anchors */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard)::before {
   content: "" !important;
   position: absolute !important;
@@ -2977,9 +3025,9 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   left: anchor(left) !important;
   bottom: auto !important;
   width: anchor-size(--posterCard width) !important;
-  height: anchor-size(--posterCard height) !important; /* exact poster-image box — no title-strip overshoot */
+  height: anchor-size(--posterCard height) !important; /* exact poster-image box ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no title-strip overshoot */
   border-radius: var(--rounding-large) !important;
-  /* solid light "paper" — the record sleeve's white-ish tone, flattened to one color as requested */
+  /* solid light "paper" ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the record sleeve's white-ish tone, flattened to one color as requested */
   background-color: color-mix(in srgb, rgb(var(--accent)) 24%, #e8f0ec) !important;
   box-shadow:
     0 18px 46px rgba(0, 0, 0, 0.65),
@@ -2992,17 +3040,17 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   opacity: 0 !important;
   z-index: -2 !important;
   pointer-events: none !important;
-  transform-origin: bottom left !important; /* constant in BOTH states — an origin that flips at un-hover was causing the deflate/snap */
+  transform-origin: bottom left !important; /* constant in BOTH states ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â an origin that flips at un-hover was causing the deflate/snap */
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
 }
 
-/* lid opens upward (translateY), slight shrink tucks it behind the poster, small rotation for the hand-opened feel — tuned by hand */
+/* lid opens upward (translateY), slight shrink tucks it behind the poster, small rotation for the hand-opened feel ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â tuned by hand */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard):hover::before {
   opacity: 1 !important;
   transform: scaleY(0.97) scaleX(0.97) translateY(-22px) rotate(-2deg) !important;
 }
 
-/* Layer -1: the DVD — mirror-silver disc w/ characteristic hub + mirror band, hidden behind poster until hover */
+/* Layer -1: the DVD ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â mirror-silver disc w/ characteristic hub + mirror band, hidden behind poster until hover */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard)::after {
   content: "" !important;
   position: absolute !important;
@@ -3012,7 +3060,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   aspect-ratio: 1 / 1 !important;
   border-radius: 50% !important;
   background:
-    /* thin translucent rim band on the outer ~5% — the polycarbonate edge of a real disc, brighter toward the very edge */
+    /* thin translucent rim band on the outer ~5% ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the polycarbonate edge of a real disc, brighter toward the very edge */
     radial-gradient(
       circle,
       transparent 0% 94%,
@@ -3060,19 +3108,19 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   -webkit-mask-image: radial-gradient(circle, transparent 0% 6%, #000 6.5% 100%); /* real spindle hole */
   mask-image: radial-gradient(circle, transparent 0% 6%, #000 6.5% 100%);
   box-shadow:
-    0 0 0 8px rgba(255, 255, 255, 0.30),      /* translucent outer edge — thick enough to actually read at poster scale */
-    inset 0 0 8px rgba(255, 255, 255, 0.40),  /* haze just inside the rim — light diffusing in, not a hard line */
+    0 0 0 8px rgba(255, 255, 255, 0.30),      /* translucent outer edge ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â thick enough to actually read at poster scale */
+    inset 0 0 8px rgba(255, 255, 255, 0.40),  /* haze just inside the rim ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â light diffusing in, not a hard line */
     0 -4px 26px rgba(0, 0, 0, 0.65),
     0 0 26px rgba(var(--accent), 0.28),
     inset 0 2px 12px rgba(255, 255, 255, 0.45) !important;
   opacity: 0 !important;
-  z-index: -1 !important; /* behind the opaque cardBox shield → only the part above the poster is visible (v1 arrangement) */
+  z-index: -1 !important; /* behind the opaque cardBox shield ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ only the part above the poster is visible (v1 arrangement) */
   pointer-events: none !important;
   will-change: transform, opacity !important;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease !important;
 }
 
-/* case nudges first (instant), disc slides out of the top just after — same delayed-out / instant-back pattern as the vinyl */
+/* case nudges first (instant), disc slides out of the top just after ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â same delayed-out / instant-back pattern as the vinyl */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard):hover::after {
   opacity: 1 !important;
   transform: translateY(-52%) rotate(220deg) !important;
@@ -3081,7 +3129,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 
 /* Layer 0: card/cardBox made transparent + opaque shield inside cardBox hides the tucked disc */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardImageContainer {
-  anchor-name: --posterCard; /* anchor to the poster IMAGE — .card also wraps the title strip below it */
+  anchor-name: --posterCard; /* anchor to the poster IMAGE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â .card also wraps the title strip below it */
 }
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .card,
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardBox {
@@ -3089,7 +3137,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   opacity: 1 !important;
   background-color: transparent !important;
   border-radius: var(--rounding-large) !important;
-  transform-origin: bottom left !important; /* constant hinge in both states — no snap/deflate on un-hover */
+  transform-origin: bottom left !important; /* constant hinge in both states ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no snap/deflate on un-hover */
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease !important;
 }
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardBox::before {
@@ -3114,11 +3162,11 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   border-radius: var(--rounding-large) !important;
 }
 
-/* the poster itself tips slightly — transform-origin bottom-left so it reads as hinged at the spine.
+/* the poster itself tips slightly ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â transform-origin bottom-left so it reads as hinged at the spine.
    Transition matches the case panel exactly (0.45s, same easing); transitions live in both states,
    so un-hovering plays the identical animation in reverse. The disc keeps its one-way 0.18s delay. */
 .layout-desktop #itemDetailPage.itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard):hover .card {
-  transform: translateY(-2px) rotate(-2.5deg) !important; /* origin comes from the base rule — same in both directions */
+  transform: translateY(-2px) rotate(-2.5deg) !important; /* origin comes from the base rule ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â same in both directions */
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
@@ -3170,12 +3218,34 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   -webkit-text-fill-color: transparent !important;
 }
 
-/* Top Summary card: sized cleanly for the 2 anchored rows (Album Title + Metadata row) */
+/* Artist row: its own line under the metadata row, clamped to one line ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â long compilations ("X / Y / Z and 36 other artists") used to wrap and bleed over the box below */
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .nameContainer .parentName {
+  position: fixed !important;
+  position-anchor: --summary-card;
+  top: calc(anchor(top) + 4.55rem) !important;
+  left: calc(anchor(left) + 1.35rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-width: 39rem !important;
+  margin: 0 !important;
+  pointer-events: auto !important; /* nameContainer is pointer-events:none ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â re-enable so artist links stay clickable */
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .nameContainer .parentName .button-link {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+/* Top Summary card: sized for the 3 anchored rows (Album Title + Metadata row + Artist row) */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) .detailSectionContent {
   display: block !important;
-  height: 5.45rem !important;
-  min-height: 5.45rem !important;
-  max-height: 5.45rem !important;
+  height: 6.9rem !important;
+  min-height: 6.9rem !important;
+  max-height: 6.9rem !important;
   padding: 0 1.35rem !important;
   background: rgba(var(--darkest), 0.46) !important;
   box-shadow:
@@ -3209,7 +3279,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   display: none !important;
 }
 
-/* (.parentName display:none already set earlier in this section â€” no duplicate needed) */
+/* (.parentName display:none already set earlier in this section ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no duplicate needed) */
 
 /* ---------- 4.5.5.3 Tracklist Card & Base Song Rows ---------- */
 .layout-desktop #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard) #childrenContent {
@@ -3254,7 +3324,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   width: 100% !important;
   display: flex !important;
   align-items: center !important;
-  border-radius: 16px !important;
+  border-radius: 18px !important; /* was 16px ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â hover background felt too square */
   border: 1px solid transparent !important;
   border-bottom: 1px solid rgba(var(--white), 0.06) !important;
   padding: 0.62rem 0.95rem 0.62rem 2.85rem !important;
@@ -3522,7 +3592,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   }
 }
 
-/* Full-screen aurora ONLY while the lyrics page is open â€” .lyricPage is the page root, hidden when navigated away
+/* Full-screen aurora ONLY while the lyrics page is open ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â .lyricPage is the page root, hidden when navigated away
    (the old :has(.lyricsContainer) guard leaked: a phantom/retained lyrics node kept the aurora on library pages) */
 .layout-desktop body:has(.lyricPage:not(.hide)) .backgroundContainer::after {
   content: "" !important;
@@ -3554,7 +3624,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   animation: spectra-party-flash 9s ease-in-out infinite !important;
 }
 
-/* Open floating lyric stage â€” spans screen width with safe horizontal margins */
+/* Open floating lyric stage ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â spans screen width with safe horizontal margins */
 .layout-desktop .lyricsContainer {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -3567,7 +3637,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
   scroll-behavior: smooth !important;
 }
 
-/* Responsive lyric lines â€” dynamically fit screen width with safe margin when scaled to 1.65x */
+/* Responsive lyric lines ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â dynamically fit screen width with safe margin when scaled to 1.65x */
 .layout-desktop #lyricPage .lyricsLine, /* real JF12 id is #lyricPage (legacy controller lyrics.html) */
 .layout-desktop .lyricsContainer .lyricsLine {
   position: relative !important;
@@ -3630,12 +3700,12 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 
 /* ---------- Views ---------- */
 
-/* Track selection adjustments â€” NOTE: legacy #embyselect0/2/3 IDs, JF12 uses .detailTrackSelect */
+/* Track selection adjustments ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â NOTE: legacy #embyselect0/2/3 IDs, JF12 uses .detailTrackSelect */
 .layout-mobile .trackSelections .selectContainer #embyselect0,
 .layout-mobile .trackSelections .selectContainer #embyselect2,
 .layout-mobile .trackSelections .selectContainer #embyselect3,
 .layout-mobile .trackSelections .selectContainer .detailTrackSelect {
-  background-color: rgba(var(--darkest), 0.75) !important; /* .detailTrackSelect duplicate removed â€” same selector set */
+  background-color: rgba(var(--darkest), 0.75) !important; /* .detailTrackSelect duplicate removed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â same selector set */
 }
 .layout-mobile .trackSelections .emby-select {
   width: 275px;
@@ -3737,7 +3807,7 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 
 /* ---------- Elements ---------- */
 .layout-tv {
-  /* JF12 TV layout already scales its own root font â€” 190% on top was double-scaling; tune visually */
+  /* JF12 TV layout already scales its own root font ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â 190% on top was double-scaling; tune visually */
   font-size: 110% !important;
 }
 .layout-tv .backdropImage {
@@ -3759,10 +3829,10 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
 /* ============================================================
    7. DEVELOPMENT
    ------------------------------------------------------------
-   Maintenance notes — known fragile spots & deferred work.
+   Maintenance notes ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â known fragile spots & deferred work.
    ============================================================ */
 
-/* [HASH-ROT]   Dashboard Emotion classes (.css-*) in 3.5 break silently on Jellyfin updates —
+/* [HASH-ROT]   Dashboard Emotion classes (.css-*) in 3.5 break silently on Jellyfin updates ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â
                 re-grab hashes in DevTools and replace the block marked "Emotion hashed classes". */
 /* [FRAGILE]    button.emby-tab-button:nth-child(3) trailer-tab hide in 4.1 is positional;
                 breaks if tab order changes. Prefer a data attribute if JF ever adds one. */
@@ -3770,4 +3840,9 @@ button.emby-tab-button:nth-child(3) { /* positional â€” breaks if JF reorde
                 rewrite would cut roughly 40% of its bytes. Needs a visual test session. */
 /* [TODO]       Mobile (5) & TV (6) are desktop-first and known broken on real devices;
                 both need a scoping/QA pass on actual hardware before desktop-parity promises. */
+/* [TODO][BUG]  JF Enhanced quick-action cluster (.detailButton) still pops up on deep scroll of long
+                playlists. Tried: hide-by-default + 0.35s stable-hover reveal, then id+double-class
+                specificity war (#itemDetailPage.itemDetailPage .listItem.listItem .detailButton.detailButton)
+                ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â plugin injects after theme.css and kept winning. Next step: inspect the winning rule in
+                DevTools (likely inline !important styles). Minor visual bug. */
 
