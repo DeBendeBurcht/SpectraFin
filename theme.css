@@ -3894,13 +3894,13 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   background: rgba(var(--accent), 0.14) !important;
 }
 
-/* Header: compact glass bar */
+/* Header: compact glass bar (+ notch safe area) */
 .layout-mobile .skinHeader {
   background: rgba(var(--darkest), 0.85) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border-bottom: 1px solid rgba(var(--accent), 0.12) !important;
-  padding: 0 0.5em;
+  padding: env(safe-area-inset-top, 0px) 0.5em 0;
 }
 .layout-mobile .skinHeaderSectionContent {
   gap: 0.25em;
@@ -3932,9 +3932,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-mobile .cardText .secondary {
   color: rgba(var(--white-off), 0.75);
 }
-/* Keep home cards from hiding under the bottom player bar */
+/* Keep home cards from hiding under the bottom player bar (+ notch safe area) */
 .layout-mobile .pageTabContent {
-  padding-bottom: 5.5em;
+  padding-bottom: calc(5.5em + env(safe-area-inset-bottom, 0px));
 }
 
 /* Library lists: lighter rows, glass on pressed state only (full glass on every row is too heavy on phones) */
@@ -4087,6 +4087,149 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   padding: 1em 0.75em;
   border-radius: var(--rounding);
   background: rgba(var(--dark), 0.45);
+}
+
+/* ---------- Mobile port, third pass — detail page portrait/landscape + finishing ---------- */
+
+/* Detail page portrait: no poster at all, the ribbon becomes the metadata glass box
+   and the action buttons ride on top of it (DOM has buttons after infoWrapper,
+   column-reverse flips them above without touching markup) */
+@media (orientation: portrait) {
+  .layout-mobile #itemDetailPage .detailRibbon {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    gap: 0.75em;
+    margin: 0.5em 0.75em 1em !important;
+    padding: 1em !important;
+    background: rgba(var(--dark), 0.55) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(var(--white), 0.08) !important;
+    border-radius: var(--rounding) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+  }
+  /* the small poster thumb in the ribbon is gone in portrait */
+  .layout-mobile #itemDetailPage .detailRibbon .detailImageContainer {
+    display: none !important;
+  }
+  /* title takes the space the poster used to */
+  .layout-mobile #itemDetailPage .detailRibbon .itemName {
+    font-size: 1.6em;
+  }
+  /* metadata rows read as soft secondary text inside the box */
+  .layout-mobile #itemDetailPage .itemMiscInfo {
+    color: rgba(var(--white-off), 0.85);
+    font-size: 92%;
+  }
+  /* buttons: evenly stretched chips across the top of the box */
+  .layout-mobile #itemDetailPage .mainDetailButtons {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    justify-content: center;
+  }
+  .layout-mobile #itemDetailPage .detailButton {
+    flex: 1 1 0;
+    min-width: 3em;
+  }
+  .layout-mobile #itemDetailPage .detailButton .detailButton-content {
+    justify-content: center;
+  }
+  /* metadata box sits flush under the buttons; content follows as plain sections */
+  .layout-mobile #itemDetailPage .infoWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+  }
+  .layout-mobile #itemDetailPage .detailSectionContent {
+    margin: 0 0.75em;
+  }
+}
+
+/* Detail page landscape (phones sideways / small tablets): keep the poster thumb,
+   ribbon becomes a horizontal glass strip beside it */
+@media (orientation: landscape) {
+  .layout-mobile #itemDetailPage .detailRibbon {
+    display: flex !important;
+    align-items: center;
+    gap: 1em;
+    margin: 0.5em 0.75em 1em !important;
+    padding: 0.75em 1em !important;
+    background: rgba(var(--dark), 0.55) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(var(--white), 0.08) !important;
+    border-radius: var(--rounding) !important;
+  }
+  .layout-mobile #itemDetailPage .detailRibbon .detailImageContainer {
+    display: block !important;
+    flex-shrink: 0;
+  }
+  .layout-mobile #itemDetailPage .detailRibbon .infoWrapper {
+    flex: 1;
+    min-width: 0;
+  }
+  .layout-mobile #itemDetailPage .mainDetailButtons {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+  .layout-mobile #itemDetailPage .detailRibbon .itemName {
+    font-size: 1.3em;
+  }
+}
+
+/* Tablet portrait (still .layout-mobile by width): let content breathe wider */
+@media (min-width: 40em) and (orientation: portrait) {
+  .layout-mobile #itemDetailPage .nameContainer .itemName {
+    font-size: 2em;
+  }
+  .layout-mobile .detailSectionContent,
+  .layout-mobile #itemDetailPage .detailPagePrimaryContent {
+    padding-left: 1.5em;
+    padding-right: 1.5em;
+  }
+  .layout-mobile .sectionTitle {
+    font-size: 1.4em;
+  }
+}
+
+/* Secondary sections (cast, up next, more like this): titles match desktop scale,
+   cards keep the shared card system untouched */
+.layout-mobile .detailPageSecondaryContainer .sectionTitle {
+  font-size: 1.15em;
+  font-weight: 600;
+}
+.layout-mobile .detailPageSecondaryContainer .itemsContainer {
+  gap: 0.25em;
+  padding-bottom: 0.5em;
+}
+
+/* Overview clamp: mobile gets a tighter preview than desktop before the expand link */
+.layout-mobile .detailSectionContent .overview {
+  -webkit-line-clamp: 4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.layout-mobile .overview-expand {
+  color: rgb(var(--accent));
+}
+
+/* Genre/tag lines read as chips instead of raw text */
+.layout-mobile .itemGenres a,
+.layout-mobile .itemTags a {
+  color: rgba(var(--white-off), 0.85);
+}
+
+/* Item detail images in guides/collections keep the system radius */
+.layout-mobile .chapterThumb,
+.layout-mobile .chapterThumbContainer {
+  border-radius: var(--rounding-alt) !important;
+}
+
+/* Toasts clear the mini player */
+.layout-mobile .toast {
+  bottom: calc(5.5em + env(safe-area-inset-bottom, 0px));
 }
 
 /* ---------- Elements ---------- */
