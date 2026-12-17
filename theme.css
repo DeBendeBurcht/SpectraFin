@@ -84,6 +84,16 @@ body, h1, h2, h3, h4 {
   filter: blur(6px) saturate(120%) contrast(120%) brightness(40%);
 }
 
+/* Fix black anti-aliasing fringe on card corners */
+.cardBox {
+  border-radius: var(--rounding) !important;
+  background-color: transparent !important;
+}
+
+.cardPadder {
+  background-color: transparent !important;
+}
+
 /* ---------- Card focus / hover lift ---------- */
 .card.show-animation:focus > .cardBox {
   transform: translateY(-4px);
@@ -121,17 +131,115 @@ body, h1, h2, h3, h4 {
   box-shadow: 1px 1px 5px rgba(var(--dark), 0.25);
 }
 
-/* ---------- Unified Card Overlay Buttons & Indicators (Home + Library) ---------- */
-/* 1. Watched & Count Badges (Top-Left / Top-Right) */
+/* ---------- WATCHED / CARD INDICATORS ---------- */
+
+/* 1. Badge glyphs */
 .playedIndicator,
 .countIndicator {
-  color: rgb(var(--white)) !important;
+  color: rgb(var(--white)) !important; /* count badge text */
 }
 .playedIndicator .material-icons,
-.playedIndicator svg {
-  color: rgb(var(--white)) !important;
-  fill: rgb(var(--white)) !important;
+.playedIndicator svg,
+.cardIndicators .playedIndicator.indicator .material-icons,
+.cardIndicators .playedIndicator.indicator svg,
+.cardIndicators .playedIndicator.indicator .indicatorIcon {
+  color: rgb(var(--accent)) !important;
+  fill: rgb(var(--accent)) !important;
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 100, 'opsz' 30 !important;
 }
+
+/* 2. Slide-out to top-right on hover, slide-in from top-right at rest */
+.cardIndicators,
+.layout-mobile .cardIndicators {
+  right: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1;
+  transform: translate(0, 0);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+}
+
+.card:hover .cardIndicators,
+.cardBox:hover .cardIndicators {
+  opacity: 0 !important;
+  transform: translate(100%, -100%) !important;
+  pointer-events: none !important;
+}
+
+/* 4. Blur background plate — ONLY renders when an indicator actually exists inside */
+.cardIndicators:has(.playedIndicator, .countIndicator) {
+  width: 26px !important;
+  height: 26px !important;
+  top: 0 !important;
+  right: 0 !important;
+  border-radius: 0 var(--rounding) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  pointer-events: none !important;
+}
+
+/* 5. The glass chip (watched + count badges) — your exact original colors, gradient & shadows */
+.countIndicator,
+.playedIndicator,
+.layout-mobile .countIndicator,
+.layout-mobile .playedIndicator,
+.cardIndicators .playedIndicator.indicator,
+.cardIndicators .countIndicator.indicator,
+span.playedIndicator,
+span.indicator {
+  border-radius: 0 var(--rounding) !important;
+  background: radial-gradient(circle farthest-side, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5) !important;
+  color: rgb(var(--white)) !important;
+  font-weight: bold;
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+}
+
+
+
+/* 6. Sibling indicators */
+.mediaSourceIndicator {
+  border-radius: var(--rounding) 0 !important;
+  box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5);
+  background: rgba(var(--accent), 1);
+  color: rgb(var(--darkest));
+  left: 0;
+  top: 0;
+}
+.videoIndicator {
+  border-radius: 0 var(--rounding) !important;
+  box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5);
+  background: rgba(var(--accent), 1);
+  color: rgb(var(--darkest));
+}
+.missingIndicator,
+.unairedIndicator {
+  box-shadow: 1px 1px 5px 1px rgba(var(--darkest), 0.5);
+  border-radius: var(--rounding) 0 !important;
+  background: rgba(var(--accent-off));
+  color: rgba(var(--darkest));
+  padding: 0.3em 0.6em;
+  position: absolute;
+  font-weight: bold;
+  text-shadow: none;
+  margin: 0;
+  left: 0;
+  top: 0;
+}
+
+/* 7. keep badges pinned right in LTR layouts */
+[dir="ltr"] .cardIndicators {
+  right: 0 !important;
+}
+
+/* ---------- Unified Card Overlay Buttons (Home + Library) ---------- */
 
 /* 2. Center Play Button */
 .cardOverlayFab-primary, /* Play Button state */
@@ -205,13 +313,12 @@ body, h1, h2, h3, h4 {
   min-height: 28px !important;
   padding: 0 !important;
   margin: 0 !important;
-  /* Same glass recipe as the resting play fab / progress track: radial tint + blur(4px) + hairline + soft shadow */
-  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
-  backdrop-filter: blur(4px) !important;
-  -webkit-backdrop-filter: blur(4px) !important;
-  border: 1px solid rgba(var(--white), 0.05) !important;
+  background: rgba(var(--white-off), 0.35) !important;
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
+  border: 1px solid rgba(var(--white), 0.1) !important;
   border-radius: 50% !important;
-  box-shadow: 0 2px 8px rgba(var(--dark), 0.3) !important;
+  box-shadow: 1px 1px 4px rgba(var(--dark), 0.25) !important;
   color: rgb(var(--white)) !important;
   display: flex !important;
   align-items: center !important;
@@ -332,17 +439,7 @@ body, h1, h2, h3, h4 {
   pointer-events: auto !important;
 }
 
-.cardIndicators, .playedIndicator, .countIndicator {
-  transition: opacity 0.25s ease, filter 0.25s ease !important;
-  opacity: 1;
-  filter: blur(0px);
-}
-/* Quirk on purpose: watched/count badges fade out while the pointer is on the card */
-.card:hover .cardIndicators, .card:hover .playedIndicator, .card:hover .countIndicator, .cardBox:hover .cardIndicators {
-  opacity: 0 !important;
-  filter: blur(4px) !important;
-  pointer-events: none !important;
-}
+/* (watched/count indicator rules live in the WATCHED / CARD INDICATORS section in 3.1) */
 
 /* ------------------------------------------------------------
    3.2  Scrollbars, rounding, indicators, focus, forms
@@ -423,55 +520,7 @@ fieldset {
 }
 /* (mdl-slider thumb radius is set in 3.4 ” the round version here was dead) */
 
-/* ---------- Card & list indicators ---------- */
-.cardIndicators,
-.listItemIndicators {
-  right: 0;
-  top: 0;
-}
-.mediaSourceIndicator {
-  border-radius: var(--rounding) 0 !important;
-  box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5);
-  background: rgba(var(--accent), 1);
-  color: rgb(var(--darkest));
-  left: 0;
-  top: 0;
-}
-.videoIndicator {
-  border-radius: 0 var(--rounding) !important;
-  box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5);
-  background: rgba(var(--accent), 1);
-  color: rgb(var(--darkest));
-}
-.countIndicator,
-.playedIndicator {
-  border-radius: 0 var(--rounding) !important;
-  box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5);
-  background: rgba(var(--accent), 1) !important;
-  color: rgb(var(--white)) !important;
-  font-weight: bold;
-  position: absolute;
-  right: 0;
-  top: 0;
-}
-
-.missingIndicator,
-.unairedIndicator {
-  box-shadow: 1px 1px 5px 1px rgba(var(--darkest), 0.5);
-  border-radius: var(--rounding) 0 !important;
-  background: rgba(var(--accent-off));
-  color: rgba(var(--darkest));
-  padding: 0.3em 0.6em;
-  position: absolute;
-  font-weight: bold;
-  text-shadow: none;
-  margin: 0;
-  left: 0;
-  top: 0;
-}
-[dir="ltr"] .cardIndicators {
-  right: 0 !important;
-}
+/* (card & list indicators live in the WATCHED / CARD INDICATORS section in 3.1) */
 
 /* ---------- Accent focus & hover states ---------- */
 .emby-button.show-focus:focus {
