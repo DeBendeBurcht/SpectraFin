@@ -4141,37 +4141,28 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     flex-direction: column;
     gap: 0.4em;
   }
+  /* native mobile reserves 37.5% left padding for the absolutely placed poster; no poster = no reserve */
+  .layout-mobile #itemDetailPage .infoWrapper,
+  .layout-mobile #itemDetailPage .mainDetailButtons {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
   .layout-mobile #itemDetailPage .detailSectionContent {
     margin: 0 0.75em;
   }
 }
 
-/* Detail page landscape (phones sideways / small tablets): keep the poster thumb,
-   ribbon becomes a horizontal glass strip beside it */
+/* Detail page landscape (phones sideways / small tablets): keep the native centered layout
+   (it already reserves room for the absolutely placed poster), just glass the ribbon */
 @media (orientation: landscape) {
   .layout-mobile #itemDetailPage .detailRibbon {
-    display: flex !important;
-    align-items: center;
-    gap: 1em;
     margin: 0.5em 0.75em 1em !important;
-    padding: 0.75em 1em !important;
+    padding: 1em 5% !important;
     background: rgba(var(--dark), 0.55) !important;
     backdrop-filter: blur(14px) !important;
     -webkit-backdrop-filter: blur(14px) !important;
     border: 1px solid rgba(var(--white), 0.08) !important;
     border-radius: var(--rounding) !important;
-  }
-  .layout-mobile #itemDetailPage .detailRibbon .detailImageContainer {
-    display: block !important;
-    flex-shrink: 0;
-  }
-  .layout-mobile #itemDetailPage .detailRibbon .infoWrapper {
-    flex: 1;
-    min-width: 0;
-  }
-  .layout-mobile #itemDetailPage .mainDetailButtons {
-    flex-shrink: 0;
-    flex-wrap: nowrap;
   }
   .layout-mobile #itemDetailPage .detailRibbon .itemName {
     font-size: 1.3em;
@@ -4227,9 +4218,311 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   border-radius: var(--rounding-alt) !important;
 }
 
-/* Toasts clear the mini player */
-.layout-mobile .toast {
-  bottom: calc(5.5em + env(safe-area-inset-bottom, 0px));
+/* Toasts clear the mini player (.toastContainer is the fixed element, toast slides inside it) */
+.layout-mobile .toastContainer {
+  padding-bottom: calc(5.5em + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Mobile port, fourth pass — page-by-page parity with the desktop system ---------- */
+
+/* Page base: the backdrop is dimmed a touch more everywhere on mobile so glass panels read */
+.layout-mobile .backgroundContainer {
+  background: rgba(var(--darkest), 0.55);
+}
+
+/* ---------- Buttons: one chip language everywhere ---------- */
+/* Raised/emphasis buttons pick up the accent tint used by desktop CTAs */
+.layout-mobile .emby-button-raised,
+.layout-mobile button.emby-button-raised {
+  background: rgba(var(--accent), 0.22) !important;
+  border: 1px solid rgba(var(--accent), 0.35) !important;
+  border-radius: var(--rounding-alt) !important;
+  color: rgb(var(--white)) !important;
+}
+.layout-mobile .emby-button-raised:hover {
+  background: rgba(var(--accent), 0.3) !important;
+}
+/* Flat icon buttons: accent tint matches desktop hover language */
+.layout-mobile .paper-icon-button-light:hover,
+.layout-mobile .emby-button:hover .material-icons.iconIcon {
+  color: rgb(var(--accent));
+}
+/* FAB-style quick actions (queue, favorite) keep the shared card fab recipe */
+.layout-mobile .cardOverlayFab-primary {
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.08) !important;
+  color: rgb(var(--white)) !important;
+}
+.layout-mobile .cardOverlayFab-text-primary {
+  color: rgb(var(--white)) !important;
+}
+
+/* ---------- Home page ---------- */
+/* Home library tiles: glass caption area, accent icon backing */
+.layout-mobile .homeLibraryCard {
+  border-radius: var(--rounding) !important;
+  overflow: hidden;
+}
+.layout-mobile .homeLibraryCard .cardText {
+  color: rgba(var(--white), 0.95);
+}
+.layout-mobile .homeLibraryCard .cardScalable {
+  border-radius: var(--rounding) !important;
+}
+/* Continue watching / resumes rows: same rhythm as detail-page secondary rows */
+.layout-mobile .homePage .itemsContainer {
+  gap: 0.4em;
+}
+
+/* ---------- Library pages ---------- */
+/* Section tabs row: pill accents consistent with desktop header tabs */
+.layout-mobile .sectionTabs .emby-tab-button {
+  border-radius: var(--rounding-circle);
+  color: rgba(var(--white-off), 0.75);
+}
+.layout-mobile .sectionTabs .emby-tab-button-active {
+  color: rgb(var(--accent));
+}
+/* List view image corners */
+.layout-mobile .listItemImage {
+  border-radius: var(--rounding-alt) !important;
+  overflow: hidden;
+}
+/* Unwatched badge reads as a chip */
+.layout-mobile .listItemUnwatchedCount {
+  color: rgb(var(--accent));
+  font-weight: 600;
+}
+/* Filter/sort buttons in the library toolbar match the chip system */
+.layout-mobile .filterDialog .paper-icon-button-light,
+.layout-mobile .listItem-icon {
+  color: rgba(var(--white-off), 0.8);
+}
+
+/* ---------- ItemsView / card grids ---------- */
+/* Card captions share the home/list palette */
+.layout-mobile .cardText-first,
+.layout-mobile .cardText-center {
+  color: rgba(var(--white), 0.92);
+}
+/* Card overlay action buttons: glass like desktop fabs */
+.layout-mobile .cardOverlayButton {
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border-radius: var(--rounding-circle) !important;
+  color: rgb(var(--white)) !important;
+}
+/* Played indicator: accent, consistent with progress foreground */
+.layout-mobile .itemIndicatorThumb {
+  color: rgb(var(--accent));
+}
+
+/* ---------- Detail page, continued ---------- */
+/* Episodes: image + metadata rows share the list glass language */
+.layout-mobile .listItem-media {
+  border-radius: var(--rounding-alt) !important;
+}
+/* Chapters strip thumbs rounded (container already handled above) */
+.layout-mobile .chapterCard {
+  border-radius: var(--rounding-alt) !important;
+}
+/* Music detail: album artist/album credit lines stay secondary and quiet */
+.layout-mobile .itemDetailPage ._artistMetadata,
+.layout-mobile .detailPageContent .artistMetadata {
+  color: rgba(var(--white-off), 0.75);
+}
+/* Cast expansion: same glass as collapsibles */
+.layout-mobile .castContent .card {
+  background: transparent;
+}
+/* Media tabs container padding sits right under the ribbon box from pass 3 */
+.layout-mobile .detailPageContent section {
+  margin-top: 0.5em;
+}
+
+/* ---------- Dialogue-style full pages as glass sheets ---------- */
+/* Metadata editor, image extractor, item previews: the formDialog shell covers most of it,
+   these tighten content for phone widths */
+.layout-mobile .metadataEditorInnerContent,
+.layout-mobile .imageExtractionContent {
+  padding: 0 0.5em;
+}
+.layout-mobile .localItemMetadata {
+  background: rgba(var(--dark), 0.45) !important;
+  border-radius: var(--rounding-alt) !important;
+}
+/* Paper lists inside dialogs/settings: rows get the list language */
+.layout-mobile .paperList {
+  background: transparent !important;
+  border-radius: var(--rounding) !important;
+}
+.layout-mobile .listItem-border {
+  border-bottom: 1px solid rgba(var(--white), 0.06);
+}
+/* Selection targets inside lists (radio-ish items) */
+.layout-mobile .listItem-selected:not(.listItem-button) {
+  background: rgba(var(--accent), 0.12) !important;
+}
+
+/* ---------- Login page ---------- */
+.layout-mobile .loginPage .sectionTitle {
+  font-size: 1.3em;
+}
+.layout-mobile .manualLoginForm .emby-textinput,
+.layout-mobile .quickConnect {
+  border-radius: var(--rounding-alt) !important;
+}
+.layout-mobile .loginDisclaimer {
+  color: rgba(var(--white-off), 0.6);
+  font-size: 85%;
+}
+
+/* ---------- Search page ---------- */
+.layout-mobile .searchField {
+  margin-bottom: 0.5em;
+}
+.layout-mobile .searchResults {
+  padding-bottom: calc(4em + env(safe-area-inset-bottom, 0px));
+}
+/* Search suggestions read as chips in the field container */
+.layout-mobile .inputFieldContainer {
+  border-radius: var(--rounding-alt) !important;
+}
+
+/* ---------- Live TV ---------- */
+.layout-mobile .liveTvChannel {
+  border-radius: var(--rounding-alt) !important;
+}
+.layout-mobile .programsList .listItem {
+  background: transparent;
+}
+.layout-mobile .channelProgramContents {
+  color: rgba(var(--white-off), 0.75);
+}
+/* Guide: current program highlighted with the accent, not the default blue block */
+.layout-mobile .guide-channelProgram-current {
+  background: rgba(var(--accent), 0.25) !important;
+  border: 1px solid rgba(var(--accent), 0.4) !important;
+  border-radius: var(--rounding-alt) !important;
+}
+
+/* ---------- Playback extras ---------- */
+/* Audio/ subtitles overlay panels share the OSD glass */
+.layout-mobile .subtitlepreview {
+  border-radius: var(--rounding-alt);
+}
+/* Volume/seek flash message pill */
+.layout-mobile .emby-tooltips,
+.layout-mobile .tooltips {
+  color: rgb(var(--white));
+}
+/* Full-screen now playing bar (audio) — glass, accent playhead */
+.layout-mobile .nowPlayingBackdrop {
+  filter: brightness(0.6);
+}
+/* Playback action bar buttons (episodes/queue/settings inside player) */
+.layout-mobile .playbackControlsContent button {
+  color: rgb(var(--white)) !important;
+}
+
+/* ---------- Settings / prefs pages ---------- */
+.layout-mobile .actionSheetMenuItem:hover,
+.layout-mobile .listItem-button:hover {
+  transition: background 0.15s ease;
+}
+/* Display/preferences toggles: accent when on */
+.layout-mobile .emby-toggle:checked + .emby-toggle-track,
+.layout-mobile .listItem-tapArea .emby-switch:checked .emby-toggle-track {
+  background: rgba(var(--accent), 0.5) !important;
+}
+/* Version/app info lines stay quiet */
+.layout-mobile .aboutVersion {
+  color: rgba(var(--white-off), 0.6);
+}
+
+/* ---------- Dialogs, continued ---------- */
+/* Confirm dialog: centered glass card on phones too (formDialog full-width applies only to sheets) */
+.layout-mobile .dialogContainer .confirmDialog,
+.layout-mobile .formDialog-fullscreen .formDialogContent {
+  border-radius: var(--rounding-alt);
+}
+/* Prompt/input dialog text fields match the input system */
+.layout-mobile .dialogContentInner .emby-input-label {
+  color: rgba(var(--white-off), 0.8);
+}
+/* Button rows inside dialogs center like the detail-page chips */
+.layout-mobile .dialogButtonsContainer {
+  gap: 0.5em;
+}
+
+/* ---------- Drawer (menu) ---------- */
+.layout-mobile .drawerContent .listItem:hover {
+  background: rgba(var(--accent), 0.1) !important;
+  border-radius: var(--rounding-alt);
+}
+.layout-mobile .drawerContent .navMenuOption-selected {
+  color: rgb(var(--accent)) !important;
+}
+
+/* ---------- Scroll / misc chrome ---------- */
+/* Scroll-to-top fab matches the card fab recipe */
+.layout-mobile .fab {
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.1) !important;
+  color: rgb(var(--white)) !important;
+}
+/* Images everywhere keep the system radius where not already covered */
+.layout-mobile .cardPadder > .cardBox img,
+.layout-mobile .visualCardBox img {
+  border-radius: inherit;
+}
+/* Emby selects (native-styled dropdowns) */
+.layout-mobile .emby-select-withcolor {
+  border-radius: var(--rounding-alt) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+}
+
+/* ---------- Touch polish ---------- */
+/* Remove the sticky hover state that lingers after tap on touch devices */
+.layout-mobile .card.show-animation:focus > .cardBox {
+  transform: none !important;
+  box-shadow: none !important;
+}
+/* Tap highlight tint consistent with pressed rows */
+.layout-mobile * {
+  -webkit-tap-highlight-color: rgba(var(--accent), 0.15);
+}
+
+/* Tablet portrait/landscape (≥40em): card grids and detail content get desktop-ish breathing room */
+@media (min-width: 40em) {
+  .layout-mobile .sectionTitle {
+    font-size: 1.35em;
+  }
+  .layout-mobile .card {
+    font-size: 95%;
+  }
+  .layout-mobile #itemDetailPage .content-primary {
+    padding-left: 1.5em;
+    padding-right: 1.5em;
+  }
+  .layout-mobile .dialogContainer .dialog {
+    border-radius: var(--rounding);
+  }
+}
+
+/* Large tablets / phablets landscape: dialogs can be true centered cards */
+@media (min-width: 50em) {
+  .layout-mobile .formDialog:not(.formDialog-fullscreen) {
+    width: min(90vw, 40em) !important;
+    max-width: 40em !important;
+    margin: 0 auto;
+    border-radius: var(--rounding);
+  }
 }
 
 /* ---------- Elements ---------- */
