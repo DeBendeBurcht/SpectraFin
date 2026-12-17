@@ -149,12 +149,9 @@ body, h1, h2, h3, h4 {
 }
 
 /* 2. Slide-out to top-right on hover, slide-in from top-right at rest */
-.cardIndicators,
-.layout-mobile .cardIndicators {
-  right: 0 !important;
-  top: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
+.cardIndicators {
+  right: 0;
+  top: 0;
   opacity: 1;
   transform: translate(0, 0);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
@@ -179,11 +176,10 @@ body, h1, h2, h3, h4 {
   pointer-events: none !important;
 }
 
+
 /* 5. The glass chip (watched + count badges) — your exact original colors, gradient & shadows */
 .countIndicator,
 .playedIndicator,
-.layout-mobile .countIndicator,
-.layout-mobile .playedIndicator,
 .cardIndicators .playedIndicator.indicator,
 .cardIndicators .countIndicator.indicator,
 span.playedIndicator,
@@ -196,12 +192,10 @@ span.indicator {
   box-shadow: -1px 1px 5px 1px rgba(var(--darkest), 0.5) !important;
   color: rgb(var(--white)) !important;
   font-weight: bold;
-  position: absolute !important;
-  right: 0 !important;
-  top: 0 !important;
-  margin: 0 !important;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
-
 
 
 /* 6. Sibling indicators */
@@ -389,7 +383,11 @@ span.indicator {
   z-index: 3 !important;
   opacity: 0;
   mix-blend-mode: overlay !important;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 35%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0.05) 65%, rgba(255, 255, 255, 0) 100%) !important;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, 
+  rgba(255, 255, 255, 0.05) 35%, 
+  rgba(255, 255, 255, 0.75) 50%, 
+  rgba(255, 255, 255, 0.05) 65%, 
+  rgba(255, 255, 255, 0) 100%) !important;
   background-size: 300% 100% !important;
   background-position: 160% 0% !important;
 }
@@ -402,7 +400,12 @@ span.indicator {
   z-index: 2 !important;
   opacity: 0;
   mix-blend-mode: screen !important;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.08) 20%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.08) 80%, rgba(255, 255, 255, 0) 100%) !important;
+  background: linear-gradient(115deg, 
+  rgba(255, 255, 255, 0) 0%, 
+  rgba(255, 255, 255, 0.08) 20%, 
+  rgba(255, 255, 255, 0.3) 50%, 
+  rgba(255, 255, 255, 0.08) 80%, 
+  rgba(255, 255, 255, 0) 100%) !important;
   background-size: 300% 100% !important;
   background-position: 160% 0% !important;
 }
@@ -3854,6 +3857,236 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   background-color: rgba(var(--white), 0.13);
   color: rgba(var(--white), 1);
   font-size: 109%;
+}
+
+/* ---------- Mobile port — shared glass system lands mostly untouched, these bridge the gaps ---------- */
+
+/* Dialogs become full-width bottom sheets, keeping the glass top corners */
+.layout-mobile .formDialog {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.layout-mobile .formDialogHeader {
+  border-top-left-radius: var(--rounding);
+  border-top-right-radius: var(--rounding);
+}
+.layout-mobile .formDialogFooter:not(.formDialogFooter-clear) {
+  border-bottom-left-radius: var(--rounding);
+  border-bottom-right-radius: var(--rounding);
+}
+.layout-mobile .formDialogContent {
+  padding: 1em 1em 1.5em;
+}
+/* Actionsheet: native-feeling bottom sheet with the same glass recipe as the chips */
+.layout-mobile .actionSheet {
+  background: rgba(var(--dark), 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-radius: var(--rounding) var(--rounding) 0 0 !important;
+  border-top: 1px solid rgba(var(--white), 0.1) !important;
+  max-width: 100% !important;
+}
+.layout-mobile .actionSheetMenuItem {
+  color: rgb(var(--white)) !important;
+}
+.layout-mobile .actionSheetMenuItem:hover,
+.layout-mobile .actionSheetMenuItem:focus {
+  background: rgba(var(--accent), 0.14) !important;
+}
+
+/* Header: compact glass bar */
+.layout-mobile .skinHeader {
+  background: rgba(var(--darkest), 0.85) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(var(--accent), 0.12) !important;
+  padding: 0 0.5em;
+}
+.layout-mobile .skinHeaderSectionContent {
+  gap: 0.25em;
+}
+.layout-mobile .headerHomeButton {
+  margin: 0;
+}
+/* Tabs get breathing room for thumbs, keep the shared accent underline */
+.layout-mobile .emby-tab-button {
+  min-height: 3em;
+}
+
+/* Home: tighter cards + section titles that match the desktop type scale */
+.layout-mobile .sectionTitle {
+  font-size: 1.25em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.layout-mobile .itemsContainer {
+  gap: 0.25em;
+}
+.layout-mobile .card {
+  font-size: 85%;
+}
+.layout-mobile .cardText {
+  color: rgba(var(--white), 0.92);
+}
+.layout-mobile .cardText-secondary,
+.layout-mobile .cardText .secondary {
+  color: rgba(var(--white-off), 0.75);
+}
+/* Keep home cards from hiding under the bottom player bar */
+.layout-mobile .pageTabContent {
+  padding-bottom: 5.5em;
+}
+
+/* Library lists: lighter rows, glass on pressed state only (full glass on every row is too heavy on phones) */
+.layout-mobile .listItem {
+  padding: 0.5em;
+  border-radius: var(--rounding-alt);
+}
+.layout-mobile .listItem:hover,
+.layout-mobile .listItem-button:hover {
+  background: rgba(var(--accent), 0.1) !important;
+}
+.layout-mobile .listItemBodyText,
+.layout-mobile .listItem-overview {
+  font-size: 92%;
+  color: rgba(var(--white-off), 0.8);
+}
+
+/* Detail page: dim the self-backdrop so glass panels read, buttons become chips */
+.layout-mobile .itemBackdrop {
+  filter: brightness(0.55) saturate(110%);
+}
+.layout-mobile #itemDetailPage .content-primary {
+  padding: 1em 0.75em 6em;
+}
+.layout-mobile .mainDetailButtons {
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.layout-mobile .detailButton .detailButton-content,
+.layout-mobile .detailPagePrimaryContent .button-flat {
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.08) !important;
+  border-radius: var(--rounding-alt) !important;
+}
+.layout-mobile .detailButton .detailButton-content:hover {
+  border-color: rgba(var(--accent), 0.35) !important;
+}
+.layout-mobile .itemTags {
+  color: rgba(var(--white-off), 0.8);
+}
+/* Poster rig's desktop hover transforms are noise without a pointer */
+.layout-mobile #itemDetailPage .cardScalable {
+  transition: none !important;
+}
+
+/* Player: compact controls, glass chips, keep the shared OSD accents */
+.layout-mobile .osdHeader {
+  background: rgba(var(--darkest), 0.75) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+.layout-mobile .osdControls {
+  gap: 0.75em;
+}
+.layout-mobile .videoOsdBottom {
+  padding: 0.5em 1em;
+}
+.layout-mobile .emby-slider {
+  margin: 0 0.5em;
+}
+/* Mini player: same glass as the bars */
+.layout-mobile .nowPlayingBar {
+  background: rgba(var(--darkest), 0.9) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid rgba(var(--accent), 0.12) !important;
+}
+
+/* Search: fields stretch like the desktop search page */
+.layout-mobile .searchFields {
+  max-width: 100%;
+}
+
+/* Inputs & selects: shared rounding list covers these, only touch targets need help */
+.layout-mobile .emby-input,
+.layout-mobile .emby-select-withcolor,
+.layout-mobile .emby-textarea {
+  padding: 0.7em 0.8em;
+}
+.layout-mobile .paper-icon-button-light {
+  min-width: 2.75em;
+  min-height: 2.75em;
+}
+
+/* Typography: slightly tighter headings on small screens */
+.layout-mobile h1,
+.layout-mobile .pageTitle {
+  font-size: 1.5em;
+}
+
+/* ---------- Mobile port, second pass ---------- */
+
+/* Up Next dialog: centered glass card with accent countdown text */
+.layout-mobile .upNextContainer {
+  background: rgba(var(--darkest), 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(var(--white), 0.08) !important;
+  border-radius: var(--rounding) !important;
+}
+.layout-mobile .upNextDialog-title {
+  color: rgb(var(--white));
+}
+.layout-mobile .upNextDialog-countdownText {
+  color: rgb(var(--accent));
+}
+
+/* Cast & crew: round the person cards to the card system radius */
+.layout-mobile .personCard .cardScalable {
+  border-radius: var(--rounding) !important;
+}
+.layout-mobile .personCard .cardText {
+  color: rgba(var(--white-off), 0.8);
+  font-size: 90%;
+}
+
+/* Collapsibles (emby-collapse): glass body instead of the flat panel */
+.layout-mobile .emby-collapsible-button {
+  background: rgba(var(--dark), 0.6) !important;
+  border-radius: var(--rounding-alt) !important;
+}
+.layout-mobile .collapseContent {
+  background: rgba(var(--dark), 0.45) !important;
+  border-radius: 0 0 var(--rounding-alt) var(--rounding-alt) !important;
+}
+
+/* Music now playing page: dim backdrop image, accent the title, glass controls row */
+.layout-mobile .nowPlayingPageTitle {
+  color: rgb(var(--white));
+  font-weight: 600;
+}
+.layout-mobile .nowPlayingPageImage {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.layout-mobile .nowPlayingInfoControls {
+  background: rgba(var(--darkest), 0.6) !important;
+  border-radius: var(--rounding-alt) !important;
+}
+
+/* User/settings drawer: darker glass so the menu reads over busy backdrops */
+.layout-mobile .drawerContent {
+  background: rgba(var(--darkest), 0.94) !important;
+}
+
+/* Settings page: roomier cards between sections */
+.layout-mobile .dashboardSection {
+  margin: 0 0.5em 1.5em;
+  padding: 1em 0.75em;
+  border-radius: var(--rounding);
+  background: rgba(var(--dark), 0.45);
 }
 
 /* ---------- Elements ---------- */
