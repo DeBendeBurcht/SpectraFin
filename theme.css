@@ -1059,8 +1059,19 @@ a.overview-expand.emby-button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layout-desktop .btnPlay {
+  .layout-desktop #itemDetailPage .btnPlay,
+  .layout-desktop #itemDetailPage .btnResume,
+  .layout-desktop #itemDetailPage .btnPlay::before,
+  .layout-desktop #itemDetailPage .btnResume::before,
+  .layout-mobile #itemDetailPage .btnPlay,
+  .layout-mobile #itemDetailPage .btnResume,
+  .layout-mobile #itemDetailPage .btnPlay::before,
+  .layout-mobile #itemDetailPage .btnResume::before {
     animation: none !important;
+  }
+
+  .layout-mobile #itemDetailPage .mainDetailButtons .detailButton {
+    transition: none !important;
   }
 }
 
@@ -4079,8 +4090,20 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   aspect-ratio: 1 / 1 !important;
 }
 
-/* Use the mobile-only poster slot as a shallow landscape banner above the actions */
+/* Use the first poster slot as a shallow landscape banner above the actions */
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
+  display: block !important;
+  width: min(94vw, 520px) !important;
+  max-width: 520px !important;
+  margin: 0 auto 0.45rem !important;
+}
+
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
+  width: min(52vw, 200px) !important;
+  max-width: 200px !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop {
   display: none !important;
 }
 
@@ -4100,22 +4123,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   padding: 0 !important;
 }
 
-.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop {
-  display: block !important;
-  position: relative !important;
-  width: min(94vw, 520px) !important;
-  max-width: 520px !important;
-  margin: 0 auto 0.45rem !important;
-  padding: 0 !important;
-  left: auto !important;
-  right: auto !important;
-  top: auto !important;
-  bottom: auto !important;
-}
-
-.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .card,
-.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .cardBox,
-.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .cardScalable {
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .card,
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
   position: relative !important;
   float: none !important;
   width: 100% !important;
@@ -4124,11 +4134,11 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   margin: 0 !important;
 }
 
-.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .portraitCard .cardScalable {
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .portraitCard .cardScalable {
   aspect-ratio: 16 / 9 !important;
 }
 
-.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .cardImageContainer {
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .cardImageContainer {
   background-size: cover !important;
   background-position: center 28% !important;
 }
@@ -4183,6 +4193,26 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   top: auto !important;
   left: auto !important;
   font-size: 0.9rem !important;
+}
+
+@supports (top: anchor(top)) {
+  .layout-mobile #itemDetailPage .detailSectionContent {
+    anchor-name: --mobile-summary-card;
+    padding-top: 3.2rem !important;
+  }
+
+  .layout-mobile #itemDetailPage .itemMiscInfo-primary {
+    position: fixed !important;
+    position-anchor: --mobile-summary-card;
+    top: calc(anchor(top) + 0.8rem) !important;
+    left: calc(anchor(left) + 1.1rem) !important;
+    right: auto !important;
+    width: max-content !important;
+    max-width: calc(anchor-size(width) - 2.2rem) !important;
+    margin: 0 !important;
+    justify-content: flex-start !important;
+    z-index: 8 !important;
+  }
 }
 
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
@@ -4246,11 +4276,15 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   font-weight: 600 !important;
   white-space: nowrap !important;
   margin: 0 !important;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.2s ease !important;
 }
 
 /* Primary Play / Resume */
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnResume {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
   order: 1 !important;
   min-width: 6.6rem !important;
   padding: 0 1.15rem !important;
@@ -4262,7 +4296,39 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     0 0 26px rgba(var(--accent), 0.14),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
     inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
-  animation: none !important; /* disable desktop pulse on mobile */
+  animation: spectra-play-pulse 3.6s ease-in-out infinite !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay::before,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 45% !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  animation: spectra-play-sheen 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay .detailButton-content,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume .detailButton-content {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:active {
+  transform: scale(0.95) !important;
+  animation: none !important;
+  transition: transform 0.1s ease !important;
 }
 
 /* Trailer and standard secondary actions follow the desktop button order */
@@ -4276,6 +4342,25 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
   color: rgba(var(--white), 0.95) !important;
+}
+
+.layout-mobile #itemDetailPage .btnPlayTrailer .detailButton-content {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+
+.layout-mobile #itemDetailPage .btnPlayTrailer .detailButton-icon {
+  display: block !important;
+  width: 1em !important;
+  height: 1em !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  font-size: 1.45rem !important;
 }
 
 .layout-mobile #itemDetailPage .btnPlayTrailer::after {
@@ -4299,6 +4384,16 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   border-radius: 50% !important;
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands:active {
+  transform: scale(0.92) !important;
+  background: rgba(var(--accent), 0.42) !important;
+  box-shadow: 0 6px 18px rgba(var(--accent), 0.28) !important;
 }
 
 /* Hide trailer button on music (square cover) pages */
@@ -4384,6 +4479,10 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-mobile .trackSelections .selectContainer {
   width: 100% !important;
   position: static !important;
+}
+.layout-mobile #itemDetailPage .trackSelections .selectContainer .material-icons,
+.layout-mobile #itemDetailPage .trackSelections .selectContainer > span:not(.selectLabel) {
+  display: none !important;
 }
 .layout-mobile .trackSelections .emby-select {
   width: 100% !important;
@@ -4599,6 +4698,11 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     inset: auto !important;
   }
 
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
+    width: min(52vw, 200px) !important;
+    max-width: 200px !important;
+  }
+
   .layout-desktop #itemDetailPage .detailImageContainer.hide-desktop {
     display: none !important;
   }
@@ -4658,6 +4762,26 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     width: 100% !important;
     justify-content: center !important;
     margin: 0.25rem 0 0.6rem !important;
+  }
+
+  @supports (top: anchor(top)) {
+    .layout-desktop #itemDetailPage .detailSectionContent {
+      anchor-name: --mobile-summary-card;
+      padding-top: 3.6rem !important;
+    }
+
+    .layout-desktop #itemDetailPage .itemMiscInfo-primary {
+      position: fixed !important;
+      position-anchor: --mobile-summary-card;
+      top: calc(anchor(top) + 0.8rem) !important;
+      left: calc(anchor(left) + 1.1rem) !important;
+      right: auto !important;
+      width: max-content !important;
+      max-width: calc(anchor-size(width) - 2.2rem) !important;
+      margin: 0 !important;
+      justify-content: flex-start !important;
+      z-index: 8 !important;
+    }
   }
 
   .layout-desktop #itemDetailPage .detailPagePrimaryContent {
@@ -4734,8 +4858,32 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     padding: 0 !important;
   }
 
+  .layout-desktop #itemDetailPage .btnPlayTrailer .detailButton-content {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+
+  .layout-desktop #itemDetailPage .btnPlayTrailer .detailButton-icon {
+    display: block !important;
+    width: 1em !important;
+    height: 1em !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    font-size: 1.45rem !important;
+  }
+
   .layout-desktop #itemDetailPage .btnPlayTrailer::after {
     content: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .trackSelections .selectContainer .material-icons,
+  .layout-desktop #itemDetailPage .trackSelections .selectContainer > span:not(.selectLabel) {
+    display: none !important;
   }
 }
 
