@@ -3983,6 +3983,15 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
    forced back to normal document flow on mobile.
    ------------------------------------------------------------ */
 
+/* Reduce the mobile backdrop so it does not consume most of the first screen */
+.layout-mobile #itemDetailPage .itemBackdrop {
+  height: 24vh !important;
+  min-height: 8rem !important;
+  max-height: 13rem !important;
+  margin-top: 2.25rem !important;
+  background-position: center 22% !important;
+}
+
 /* Kill desktop grid / fixed / anchor behaviour */
 .layout-mobile #itemDetailPage .detailPagePrimaryContainer {
   display: flex !important;
@@ -4004,14 +4013,15 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
   grid-column: auto !important;
   grid-row: auto !important;
-  width: min(58vw, 220px) !important;
-  max-width: 220px !important;
+  width: min(52vw, 200px) !important;
+  max-width: 200px !important;
   margin: 0.4rem auto 0.15rem !important;
   padding: 0 !important;
   position: relative !important;
   top: auto !important;
   left: auto !important;
   right: auto !important;
+  bottom: auto !important;
   align-self: center !important;
   z-index: 2 !important;
 }
@@ -4019,6 +4029,13 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-mobile #itemDetailPage .detailImageContainer .card,
 .layout-mobile #itemDetailPage .detailImageContainer .cardBox,
 .layout-mobile #itemDetailPage .detailImageContainer .cardScalable {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  float: none !important;
   width: 100% !important;
   max-width: 100% !important;
   border-radius: var(--rounding-large) !important;
@@ -4110,7 +4127,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   position-anchor: none !important;
   display: flex !important;
   flex-wrap: nowrap !important;
-  justify-content: flex-start !important;
+  justify-content: center !important;
   align-items: center !important;
   gap: 0.5rem !important;
   width: 100% !important;
