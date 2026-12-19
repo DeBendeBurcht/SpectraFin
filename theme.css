@@ -4129,14 +4129,12 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   flex-wrap: nowrap !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 0.5rem !important;
+  gap: 0.45rem !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0.15rem 0 0.65rem !important;
-  padding: 0.15rem 0 0.35rem !important;
-  overflow-x: auto !important;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  padding: 0.15rem 0 !important;
+  overflow: visible !important;
   z-index: 5 !important;
 }
 .layout-mobile #itemDetailPage .mainDetailButtons::-webkit-scrollbar {
@@ -4150,53 +4148,89 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   left: auto !important;
   right: auto !important;
   transform: none !important;
-  order: unset !important;
+  flex: 0 0 auto !important;
   flex-shrink: 0 !important;
 }
 
 .layout-mobile #itemDetailPage .mainDetailButtons .detailButton {
   display: inline-flex !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
-  height: 44px !important;
-  min-height: 44px !important;
+  gap: 0.45rem !important;
+  height: 48px !important;
+  min-height: 48px !important;
   border-radius: var(--rounding-large) !important;
-  font-size: 0.98rem !important;
+  font-size: 1rem !important;
   font-weight: 600 !important;
+  white-space: nowrap !important;
   margin: 0 !important;
 }
 
 /* Primary Play / Resume */
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnResume {
+  order: 1 !important;
   min-width: 6.6rem !important;
-  padding: 0 1.25rem !important;
-  background: rgba(var(--accent), 0.88) !important;
+  padding: 0 1.15rem !important;
+  background: rgba(var(--accent), 0.82) !important;
   color: rgb(var(--darkest)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.32) !important;
-  box-shadow: 0 4px 14px rgba(var(--accent), 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow:
+    0 6px 20px rgba(var(--accent), 0.26),
+    0 0 26px rgba(var(--accent), 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
   animation: none !important; /* disable desktop pulse on mobile */
 }
 
-/* Trailer + circular secondary buttons */
+/* Trailer and standard secondary actions follow the desktop button order */
 .layout-mobile #itemDetailPage .btnPlayTrailer {
-  padding: 0 1.05rem !important;
+  order: 2 !important;
+  width: auto !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  padding: 0 1rem !important;
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
   color: rgba(var(--white), 0.95) !important;
 }
 
+.layout-mobile #itemDetailPage .btnPlayTrailer::after {
+  content: attr(title) !important;
+}
+
+.layout-mobile #itemDetailPage .btnUserRating { order: 3 !important; }
 .layout-mobile #itemDetailPage .btnPlaystate,
+.layout-mobile #itemDetailPage .btnPlayed { order: 4 !important; }
+.layout-mobile #itemDetailPage .btnMoreCommands { order: 5 !important; }
+
+.layout-mobile #itemDetailPage .btnPlaystate,
+.layout-mobile #itemDetailPage .btnPlayed,
 .layout-mobile #itemDetailPage .btnUserRating,
 .layout-mobile #itemDetailPage .btnMoreCommands {
-  width: 44px !important;
-  min-width: 44px !important;
-  max-width: 44px !important;
-  height: 44px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  background: rgba(var(--white), 0.20) !important;
+  background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
+}
+
+/* Collapse the trailer label before the standard action row runs out of room */
+@media all and (max-width: 24em) {
+  .layout-mobile #itemDetailPage .btnPlayTrailer {
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    padding: 0 !important;
+  }
+
+  .layout-mobile #itemDetailPage .btnPlayTrailer::after {
+    content: none !important;
+  }
 }
 
 /* Hide trailer button on music (square cover) pages */
@@ -4204,11 +4238,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   display: none !important;
 }
 
-/* Hide desktop-only Enhanced button positioning leftovers */
+/* Hide Jellyfin Enhanced extra actions on mobile until their layout is designed */
 .layout-mobile #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
-  position: static !important;
-  height: 40px !important;
-  min-width: 40px !important;
+  display: none !important;
 }
 
 
