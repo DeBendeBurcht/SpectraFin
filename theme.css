@@ -20,6 +20,7 @@
      4.4  Seasons
      4.5  Music album & artist (vinyl, DVD-case series poster, tracklist, party-stage lyrics)
    5. MOBILE SPECIFIC
+      5.8  Pen-hover motion layer
    6. TV SPECIFIC
    7. DEVELOPMENT
    ============================================================ */
@@ -3989,9 +3990,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 /* ------------------------------------------------------------
    5.3  Item detail page – clean vertical stack
    ------------------------------------------------------------
-   Desktop uses CSS anchor positioning + fixed placement for logo,
-   summary card, action buttons and “Ends at”. All of that is
-   forced back to normal document flow on mobile.
+   Desktop uses CSS anchor positioning + fixed placement for the
+   detail elements. On mobile, the clear logo overlays the poster
+   using the same top offset as the poster's page padding.
    ------------------------------------------------------------ */
 
 /* Remove the large, faded hero backdrop from mobile detail pages */
@@ -4012,11 +4013,20 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 }
 
 /* Kill desktop grid / fixed / anchor behaviour */
+.layout-mobile #itemDetailPage {
+  --detail-poster-top: 5rem;
+  --detail-poster-height: min(52.875vw, 292.5px);
+}
+
+.layout-mobile #itemDetailPage:has(.detailImageContainer.hide-mobile .squareCard) {
+  --detail-poster-height: min(52vw, 200px);
+}
+
 .layout-mobile #itemDetailPage .detailPagePrimaryContainer {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
-  gap: 0.85rem !important;
-  padding: 0.6rem 2% 1rem !important;
+  gap: 0.35rem !important;
+  padding: var(--detail-poster-top) 2% 1rem !important;
   margin-bottom: 0.5rem !important;
   position: relative !important;
 }
@@ -4079,7 +4089,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   grid-row: 1 !important;
   width: min(94vw, 520px) !important;
   max-width: 520px !important;
-  margin: 0 auto 0.45rem !important;
+  margin: 0 auto !important;
 }
 
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
@@ -4114,16 +4124,20 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Detail logo (clearlogo) – normal flow, smaller */
 .layout-mobile #itemDetailPage .detailLogo {
-  position: relative !important;
+  position: absolute !important;
   position-anchor: none !important;
-  bottom: auto !important;
-  left: auto !important;
-  top: auto !important;
+  top: calc(var(--detail-poster-top) + var(--detail-poster-height) - 3.8rem) !important;
   right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
   width: min(72vw, 260px) !important;
   height: 3.1rem !important;
   max-height: 3.1rem !important;
-  margin: 0.35rem auto 0.5rem !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  background-color: rgba(var(--darkest), 0.18) !important;
+  border-radius: var(--rounding-small) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38) !important;
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -4161,18 +4175,22 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   position-anchor: none !important;
   display: flex !important;
   flex-wrap: wrap !important;
-  justify-content: center !important;
-  gap: 0.45rem 0.7rem !important;
+  justify-content: flex-start !important; /* Aligns items to the left */
+  gap: 0.45rem 0.2rem !important;
   width: 100% !important;
   margin: 0.25rem 0 0.6rem !important;
   top: auto !important;
   left: auto !important;
-  font-size: 0.9rem !important;
+  font-size: 1rem !important;
 }
 
 .layout-mobile #itemDetailPage .nameContainer {
   grid-column: 1 !important;
   grid-row: 2 !important;
+}
+
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .nameContainer {
+  display: none !important;
 }
 
 .layout-mobile #itemDetailPage .itemMiscInfo-secondary {
@@ -4184,11 +4202,12 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   grid-row: 3 !important;
 }
 
-.layout-mobile #itemDetailPage .detailSectionContent {
+.layout-mobile #itemDetailPage .detailSectionContent,
+.layout-mobile #itemDetailPage .detailSection .detailSectionContent {
   position: relative !important;
   grid-column: 1 !important;
   grid-row: 4 !important;
-  padding-top: 3.2rem !important;
+  padding-top: 2.6rem !important; /* Stronger selector + taller top padding to push the tagline down and expand the card */
   z-index: 1 !important;
 }
 
@@ -4202,16 +4221,38 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   grid-row: 6 !important;
 }
 
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .mainDetailButtons {
+  grid-row: 2 !important;
+}
+
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .detailSectionContent,
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .itemMiscInfo-primary {
+  grid-row: 3 !important;
+}
+
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .itemDetailsGroup {
+  grid-row: 4 !important;
+}
+
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .trackSelections {
+  grid-row: 5 !important;
+}
+
 .layout-mobile #itemDetailPage .itemMiscInfo-primary {
   position: relative !important;
   grid-column: 1 !important;
   grid-row: 4 !important;
   align-self: start !important;
+  box-sizing: border-box !important; /* Keeps padding inside 100% width */
   justify-self: stretch !important;
   width: 100% !important;
   margin: 0 !important;
-  padding: 0.9rem 1.1rem 0 !important;
+  padding: 1.35rem 1.45rem 0 !important; /* Increased top padding (1.35rem) to give clear space from the top card edge */
   z-index: 2 !important;
+}
+
+.layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .itemMiscInfo-primary {
+  grid-row: 3 !important;
 }
 
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
@@ -4229,6 +4270,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   color: rgba(var(--white), 0.75) !important;
   text-shadow: none !important;
 }
+
+
 
 
 /* ---------- 5.3.1  Action buttons (Play / Trailer / Favourite / …) ---------- */
@@ -4659,6 +4702,15 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Use the same compact detail layout on tablet-sized desktop layouts */
 @media all and (max-width: 80em) {
+  .layout-desktop #itemDetailPage {
+    --detail-poster-top: 5rem;
+    --detail-poster-height: min(52.875vw, 292.5px);
+  }
+
+  .layout-desktop #itemDetailPage:has(.detailImageContainer.hide-mobile .squareCard) {
+    --detail-poster-height: min(52vw, 200px);
+  }
+
   .layout-desktop #itemDetailPage .itemBackdrop {
     display: none !important;
     height: 0 !important;
@@ -4679,8 +4731,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   .layout-desktop #itemDetailPage .detailPagePrimaryContainer {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 0.85rem !important;
-    padding: 1.2rem 2% 1rem !important;
+    gap: 0.35rem !important;
+    padding: var(--detail-poster-top) 2% 1rem !important;
     margin-bottom: 0.5rem !important;
   }
 
@@ -4689,7 +4741,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     position: relative !important;
     width: min(94vw, 520px) !important;
     max-width: 520px !important;
-    margin: 0 auto 0.45rem !important;
+    margin: 0 auto !important;
     padding: 0 !important;
     inset: auto !important;
     grid-column: 1 !important;
@@ -4727,13 +4779,20 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   }
 
   .layout-desktop #itemDetailPage .detailLogo {
-    position: relative !important;
+    position: absolute !important;
     position-anchor: none !important;
-    inset: auto !important;
+    top: calc(var(--detail-poster-top) + var(--detail-poster-height) - 3.8rem) !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
     width: min(72vw, 260px) !important;
     height: 3.1rem !important;
     max-height: 3.1rem !important;
-    margin: 0.35rem auto 0.5rem !important;
+    margin: 0 !important;
+    transform: translateX(-50%) !important;
+    background-color: rgba(var(--darkest), 0.18) !important;
+    border-radius: var(--rounding-small) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38) !important;
   }
 
   .layout-desktop #itemDetailPage .detailLogo:not(.hide) {
@@ -4769,6 +4828,10 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   .layout-desktop #itemDetailPage .nameContainer {
     grid-column: 1 !important;
     grid-row: 2 !important;
+  }
+
+  .layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .nameContainer {
+    display: none !important;
   }
 
   .layout-desktop #itemDetailPage .itemMiscInfo-secondary {
@@ -4813,6 +4876,23 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   .layout-desktop #itemDetailPage .trackSelections {
     grid-column: 1 !important;
     grid-row: 6 !important;
+  }
+
+  .layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .mainDetailButtons {
+    grid-row: 2 !important;
+  }
+
+  .layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .detailSectionContent,
+  .layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .itemMiscInfo-primary {
+    grid-row: 3 !important;
+  }
+
+  .layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .itemDetailsGroup {
+    grid-row: 4 !important;
+  }
+
+  .layout-desktop #itemDetailPage:has(.detailLogo:not(.hide)) .trackSelections {
+    grid-row: 5 !important;
   }
 
   .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
@@ -4902,6 +4982,342 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   .layout-desktop #itemDetailPage .trackSelections .selectContainer .material-icons,
   .layout-desktop #itemDetailPage .trackSelections .selectContainer > span:not(.selectLabel) {
     display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   5.8  Mobile pen-hover enhancements
+   ------------------------------------------------------------
+   Keep hover-only motion off touch-only screens. Global card glints
+   and the mobile play-button pulse already work at this breakpoint;
+   this section ports the richer desktop detail-page interactions.
+   ------------------------------------------------------------ */
+@media (max-width: 80em) and (any-hover: hover) and (any-pointer: fine) {
+  :is(.layout-mobile, .layout-desktop) .listItem {
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) .listItem:hover {
+    transform: translateY(-1px) !important;
+    background-color: rgba(var(--accent), 0.12) !important;
+    border-color: rgba(var(--accent), 0.3) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) .raised:hover,
+  :is(.layout-mobile, .layout-desktop) .fab:hover,
+  :is(.layout-mobile, .layout-desktop) a[data-role="button"]:hover {
+    transform: translateY(-1px) scale(1.02) !important;
+    box-shadow: 0 5px 14px rgba(var(--darkest), 0.32) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) .navMenuOption:hover,
+  :is(.layout-mobile, .layout-desktop) .actionSheetMenuItem:hover {
+    transform: translateX(2px) !important;
+    background-color: rgba(var(--accent), 0.24) !important;
+    color: rgba(var(--white), 0.98) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .cardBox:hover .cardScalable {
+    filter: brightness(1.05) saturate(1.08) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailSectionContent:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .itemDetailsGroup:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .trackSelections:hover {
+    transform: translateY(-1px) !important;
+    border-color: rgba(var(--accent), 0.3) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), 0 0 16px rgba(var(--accent), 0.1) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailSectionContent a.overview-expand,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .trackSelections select.emby-select {
+    transition: color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailSectionContent a.overview-expand:hover {
+    color: rgb(var(--accent)) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .trackSelections select.emby-select:not(:disabled):hover {
+    border-color: rgba(var(--accent), 0.6) !important;
+    box-shadow: 0 0 0 2px rgba(var(--accent), 0.12) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume:hover {
+    background: rgba(var(--accent), 0.94) !important;
+    border-color: rgba(255, 255, 255, 0.58) !important;
+    transform: translateY(-2px) scale(1.04) !important;
+    animation: none !important;
+    box-shadow:
+      0 10px 30px rgba(var(--accent), 0.44),
+      0 0 36px rgba(var(--accent), 0.24),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+      inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay:hover::before,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume:hover::before {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay:hover .material-icons,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume:hover .material-icons {
+    transform: translateX(2px) scale(1.12) !important;
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 100, "opsz" 30 !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayTrailer:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlaystate:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayed:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnUserRating:hover,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnMoreCommands:hover {
+    background: rgba(var(--accent), 0.42) !important;
+    border-color: rgba(var(--accent), 0.4) !important;
+    color: rgb(var(--white)) !important;
+    transform: translateY(-2px) scale(1.04) !important;
+    box-shadow:
+      0 6px 18px rgba(var(--accent), 0.28),
+      0 0 22px rgba(var(--accent), 0.14) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayTrailer,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlaystate,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayed,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnUserRating,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnMoreCommands {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease !important;
+  }
+
+  /* Small poster covers unfold with a simplified vinyl reveal. */
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard) {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard)::before {
+    display: block !important;
+    content: "" !important;
+    position: absolute !important;
+    inset: 2px !important;
+    border-radius: var(--rounding-large) !important;
+    background: linear-gradient(160deg, rgba(var(--accent), 0.28), rgba(var(--darkest), 0.96) 58%) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(var(--white), 0.26) !important;
+    opacity: 0 !important;
+    transform: translateY(0) scale(0.97) !important;
+    transform-origin: bottom left !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard)::after {
+    display: block !important;
+    content: "" !important;
+    position: absolute !important;
+    top: 10% !important;
+    left: 11% !important;
+    width: 78% !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    background:
+      radial-gradient(circle, rgba(var(--darkest), 0.98) 0 6%, transparent 6.5%),
+      conic-gradient(from 25deg, rgba(var(--accent), 0.6), rgba(130, 170, 255, 0.34), rgba(255, 135, 210, 0.3), rgba(120, 235, 220, 0.34), rgba(var(--accent), 0.6)),
+      radial-gradient(circle, #0c120f 0 34%, #b8c2cb 48%, #111815 68%, #d7dce4 82%, #0b100e 100%) !important;
+    box-shadow: 0 -4px 22px rgba(0, 0, 0, 0.58), 0 0 22px rgba(var(--accent), 0.3), inset 0 0 0 1px rgba(var(--white), 0.35) !important;
+    opacity: 0 !important;
+    transform: translateY(0) rotate(0deg) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard) .card,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard) .cardBox {
+    position: relative !important;
+    z-index: 2 !important;
+    transform-origin: bottom left !important;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard):hover::before {
+    opacity: 1 !important;
+    transform: translateY(-6px) scale(0.97) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard):hover::after {
+    opacity: 1 !important;
+    transform: translateY(-38%) rotate(35deg) !important;
+    transition-delay: 0.12s !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.squareCard):hover .card {
+    transform: translateY(2px) !important;
+  }
+
+  /* Movie/series covers get a matching case-and-disc lift. */
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard) {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard)::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 1px !important;
+    border-radius: var(--rounding-large) !important;
+    background: linear-gradient(145deg, rgba(var(--accent), 0.3), rgba(var(--darkest), 0.96) 62%) !important;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(var(--white), 0.28) !important;
+    opacity: 0 !important;
+    transform: translateY(0) scale(0.97) !important;
+    transform-origin: bottom left !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard)::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 9% !important;
+    left: 12% !important;
+    width: 74% !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    background:
+      radial-gradient(circle, transparent 0 6%, rgba(var(--white), 0.9) 6.5% 8%, transparent 9%),
+      conic-gradient(from 30deg, #fff 0deg, #a9d8ff 55deg, #f8d3ec 120deg, #d2e8ff 185deg, #fff 250deg, #a9d8ff 310deg, #fff 360deg),
+      radial-gradient(circle, #e8ecf2 0 30%, #aeb6c4 58%, #eef1f6 100%) !important;
+    box-shadow: 0 0 0 5px rgba(var(--white), 0.24), 0 -4px 22px rgba(0, 0, 0, 0.58), 0 0 22px rgba(var(--accent), 0.28) !important;
+    opacity: 0 !important;
+    transform: translateY(0) rotate(0deg) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard) .card,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard) .cardBox {
+    position: relative !important;
+    z-index: 2 !important;
+    transform-origin: bottom left !important;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard):hover::before {
+    opacity: 1 !important;
+    transform: translateY(-14px) rotate(-2deg) scale(0.97) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard):hover::after {
+    opacity: 1 !important;
+    transform: translateY(-48%) rotate(220deg) !important;
+    transition-delay: 0.14s !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage
+    .detailImageContainer.hide-mobile:has(.portraitCard):hover .card {
+    transform: translateY(-2px) rotate(-2deg) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard)
+    #childrenContent .listItem:hover {
+    padding-left: 2.9rem !important;
+    background: linear-gradient(90deg, rgba(var(--accent), 0.24), rgba(var(--accent), 0.08) 68%, rgba(var(--white), 0.04)) !important;
+    border-color: rgba(var(--accent), 0.35) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(var(--white), 0.14) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard)
+    #childrenContent .listItem::before {
+    content: "\e037" !important;
+    font-family: "Material Symbols Rounded" !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    left: 0.5rem !important;
+    top: 50% !important;
+    width: 1.85rem !important;
+    height: 1.85rem !important;
+    border-radius: 50% !important;
+    background: rgba(var(--accent), 0.34) !important;
+    border: 1px solid rgba(var(--white), 0.35) !important;
+    color: rgb(var(--white)) !important;
+    font-size: 1.2rem !important;
+    line-height: 1 !important;
+    opacity: 0 !important;
+    transform: translateY(-50%) scale(0.72) !important;
+    pointer-events: none !important;
+    transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage:has(.detailImageContainer .squareCard)
+    #childrenContent .listItem:hover::before {
+    opacity: 1 !important;
+    transform: translateY(-50%) scale(1) !important;
+    box-shadow: 0 0 14px rgba(var(--accent), 0.55) !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) .lyricsContainer .lyricsLine:hover {
+    opacity: 1 !important;
+    color: rgb(var(--white)) !important;
+    filter: drop-shadow(0 0 10px rgba(var(--accent), 0.7)) !important;
+    text-shadow: 0 0 20px rgba(var(--accent), 0.85), 0 0 36px rgba(var(--deep-blue), 0.45) !important;
+  }
+}
+
+@media (max-width: 80em) and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: reduce) {
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay::before,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume::before {
+    animation: none !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) .listItem,
+  :is(.layout-mobile, .layout-desktop) .raised,
+  :is(.layout-mobile, .layout-desktop) .fab,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailSectionContent,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .itemDetailsGroup,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .trackSelections,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::before,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard)::after,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard)::before,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard)::after,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .card,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) .cardBox,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .card,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .detailImageContainer.hide-mobile:has(.portraitCard) .cardBox {
+    transition: none !important;
   }
 }
 
