@@ -168,6 +168,27 @@ body, h1, h2, h3, h4 {
   pointer-events: none !important;
 }
 
+/* Touch cards can retain :hover after a tap; keep their badges pinned to the corner. */
+@media (max-width: 100em) and (pointer: coarse) {
+  :is(.layout-mobile, .layout-desktop) .cardIndicators {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 20 !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) .card:hover .cardIndicators,
+  :is(.layout-mobile, .layout-desktop) .cardBox:hover .cardIndicators {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: none !important;
+  }
+}
+
 /* 4. Blur background plate — ONLY renders when an indicator actually exists inside */
 .cardIndicators:has(.playedIndicator, .countIndicator) {
   width: 26px !important;
@@ -4135,13 +4156,10 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   max-height: 3.1rem !important;
   margin: 0 !important;
   transform: translateX(-50%) !important;
-  background-color: rgba(var(--darkest), 0.18) !important;
-  border-radius: var(--rounding-small) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38) !important;
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
-  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55)) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55)) !important;
   pointer-events: none !important;
   z-index: 3 !important;
 }
@@ -4701,9 +4719,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 }
 
 /* Use the same compact detail layout on tablet-sized desktop layouts */
-@media all and (max-width: 80em) {
+@media all and (max-width: 100em) and (pointer: coarse) {
   .layout-desktop #itemDetailPage {
-    --detail-poster-top: 5rem;
+    --detail-poster-top: 7rem;
     --detail-poster-height: min(52.875vw, 292.5px);
   }
 
@@ -4790,9 +4808,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     max-height: 3.1rem !important;
     margin: 0 !important;
     transform: translateX(-50%) !important;
-    background-color: rgba(var(--darkest), 0.18) !important;
-    border-radius: var(--rounding-small) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38) !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55)) !important;
   }
 
   .layout-desktop #itemDetailPage .detailLogo:not(.hide) {
@@ -4992,7 +5008,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
    and the mobile play-button pulse already work at this breakpoint;
    this section ports the richer desktop detail-page interactions.
    ------------------------------------------------------------ */
-@media (max-width: 80em) and (any-hover: hover) and (any-pointer: fine) {
+@media (max-width: 100em) and (pointer: coarse) and (any-hover: hover) and (any-pointer: fine) {
   :is(.layout-mobile, .layout-desktop) .listItem {
     transition:
       transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
@@ -5295,7 +5311,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   }
 }
 
-@media (max-width: 80em) and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: reduce) {
+@media (max-width: 100em) and (pointer: coarse) and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: reduce) {
   :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay,
   :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume,
   :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay::before,
@@ -5320,4 +5336,72 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     transition: none !important;
   }
 }
+
+/* Keep secondary action controls truly icon-only in responsive app layouts. */
+@media (max-width: 100em) {
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands {
+    box-sizing: border-box !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-size: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer::after,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate::after,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed::after,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating::after,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-content,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-content,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-content,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-content,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-content > :not(.detailButton-icon),
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-content > :not(.detailButton-icon),
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-content > :not(.detailButton-icon),
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-content > :not(.detailButton-icon),
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-content > :not(.detailButton-icon) {
+    display: none !important;
+  }
+
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-icon,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-icon,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-icon,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-icon,
+  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-icon {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 1em !important;
+    height: 1em !important;
+    margin: 0 !important;
+    font-size: 1.45rem !important;
+    line-height: 1 !important;
+  }
+}
+
 
