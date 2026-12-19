@@ -3983,13 +3983,21 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
    forced back to normal document flow on mobile.
    ------------------------------------------------------------ */
 
-/* Reduce the mobile backdrop so it does not consume most of the first screen */
+/* Remove the large, faded hero backdrop from mobile detail pages */
 .layout-mobile #itemDetailPage .itemBackdrop {
-  height: 24vh !important;
-  min-height: 8rem !important;
-  max-height: 13rem !important;
-  margin-top: 2.25rem !important;
-  background-position: center 22% !important;
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.layout-mobile #itemDetailPage .itemBackdrop::before,
+.layout-mobile #itemDetailPage .itemBackdrop::after {
+  display: none !important;
+  content: none !important;
 }
 
 /* Kill desktop grid / fixed / anchor behaviour */
@@ -3998,14 +4006,33 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   flex-direction: column !important;
   align-items: stretch !important;
   gap: 0.85rem !important;
-  padding: 0.6rem 4% 1rem !important;
+  padding: 0.6rem 2% 1rem !important;
   margin-bottom: 0.5rem !important;
   position: relative !important;
 }
 
-.layout-mobile #itemDetailPage .detailPagePrimaryContent,
-.layout-mobile #itemDetailPage .detailSection {
+.layout-mobile #itemDetailPage .detailPagePrimaryContent {
   display: block !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.layout-mobile #itemDetailPage .detailSection {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+.layout-mobile #itemDetailPage .detailSectionContent {
+  order: 1 !important;
+}
+
+.layout-mobile #itemDetailPage .itemDetailsGroup {
+  order: 2 !important;
+}
+
+.layout-mobile #itemDetailPage .trackSelections {
+  order: 3 !important;
 }
 
 /* Poster – centred, constrained width */
@@ -4050,6 +4077,60 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 }
 .layout-mobile #itemDetailPage .detailImageContainer .squareCard .cardScalable {
   aspect-ratio: 1 / 1 !important;
+}
+
+/* Use the mobile-only poster slot as a shallow landscape banner above the actions */
+.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
+  display: none !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop {
+  display: block !important;
+  position: relative !important;
+  width: min(94vw, 520px) !important;
+  max-width: 520px !important;
+  margin: 0 auto 0.45rem !important;
+  padding: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .card,
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .cardBox,
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .cardScalable {
+  position: relative !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .portraitCard .cardScalable {
+  aspect-ratio: 16 / 9 !important;
+}
+
+.layout-mobile #itemDetailPage .detailRibbon .detailImageContainer.hide-desktop .cardImageContainer {
+  background-size: cover !important;
+  background-position: center 28% !important;
 }
 
 /* Detail logo (clearlogo) – normal flow, smaller */
@@ -4187,17 +4268,18 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 /* Trailer and standard secondary actions follow the desktop button order */
 .layout-mobile #itemDetailPage .btnPlayTrailer {
   order: 2 !important;
-  width: auto !important;
+  width: 48px !important;
   min-width: 48px !important;
+  max-width: 48px !important;
   height: 48px !important;
-  padding: 0 1rem !important;
+  padding: 0 !important;
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
   color: rgba(var(--white), 0.95) !important;
 }
 
 .layout-mobile #itemDetailPage .btnPlayTrailer::after {
-  content: attr(title) !important;
+  content: none !important;
 }
 
 .layout-mobile #itemDetailPage .btnUserRating { order: 3 !important; }
@@ -4217,20 +4299,6 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   border-radius: 50% !important;
   background: rgba(var(--white), 0.22) !important;
   border: 1px solid rgba(var(--white), 0.14) !important;
-}
-
-/* Collapse the trailer label before the standard action row runs out of room */
-@media all and (max-width: 24em) {
-  .layout-mobile #itemDetailPage .btnPlayTrailer {
-    width: 48px !important;
-    min-width: 48px !important;
-    max-width: 48px !important;
-    padding: 0 !important;
-  }
-
-  .layout-mobile #itemDetailPage .btnPlayTrailer::after {
-    content: none !important;
-  }
 }
 
 /* Hide trailer button on music (square cover) pages */
@@ -4453,7 +4521,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
    ------------------------------------------------------------ */
 
 .layout-mobile #itemDetailPage .detailPageSecondaryContainer {
-  padding: 0 4% 2.2em !important;
+  padding: 0 2% 2.2em !important;
   max-width: none !important;
 }
 
@@ -4490,5 +4558,184 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   margin: 9px 0 !important;
   padding: 13px 16px !important;
   border-radius: var(--rounding-large) !important;
+}
+
+/* Use the same compact detail layout on tablet-sized desktop layouts */
+@media all and (max-width: 80em) {
+  .layout-desktop #itemDetailPage .itemBackdrop {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .itemBackdrop::before,
+  .layout-desktop #itemDetailPage .itemBackdrop::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailPagePrimaryContainer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.85rem !important;
+    padding: 0.6rem 2% 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile {
+    display: block !important;
+    position: relative !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: min(94vw, 520px) !important;
+    max-width: 520px !important;
+    margin: 0 auto 0.45rem !important;
+    padding: 0 !important;
+    inset: auto !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-desktop {
+    display: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
+    position: relative !important;
+    float: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .portraitCard .cardScalable {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardImageContainer {
+    background-size: cover !important;
+    background-position: center 28% !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailLogo {
+    position: relative !important;
+    position-anchor: none !important;
+    inset: auto !important;
+    display: block !important;
+    width: min(72vw, 260px) !important;
+    height: auto !important;
+    max-height: 3.1rem !important;
+    margin: 0.35rem auto 0.5rem !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailRibbon {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailRibbon .infoWrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .layout-desktop #itemDetailPage .itemMiscInfo-primary {
+    position: static !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin: 0.25rem 0 0.6rem !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailPagePrimaryContent {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
+    max-width: none !important;
+    padding: 0 2% 2.2em !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailSection {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailSectionContent,
+  .layout-desktop #itemDetailPage .itemDetailsGroup,
+  .layout-desktop #itemDetailPage .trackSelections {
+    position: static !important;
+    position-anchor: none !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 0.75rem !important;
+    order: 1 !important;
+    box-sizing: border-box !important;
+  }
+
+  .layout-desktop #itemDetailPage .itemDetailsGroup { order: 2 !important; }
+  .layout-desktop #itemDetailPage .trackSelections { order: 3 !important; }
+
+  .layout-desktop #itemDetailPage .mainDetailButtons {
+    position: static !important;
+    position-anchor: none !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0.15rem 0 0.65rem !important;
+    padding: 0.15rem 0 !important;
+    overflow: visible !important;
+  }
+
+  .layout-desktop #itemDetailPage .mainDetailButtons::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .mainDetailButtons > * {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    flex: 0 0 auto !important;
+  }
+
+  .layout-desktop #itemDetailPage .mainDetailButtons > :not(.btnPlay):not(.btnResume):not(.btnPlayTrailer):not(.btnPlaystate):not(.btnPlayed):not(.btnUserRating):not(.btnMoreCommands) {
+    display: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .btnPlayTrailer {
+    order: 2 !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+  }
+
+  .layout-desktop #itemDetailPage .btnPlayTrailer::after {
+    content: none !important;
+  }
 }
 
