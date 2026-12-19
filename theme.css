@@ -4013,37 +4013,19 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Kill desktop grid / fixed / anchor behaviour */
 .layout-mobile #itemDetailPage .detailPagePrimaryContainer {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   gap: 0.85rem !important;
   padding: 0.6rem 2% 1rem !important;
   margin-bottom: 0.5rem !important;
   position: relative !important;
 }
 
-.layout-mobile #itemDetailPage .detailPagePrimaryContent {
-  display: block !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
+.layout-mobile #itemDetailPage .detailRibbon,
+.layout-mobile #itemDetailPage .detailRibbon .infoWrapper,
+.layout-mobile #itemDetailPage .detailPagePrimaryContent,
 .layout-mobile #itemDetailPage .detailSection {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-}
-
-.layout-mobile #itemDetailPage .detailSectionContent {
-  order: 1 !important;
-}
-
-.layout-mobile #itemDetailPage .itemDetailsGroup {
-  order: 2 !important;
-}
-
-.layout-mobile #itemDetailPage .trackSelections {
-  order: 3 !important;
+  display: contents !important;
 }
 
 /* Poster – centred, constrained width */
@@ -4093,6 +4075,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 /* Use the first poster slot as a shallow landscape banner above the actions */
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
   display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
   width: min(94vw, 520px) !important;
   max-width: 520px !important;
   margin: 0 auto 0.45rem !important;
@@ -4107,25 +4091,10 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   display: none !important;
 }
 
-.layout-mobile #itemDetailPage .detailRibbon {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  padding: 0 !important;
-}
-
-.layout-mobile #itemDetailPage .detailRibbon .infoWrapper {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  width: 100% !important;
-  max-width: none !important;
-  padding: 0 !important;
-}
-
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .card,
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
+  display: block !important;
   position: relative !important;
   float: none !important;
   width: 100% !important;
@@ -4152,7 +4121,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   top: auto !important;
   right: auto !important;
   width: min(72vw, 260px) !important;
-  height: auto !important;
+  height: 3.1rem !important;
   max-height: 3.1rem !important;
   margin: 0.35rem auto 0.5rem !important;
   background-size: contain !important;
@@ -4161,6 +4130,12 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55)) !important;
   pointer-events: none !important;
   z-index: 3 !important;
+}
+
+.layout-mobile #itemDetailPage .detailLogo:not(.hide) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 /* Name / title area */
@@ -4195,24 +4170,48 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   font-size: 0.9rem !important;
 }
 
-@supports (top: anchor(top)) {
-  .layout-mobile #itemDetailPage .detailSectionContent {
-    anchor-name: --mobile-summary-card;
-    padding-top: 3.2rem !important;
-  }
+.layout-mobile #itemDetailPage .nameContainer {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
 
-  .layout-mobile #itemDetailPage .itemMiscInfo-primary {
-    position: fixed !important;
-    position-anchor: --mobile-summary-card;
-    top: calc(anchor(top) + 0.8rem) !important;
-    left: calc(anchor(left) + 1.1rem) !important;
-    right: auto !important;
-    width: max-content !important;
-    max-width: calc(anchor-size(width) - 2.2rem) !important;
-    margin: 0 !important;
-    justify-content: flex-start !important;
-    z-index: 8 !important;
-  }
+.layout-mobile #itemDetailPage .itemMiscInfo-secondary {
+  display: none !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+}
+
+.layout-mobile #itemDetailPage .detailSectionContent {
+  position: relative !important;
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+  padding-top: 3.2rem !important;
+  z-index: 1 !important;
+}
+
+.layout-mobile #itemDetailPage .itemDetailsGroup {
+  grid-column: 1 !important;
+  grid-row: 5 !important;
+}
+
+.layout-mobile #itemDetailPage .trackSelections {
+  grid-column: 1 !important;
+  grid-row: 6 !important;
+}
+
+.layout-mobile #itemDetailPage .itemMiscInfo-primary {
+  position: relative !important;
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.9rem 1.1rem 0 !important;
+  z-index: 2 !important;
 }
 
 .layout-mobile #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating {
@@ -4413,8 +4412,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-mobile #itemDetailPage .trackSelections {
   position: static !important;
   position-anchor: none !important;
-  grid-column: auto !important;
-  grid-row: auto !important;
+  grid-column: 1 !important;
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
@@ -4679,23 +4677,23 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   }
 
   .layout-desktop #itemDetailPage .detailPagePrimaryContainer {
-    display: flex !important;
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 0.85rem !important;
-    padding: 0.6rem 2% 1rem !important;
+    padding: 1.2rem 2% 1rem !important;
     margin-bottom: 0.5rem !important;
   }
 
   .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile {
     display: block !important;
     position: relative !important;
-    grid-column: auto !important;
-    grid-row: auto !important;
     width: min(94vw, 520px) !important;
     max-width: 520px !important;
     margin: 0 auto 0.45rem !important;
     padding: 0 !important;
     inset: auto !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
   }
 
   .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
@@ -4710,6 +4708,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card,
   .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardBox,
   .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .cardScalable {
+    display: block !important;
     position: relative !important;
     float: none !important;
     width: 100% !important;
@@ -4731,30 +4730,23 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     position: relative !important;
     position-anchor: none !important;
     inset: auto !important;
-    display: block !important;
     width: min(72vw, 260px) !important;
-    height: auto !important;
+    height: 3.1rem !important;
     max-height: 3.1rem !important;
     margin: 0.35rem auto 0.5rem !important;
   }
 
-  .layout-desktop #itemDetailPage .detailRibbon {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-    grid-column: auto !important;
-    grid-row: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
+  .layout-desktop #itemDetailPage .detailLogo:not(.hide) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
-  .layout-desktop #itemDetailPage .detailRibbon .infoWrapper {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    max-width: none !important;
-    padding: 0 !important;
+  .layout-desktop #itemDetailPage .detailRibbon,
+  .layout-desktop #itemDetailPage .detailRibbon .infoWrapper,
+  .layout-desktop #itemDetailPage .detailPagePrimaryContent,
+  .layout-desktop #itemDetailPage .detailSection {
+    display: contents !important;
   }
 
   .layout-desktop #itemDetailPage .itemMiscInfo-primary {
@@ -4764,30 +4756,63 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     margin: 0.25rem 0 0.6rem !important;
   }
 
-  @supports (top: anchor(top)) {
-    .layout-desktop #itemDetailPage .detailSectionContent {
-      anchor-name: --mobile-summary-card;
-      padding-top: 3.6rem !important;
-    }
-
-    .layout-desktop #itemDetailPage .itemMiscInfo-primary {
-      position: fixed !important;
-      position-anchor: --mobile-summary-card;
-      top: calc(anchor(top) + 0.8rem) !important;
-      left: calc(anchor(left) + 1.1rem) !important;
-      right: auto !important;
-      width: max-content !important;
-      max-width: calc(anchor-size(width) - 2.2rem) !important;
-      margin: 0 !important;
-      justify-content: flex-start !important;
-      z-index: 8 !important;
-    }
+  .layout-desktop #itemDetailPage .itemMiscInfo-primary .endsAt {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    color: rgba(var(--white), 0.75) !important;
+    text-shadow: none !important;
   }
 
-  .layout-desktop #itemDetailPage .detailPagePrimaryContent {
-    display: block !important;
+  .layout-desktop #itemDetailPage .nameContainer {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  .layout-desktop #itemDetailPage .itemMiscInfo-secondary {
+    display: none !important;
+  }
+
+  .layout-desktop #itemDetailPage .mainDetailButtons {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+
+  .layout-desktop #itemDetailPage .itemMiscInfo-primary {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    grid-column: 1 !important;
+    grid-row: 4 !important;
+    align-self: start !important;
+    justify-self: stretch !important;
     width: 100% !important;
-    padding: 0 !important;
+    margin: 0 !important;
+    padding: 0.9rem 1.1rem 0 !important;
+    z-index: 2 !important;
+  }
+
+  .layout-desktop #itemDetailPage .detailSectionContent {
+    position: relative !important;
+    grid-column: 1 !important;
+    grid-row: 4 !important;
+    anchor-name: none !important;
+    padding-top: 3.6rem !important;
+    z-index: 1 !important;
+  }
+
+  .layout-desktop #itemDetailPage .itemDetailsGroup {
+    grid-column: 1 !important;
+    grid-row: 5 !important;
+  }
+
+  .layout-desktop #itemDetailPage .trackSelections {
+    grid-column: 1 !important;
+    grid-row: 6 !important;
   }
 
   .layout-desktop #itemDetailPage .detailPageSecondaryContainer {
@@ -4795,19 +4820,12 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     padding: 0 2% 2.2em !important;
   }
 
-  .layout-desktop #itemDetailPage .detailSection {
-    display: flex !important;
-    flex-direction: column !important;
-    width: 100% !important;
-  }
-
   .layout-desktop #itemDetailPage .detailSectionContent,
   .layout-desktop #itemDetailPage .itemDetailsGroup,
   .layout-desktop #itemDetailPage .trackSelections {
     position: static !important;
     position-anchor: none !important;
-    grid-column: auto !important;
-    grid-row: auto !important;
+    grid-column: 1 !important;
     width: 100% !important;
     max-width: none !important;
     margin: 0 0 0.75rem !important;
