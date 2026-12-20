@@ -5606,6 +5606,42 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   transition: transform 0.1s ease !important;
 }
 
+/* Library corner actions stay in their group, not the centered play-button position. */
+.layout-mobile .libraryPage:not(.homePage) .cardScalable .cardOverlayButton-br .cardOverlayButton[data-action="menu"],
+.layout-mobile .libraryPage:not(.homePage) .cardScalable .cardOverlayButton-br .cardOverlayButton[data-action="play"] {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: scale(1) !important;
+}
+
+.layout-mobile .libraryPage:not(.homePage) .cardScalable .cardOverlayButton-br .cardOverlayButton[data-action="menu"]:hover,
+.layout-mobile .libraryPage:not(.homePage) .cardScalable .cardOverlayButton-br .cardOverlayButton[data-action="play"]:hover {
+  transform: scale(1.1) !important;
+}
+
+.layout-mobile .libraryPage:not(.homePage) .cardScalable .cardOverlayButton-br .cardOverlayButton[data-action="menu"]:active,
+.layout-mobile .libraryPage:not(.homePage) .cardScalable .cardOverlayButton-br .cardOverlayButton[data-action="play"]:active {
+  transform: scale(0.95) !important;
+}
+
+/* Move watched badges away while library-card actions are visible. */
+.layout-mobile .libraryPage:not(.homePage)
+  .cardBox:hover:has(.cardOverlayButton[data-action="menu"], .cardOverlayButton[data-action="play"])
+  .cardScalable .cardIndicators {
+  opacity: 0 !important;
+  transform: translate(100%, -100%) !important;
+  pointer-events: none !important;
+}
+
 
 /* Prevent dark background pixels from bleeding through rounded card corners on mobile */
 .layout-mobile .cardBox,
