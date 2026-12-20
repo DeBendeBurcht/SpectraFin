@@ -980,6 +980,8 @@ progress::-webkit-progress-value,
   box-shadow: 0 4px 12px rgba(var(--darkest), 0.2);
 }
 
+
+
 /* ------------------------------------------------------------
    3.5  Sidebar, detail typography, dashboard / prefs
    ------------------------------------------------------------ */
@@ -5603,3 +5605,142 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   transform: translate(-50%, -50%) scale(0.95) !important;
   transition: transform 0.1s ease !important;
 }
+
+
+/* Prevent dark background pixels from bleeding through rounded card corners on mobile */
+.layout-mobile .cardBox,
+.layout-mobile .cardPadder,
+.layout-mobile .visualCardBox {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+.layout-mobile .cardBox {
+  border-radius: var(--rounding) !important;
+}
+
+.layout-mobile .cardScalable {
+  border-radius: var(--rounding) !important;
+  overflow: hidden !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black); /* Fixes sub-pixel corner bleed on mobile WebViews */
+}
+
+/* Keep the larger corner radius on detail page posters */
+.layout-mobile #itemDetailPage .detailImageContainer .cardBox,
+.layout-mobile #itemDetailPage .detailImageContainer .cardScalable {
+  border-radius: var(--rounding-large) !important;
+}
+/* Subtle global card artwork shadow on .cardScalable */
+.card .cardScalable {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.22),
+    0 1px 3px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Keep detail-page posters using their larger dedicated shadow */
+#itemDetailPage .detailImageContainer .cardScalable {
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(var(--white), 0.08) !important;
+}
+
+/* ============================================================
+   5.9  Now-playing music bar (mobile)
+   ============================================================ */
+.layout-mobile .appfooter:has(.nowPlayingBar:not(.hide)) {
+  left: 0.75em !important;
+  right: 0.75em !important;
+  bottom: calc(0.75em + env(safe-area-inset-bottom, 0px)) !important;
+  width: auto !important;
+  background: rgba(var(--darkest), 0.72) !important;
+  backdrop-filter: blur(26px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+  border: 1px solid rgba(var(--white), 0.12) !important;
+  border-radius: var(--rounding-large) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), 0 0 20px rgba(var(--accent), 0.12) !important;
+  overflow: visible !important;
+}
+
+.layout-mobile body:has(.nowPlayingBar:not(.hide)) .padded-bottom-page {
+  padding-bottom: 6.5em !important;
+}
+
+.layout-mobile .appfooter .nowPlayingBar {
+  position: relative !important;
+  overflow: visible !important;
+  border-radius: var(--rounding-large) !important;
+}
+
+/* Slightly smaller, crisply rounded album cover */
+.layout-mobile .appfooter .nowPlayingImage,
+.layout-mobile .appfooter .nowPlayingImage > * {
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  min-width: 2.75rem !important;
+  min-height: 2.75rem !important;
+  border-radius: var(--rounding) !important;
+  overflow: hidden !important;
+}
+
+.layout-mobile .appfooter .nowPlayingImage {
+  position: relative !important;
+  margin-left: 0.55rem !important; /* Nudged right so top, bottom, and left padding match inside the pill */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+  z-index: 2 !important;
+}
+
+/* Ambient glow sitting behind the rounded album cover */
+.layout-mobile .appfooter .nowPlayingBarInfoContainer {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.layout-mobile .appfooter .nowPlayingBarInfoContainer:has(.nowPlayingImage)::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0.55rem !important; /* Matched to the nudged album cover position */
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 2.85rem !important;
+  height: 2.85rem !important;
+  background: radial-gradient(circle, rgba(var(--accent), 0.42) 0%, transparent 72%) !important;
+  filter: blur(10px) !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* Restore crisp glass track contrast on the overlapping progress bar */
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider-background-flex {
+  background: rgba(var(--darkest), 0.55) !important;
+  border: 1px solid rgba(var(--white), 0.14) !important;
+}
+
+/* Remove the stray dark square ::before plate behind mobile now-playing buttons */
+.layout-mobile .appfooter .nowPlayingBar .paper-icon-button-light::before,
+.layout-mobile .appfooter .nowPlayingBar .paper-icon-button-light::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Balanced circular Play / Pause button */
+.layout-mobile .appfooter .nowPlayingBar .playPauseButton {
+  width: 42px !important; /* Bumped up slightly from 38px */
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  background: rgba(var(--accent), 0.28) !important;
+  border: 1px solid rgba(var(--accent), 0.45) !important;
+  border-radius: 50% !important;
+  color: rgb(var(--accent)) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 0.18s ease, background-color 0.2s ease !important;
+}
+
+.layout-mobile .appfooter .nowPlayingBar .playPauseButton:active {
+  transform: scale(0.94) !important;
+}
+
+
