@@ -1692,6 +1692,160 @@ body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) {
   box-shadow: 0 2px 14px rgba(var(--darkest), 0.2) !important;
 }
 
+/* On narrow portrait screens, float only the count and Play/Shuffle group below the pill. */
+@media (max-width: 37.5em) and (orientation: portrait) {
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) {
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    height: 96px !important;
+    min-height: 96px !important;
+    margin: 0.75em 1em 0.35em !important;
+    padding: 0 10px 48px !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+  }
+  
+  /* pill bar */
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root)::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -5px !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    height: 48px !important;
+    background: rgba(var(--darkest), 0.35) !important;
+    backdrop-filter: blur(18px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+    border: 1px solid rgba(var(--white), 0.08) !important;
+    border-radius: var(--rounding-circle) !important;
+    box-shadow: 0 2px 14px rgba(var(--darkest), 0.2) !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+  }
+
+  /* movies selector */
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiButton-root,
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiButtonGroup-text {
+    transform: translateY(-4px) !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiBox-root,
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiStack-root,
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiStack-root > .MuiBox-root:first-child {
+    display: contents !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiStack-root > :not(style) ~ :not(style) {
+    margin: 0 !important;
+  }
+
+  /* content counter pill */
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiChip-root {
+    position: absolute !important;
+    top: auto !important;
+    right: auto !important;
+    bottom:24px !important;
+    left: 12px !important;
+    margin: 0 !important;
+    background: rgba(var(--white), 0.12) !important;
+    border: 1px solid rgba(var(--white), 0.12) !important;
+    color: rgba(var(--white), 0.95) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+    backdrop-filter: blur(10px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(130%) !important;
+    z-index: 1 !important;
+  }
+  
+  /* play all shuffle */
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiButtonGroup-contained {
+    position: absolute !important;
+    top: auto !important;
+    right: 8px !important;
+    bottom: 4px !important;
+    left: auto !important;
+    margin: 0 !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28), 0 0 12px rgba(var(--accent), 0.26) !important;
+    z-index: 1 !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiButtonGroup-contained .MuiButtonGroup-firstButton:not(:has(.MuiButton-startIcon))::after {
+    content: attr(title) !important;
+    display: inline !important;
+    margin-left: 0.35em !important;
+    color: inherit !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiButtonGroup-text {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: max-content !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: var(--rounding-circle) !important;
+    isolation: isolate !important;
+    z-index: 1 !important;
+  }
+
+  /* pill bar buttons combine dark pill */
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiButtonGroup-text::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 1px !important;
+    background: rgba(var(--darkest), 0.32) !important;
+    border: 1px solid rgba(var(--white), 0.07) !important;
+    border-radius: var(--rounding-circle) !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiStack-root > .MuiButtonGroup-text:not(:has(svg[data-testid="NavigateBeforeIcon"])) {
+    margin-left: auto !important;
+  }
+
+  /* pill bar buttons */
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) .MuiButtonGroup-text .MuiButton-root {
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    background: rgba(var(--white), 0.10) !important;
+    border: 1px solid rgba(var(--white), 0.12) !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiButton-root:has(svg[data-testid="FilterAltOffIcon"]) {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiButton-root:has(svg[data-testid="FilterAltOffIcon"]) .MuiButton-startIcon {
+    margin: 0 !important;
+  }
+
+  body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2):has(.MuiChip-root) > .MuiButton-root:has(svg[data-testid="FilterAltOffIcon"]) .MuiSvgIcon-root {
+    font-size: 1.25rem !important;
+  }
+}
+
 /* Library selector (Movies / Shows etc.) — soft glass pill met vloeiende transitie */
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type,
 body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) [role="button"]:first-of-type {
