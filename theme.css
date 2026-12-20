@@ -4070,9 +4070,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   max-width: 100% !important;
   border-radius: var(--rounding-large) !important;
   overflow: hidden !important;
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.48),
-    0 0 0 1px rgba(var(--white), 0.08) !important;
+
 }
 
 .layout-mobile #itemDetailPage .detailImageContainer .portraitCard .cardScalable {
@@ -4131,7 +4129,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   grid-row: 1 !important;
   width: min(94vw, 520px) !important;
   max-width: 520px !important;
-  margin: calc(var(--header-height, 4.25rem) + env(safe-area-inset-top, 0px) + 0.5rem) auto 0.65rem !important; /* Changed bottom margin from 0 to 0.65rem to match the space below the buttons */
+  margin: calc(var(--header-height, 0rem) + env(safe-area-inset-top, 0px) + 0.5rem) auto 0.7rem !important; /* Changed bottom margin from 0 to 0.65rem to match the space below the buttons */
 }
 
 /* Detail logo (clearlogo) – locked to bottom-center of the poster via CSS anchor */
