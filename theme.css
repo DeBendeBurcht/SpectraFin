@@ -5649,6 +5649,17 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 /* ============================================================
    5.9  Now-playing music bar (mobile)
    ============================================================ */
+@keyframes spectra-album-glow-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
 .layout-mobile .appfooter:has(.nowPlayingBar:not(.hide)) {
   left: 0.75em !important;
   right: 0.75em !important;
@@ -5673,7 +5684,58 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   border-radius: var(--rounding-large) !important;
 }
 
-/* Slightly smaller, crisply rounded album cover */
+/* Clips the album glow cleanly inside the glass pill's rounded left corners without touching the top progress bar */
+.layout-mobile .appfooter .nowPlayingBarInfoContainer {
+  overflow: hidden !important;
+  border-top-left-radius: var(--rounding-large) !important;
+  border-bottom-left-radius: var(--rounding-large) !important;
+}
+
+/* Song title & artist typography matching SpectraFin's accent-gradient editorial style */
+.layout-mobile .appfooter .nowPlayingBarText {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 0.12rem !important;
+  padding-left: 0.25rem !important;
+  min-width: 0 !important;
+}
+
+.layout-mobile .appfooter .nowPlayingBarText > div:first-child,
+.layout-mobile .appfooter .nowPlayingBarText .nowPlayingSongName,
+.layout-mobile .appfooter .nowPlayingBarText .nowPlayingTitle {
+  font-size: 0.96rem !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.015em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  background: linear-gradient(
+    95deg,
+    color-mix(in srgb, rgb(var(--accent)) 45%, #ffffff) 0%,
+    rgba(255, 255, 255, 0.98) 68%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.layout-mobile .appfooter .nowPlayingBarText > div:nth-child(2),
+.layout-mobile .appfooter .nowPlayingBarText .nowPlayingArtist,
+.layout-mobile .appfooter .nowPlayingBarText .secondary {
+  font-size: 0.8rem !important;
+  font-weight: 560 !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: color-mix(in srgb, rgb(var(--accent)) 35%, rgba(var(--white), 0.72)) !important;
+  opacity: 1 !important;
+}
+
+/* Crisply rounded album cover (NO z-index so ::before stays strictly behind the image) */
 .layout-mobile .appfooter .nowPlayingImage,
 .layout-mobile .appfooter .nowPlayingImage > * {
   width: 2.75rem !important;
@@ -5681,40 +5743,76 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   min-width: 2.75rem !important;
   min-height: 2.75rem !important;
   border-radius: var(--rounding) !important;
+}
+
+.layout-mobile .appfooter .nowPlayingImage > * {
   overflow: hidden !important;
 }
 
 .layout-mobile .appfooter .nowPlayingImage {
   position: relative !important;
-  margin-left: 0.55rem !important; /* Nudged right so top, bottom, and left padding match inside the pill */
+  margin-left: 0.55rem !important;
+  overflow: visible !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
-  z-index: 2 !important;
+  /* z-index intentionally omitted so ::before (z-index: -1) sits behind the cover */
 }
 
-/* Ambient glow sitting behind the rounded album cover */
-.layout-mobile .appfooter .nowPlayingBarInfoContainer {
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-.layout-mobile .appfooter .nowPlayingBarInfoContainer:has(.nowPlayingImage)::before {
+/* Larger ambient album-colored glow behind the cover, pulsing during playback */
+.layout-mobile .appfooter .nowPlayingImage::before {
   content: "" !important;
   position: absolute !important;
-  left: 0.55rem !important; /* Matched to the nudged album cover position */
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  width: 2.85rem !important;
-  height: 2.85rem !important;
-  background: radial-gradient(circle, rgba(var(--accent), 0.42) 0%, transparent 72%) !important;
-  filter: blur(10px) !important;
-  z-index: 1 !important;
+  inset: -14px !important;
+  background-image: inherit !important;
+  background-size: cover !important;
+  background-position: center !important;
+  filter: blur(18px) saturate(230%) brightness(1.2) !important;
+  border-radius: 50% !important;
+  opacity: 0.65 !important;
+  z-index: -1 !important;
   pointer-events: none !important;
+  animation: spectra-album-glow-pulse 2.6s ease-in-out infinite !important;
 }
 
-/* Restore crisp glass track contrast on the overlapping progress bar */
+/* Pause the glow pulse when the track is paused */
+.layout-mobile .appfooter:has(.playPauseButton[title*="Play"], .playPauseButton[aria-label*="Play"]) .nowPlayingImage::before {
+  animation-play-state: paused !important;
+  opacity: 0.35 !important;
+}
+
+/* Card progress bar material on the track */
 .layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider-background-flex {
-  background: rgba(var(--darkest), 0.55) !important;
-  border: 1px solid rgba(var(--white), 0.14) !important;
+  background: radial-gradient(circle, rgba(var(--dark), 0.36) 0%, rgba(var(--white-off), 0.15) 68%) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(var(--white), 0.05) !important;
+  border-radius: var(--rounding-circle) !important;
+  box-shadow: 0 4px 16px rgba(var(--dark), 0.3) !important;
+}
+
+/* Keep buffered/caching progress bar visible */
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider-background-upper {
+  background: rgba(var(--accent-off), 0.45) !important;
+  border: none !important;
+  border-radius: var(--rounding-circle) !important;
+}
+
+/* Card progress bar material on the active playback fill */
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider-background-lower {
+  background: rgb(var(--accent)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: var(--rounding-circle) !important;
+}
+
+/* Remove the indicator dot */
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider::-webkit-slider-thumb {
+  opacity: 0 !important;
+}
+
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider::-moz-range-thumb {
+  opacity: 0 !important;
 }
 
 /* Remove the stray dark square ::before plate behind mobile now-playing buttons */
@@ -5726,7 +5824,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Balanced circular Play / Pause button */
 .layout-mobile .appfooter .nowPlayingBar .playPauseButton {
-  width: 42px !important; /* Bumped up slightly from 38px */
+  width: 42px !important;
   height: 42px !important;
   min-width: 42px !important;
   min-height: 42px !important;
@@ -5741,5 +5839,20 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 .layout-mobile .appfooter .nowPlayingBar .playPauseButton:active {
   transform: scale(0.94) !important;
+}
+/* Trim the progress bar's click hit box so it hugs only the bar without moving its visual position */
+.layout-mobile .appfooter .nowPlayingBarPositionContainer {
+  height: 12px !important;
+  min-height: 12px !important;
+  padding: 0 !important;
+  top: -6px !important; /* Shifts any remaining hit-box padding upward, away from the album art & title */
+}
+
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider-container,
+.layout-mobile .appfooter .nowPlayingBarPositionContainer .mdl-slider {
+  height: 12px !important;
+  min-height: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
