@@ -149,7 +149,8 @@ body, h1, h2, h3, h4 {
   font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 100, 'opsz' 30 !important;
 }
 
-/* 2. Slide-out to top-right on hover, slide-in from top-right at rest */
+/* 2. Stay pinned at the top-right corner (slide-out was removed so the
+   hover animation can't drag the badges away from the corner) */
 .cardIndicators,
 .layout-mobile .cardIndicators {
   right: 0 !important;
@@ -159,13 +160,6 @@ body, h1, h2, h3, h4 {
   opacity: 1;
   transform: translate(0, 0);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
-}
-
-.card:hover .cardIndicators,
-.cardBox:hover .cardIndicators {
-  opacity: 0 !important;
-  transform: translate(100%, -100%) !important;
-  pointer-events: none !important;
 }
 
 /* 4. Blur background plate — ONLY renders when an indicator actually exists inside */
@@ -4012,19 +4006,15 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* ---------- Views ---------- */
 
-/* Track selection adjustments ” NOTE: legacy #embyselect0/2/3 IDs, JF12 uses .detailTrackSelect */
+/* Track selection adjustments ” NOTE: legacy #embyselect0/2/3 IDs, JF12 uses .detailTrackSelect
+   (emby-select width rule lives in section 5.4: width 100% !important) */
 .layout-mobile .trackSelections .selectContainer #embyselect0,
 .layout-mobile .trackSelections .selectContainer #embyselect2,
 .layout-mobile .trackSelections .selectContainer #embyselect3,
 .layout-mobile .trackSelections .selectContainer .detailTrackSelect {
   background-color: rgba(var(--darkest), 0.75) !important; /* .detailTrackSelect duplicate removed ” same selector set */
 }
-.layout-mobile .trackSelections .emby-select {
-  width: 275px;
-}
-.layout-mobile .trackSelections .selectContainer {
-  width: 340px !important;
-}
+/* .trackSelections .selectContainer sizing lives in section 5.4 (width: 100% !important) */
 
 /* Progress bar height */
 .layout-mobile .itemProgressBar {
@@ -4250,17 +4240,6 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 }
 .layout-mobile #itemDetailPage .detailImageContainer .squareCard .cardScalable {
   aspect-ratio: 1 / 1 !important;
-}
-
-/* Use the first poster slot as a shallow landscape banner above the actions */
-.layout-mobile #itemDetailPage .detailImageContainer.hide-mobile {
-  anchor-name: --mobile-poster; /* Added: anchors .detailLogo directly to this poster box */
-  display: block !important;
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  width: min(94vw, 520px) !important;
-  max-width: 520px !important;
-  margin: 0 auto !important;
 }
 
 .layout-mobile #itemDetailPage .detailImageContainer.hide-mobile:has(.squareCard) {
@@ -4567,8 +4546,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Add clean depth shadow behind ALL mobile action buttons without bleeding through translucent glass */
 @media (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlay,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnResume {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlay,
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnResume {
     animation: none !important;
     box-shadow:
       0 8px 20px rgba(0, 0, 0, 0.38),
@@ -4577,11 +4556,11 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
       inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlayTrailer,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlaystate,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlayed,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnUserRating,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnMoreCommands {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlayTrailer,
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlaystate,
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlayed,
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnUserRating,
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnMoreCommands {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important; /* Inner rim highlight only */
     filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.38)) !important; /* Outer shadow that never bleeds through translucent circles */
   }
@@ -4589,12 +4568,12 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Shared expanded pill style for secondary action buttons */
 @media (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons :is(.btnPlayTrailer, .btnUserRating, .btnPlaystate, .btnPlayed, .btnMoreCommands)::after {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons :is(.btnPlayTrailer, .btnUserRating, .btnPlaystate, .btnPlayed, .btnMoreCommands)::after {
     content: attr(title) !important;
     display: var(--btn-label-display, none) !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons :is(.btnPlayTrailer, .btnUserRating, .btnPlaystate, .btnPlayed, .btnMoreCommands) {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons :is(.btnPlayTrailer, .btnUserRating, .btnPlaystate, .btnPlayed, .btnMoreCommands) {
     flex: var(--btn-flex, 0 0 48px) !important;
     width: var(--btn-width, 48px) !important;
     min-width: var(--btn-width, 48px) !important;
@@ -4608,25 +4587,25 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Progressively flip each button from circle -> pill from left to right */
 @media (min-width: 30em) and (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlayTrailer {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnPlayTrailer {
     --btn-label-display: inline-block; --btn-flex: 0 0 auto; --btn-width: auto; --btn-padding: 0 1.15rem; --btn-radius: var(--rounding-large); --btn-font: 0.98rem;
   }
 }
 
 @media (min-width: 38em) and (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnUserRating {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnUserRating {
     --btn-label-display: inline-block; --btn-flex: 0 0 auto; --btn-width: auto; --btn-padding: 0 1.15rem; --btn-radius: var(--rounding-large); --btn-font: 0.98rem;
   }
 }
 
 @media (min-width: 46em) and (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnPlayed) {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons :is(.btnPlaystate, .btnPlayed) {
     --btn-label-display: inline-block; --btn-flex: 0 0 auto; --btn-width: auto; --btn-padding: 0 1.15rem; --btn-radius: var(--rounding-large); --btn-font: 0.98rem;
   }
 }
 
 @media (min-width: 54em) and (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .mainDetailButtons .btnMoreCommands {
+  .layout-mobile #itemDetailPage.itemDetailPage .mainDetailButtons .btnMoreCommands {
     --btn-label-display: inline-block; --btn-flex: 0 0 auto; --btn-width: auto; --btn-padding: 0 1.15rem; --btn-radius: var(--rounding-large); --btn-font: 0.98rem;
   }
 }
@@ -4836,30 +4815,6 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   --episode-ratings-top: 2.8rem;
   --episode-overview-top: 3.4rem;
   --episode-card-bottom: 0.6rem;
-}
-
-/* Episode title: keep the title above ratings and align wrapped lines with the episode number. */
-.layout-mobile #itemDetailPage .nameContainer > .itemName.subtitle:has(a[data-type="Season"]) {
-  grid-column: 1 !important;
-  grid-row: 4 !important;
-  align-self: start !important;
-  justify-self: stretch !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  --episode-prefix-width: 0.62em;
-  margin: var(--episode-title-top) 0 0 !important;
-  /* Replaces the old negative side margins while preserving the same text bounds. */
-  padding-top: 0 !important;
-  padding-right: calc(var(--episode-content-inset) + var(--episode-heading-adjustment)) !important;
-  padding-bottom: 0 !important;
-  padding-left: calc(var(--episode-content-inset) - var(--episode-heading-adjustment)) !important;
-  position: relative !important;
-  z-index: 3 !important;
-  text-align: left !important;
-  font-size: 1.06rem !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
 }
 
 /* The episode heading text remains in normal flow; the season link is anchored separately below. */
@@ -5526,8 +5481,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     box-shadow: 0 0 0 2px rgba(var(--accent), 0.12) !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay:hover,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume:hover {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:hover,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnResume:hover {
     background: rgba(var(--accent), 0.94) !important;
     border-color: rgba(255, 255, 255, 0.58) !important;
     transform: translateY(-2px) scale(1.04) !important;
@@ -5539,23 +5494,23 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
       inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay:hover::before,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume:hover::before {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:hover::before,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnResume:hover::before {
     animation: none !important;
     opacity: 0 !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay:hover .material-icons,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume:hover .material-icons {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:hover .material-icons,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnResume:hover .material-icons {
     transform: translateX(2px) scale(1.12) !important;
     font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 100, "opsz" 30 !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayTrailer:hover,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlaystate:hover,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayed:hover,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnUserRating:hover,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnMoreCommands:hover {
+  .layout-mobile #itemDetailPage .btnPlayTrailer:hover,
+  .layout-mobile #itemDetailPage .btnPlaystate:hover,
+  .layout-mobile #itemDetailPage .btnPlayed:hover,
+  .layout-mobile #itemDetailPage .btnUserRating:hover,
+  .layout-mobile #itemDetailPage .btnMoreCommands:hover {
     background: rgba(var(--accent), 0.42) !important;
     border-color: rgba(var(--accent), 0.4) !important;
     color: rgb(var(--white)) !important;
@@ -5565,11 +5520,11 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
       0 0 22px rgba(var(--accent), 0.14) !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayTrailer,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlaystate,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnPlayed,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnUserRating,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .btnMoreCommands {
+  .layout-mobile #itemDetailPage .btnPlayTrailer,
+  .layout-mobile #itemDetailPage .btnPlaystate,
+  .layout-mobile #itemDetailPage .btnPlayed,
+  .layout-mobile #itemDetailPage .btnUserRating,
+  .layout-mobile #itemDetailPage .btnMoreCommands {
     transition:
       transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.2s ease,
@@ -5773,10 +5728,10 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 }
 
 @media (max-width: 100em) and (pointer: coarse) and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: reduce) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlay::before,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnResume::before {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnResume,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlay::before,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnResume::before {
     animation: none !important;
   }
 
@@ -5800,11 +5755,11 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Keep secondary action controls truly icon-only in responsive app layouts. */
 @media (max-width: 100em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands {
     box-sizing: border-box !important;
     flex: 0 0 48px !important;
     width: 48px !important;
@@ -5819,20 +5774,20 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     white-space: nowrap !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer::after,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate::after,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed::after,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating::after,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands::after {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer::after,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate::after,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed::after,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating::after,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands::after {
     display: none !important;
     content: none !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-content,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-content,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-content,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-content,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-content {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-content,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-content,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-content,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-content,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-content {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -5842,19 +5797,19 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
     overflow: hidden !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-content > :not(.detailButton-icon),
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-content > :not(.detailButton-icon),
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-content > :not(.detailButton-icon),
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-content > :not(.detailButton-icon),
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-content > :not(.detailButton-icon) {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-content > :not(.detailButton-icon),
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-content > :not(.detailButton-icon),
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-content > :not(.detailButton-icon),
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-content > :not(.detailButton-icon),
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-content > :not(.detailButton-icon) {
     display: none !important;
   }
 
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-icon,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-icon,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-icon,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-icon,
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-icon {
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer .detailButton-icon,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate .detailButton-icon,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed .detailButton-icon,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating .detailButton-icon,
+  .layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands .detailButton-icon {
     display: block !important;
     flex: 0 0 auto !important;
     width: 1em !important;
@@ -5872,8 +5827,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   overflow: visible !important;
 }
 
-/* Lock "Ends at ..." onto the top-right border of the Summary card */
-:is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .itemMiscInfo-primary .endsAt {
+/* Lock "Ends at ..." onto the top-right border of the Summary card (mobile fix only;
+   desktop keeps its CSS-anchor placement from section 5.1) */
+.layout-mobile #itemDetailPage.itemDetailPage .itemMiscInfo-primary .endsAt {
   display: inline-block !important;
   visibility: visible !important;
   opacity: 1 !important;
@@ -5901,7 +5857,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Portrait phone safeguard: keep it readable & clear of the action buttons on narrow screens */
 @media (max-width: 34em) {
-  :is(.layout-mobile, .layout-desktop) #itemDetailPage.itemDetailPage .itemMiscInfo-primary .endsAt {
+  .layout-mobile #itemDetailPage.itemDetailPage .itemMiscInfo-primary .endsAt {
     display: inline-block !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -5912,8 +5868,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 }
 
 
-/* Pin watched & episode-count badges to the top-right corner on mobile */
-.layout-mobile .cardScalable .cardIndicators {
+/* Pin watched & episode-count badges to the top-right corner on all layouts
+   (originally mobile-only; desktop cards drifted out of the corner) */
+:is(.layout-mobile, .layout-desktop) .cardScalable .cardIndicators {
   position: absolute !important;
   top: 0 !important;
   right: 0 !important;
@@ -5923,9 +5880,9 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   opacity: 0.9 !important;
 }
 
-/* Keep badges from flying away when tapping a card on mobile */
-.layout-mobile .card:hover .cardIndicators,
-.layout-mobile .cardBox:hover .cardIndicators {
+/* Keep badges from flying away when tapping/hovering a card */
+:is(.layout-mobile, .layout-desktop) .card:hover .cardIndicators,
+:is(.layout-mobile, .layout-desktop) .cardBox:hover .cardIndicators {
   opacity: 1 !important;
   transform: none !important;
 }
