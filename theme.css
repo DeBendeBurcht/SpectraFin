@@ -1416,6 +1416,15 @@ body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected):hover::before,
   inset: 4px -6px;           /* slightly smaller so it doesn't go under neighbours */
 }
 
+body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type:not(.Mui-selected):hover {
+  transform: none !important;
+}
+
+body:has(.MuiAppBar-root) .MuiAppBar-root > .MuiToolbar-root:nth-child(2) .MuiButton-root:first-of-type:not(.Mui-selected):hover::before {
+  content: none !important;
+  display: none !important;
+}
+
 /* Shrinks the overall button slightly more when clicked */
 body:has(.MuiAppBar-root) .MuiButton-root:not(.Mui-selected):active,
 body:has(.MuiAppBar-root) .MuiTab-root:not(.Mui-selected):active,
@@ -2053,6 +2062,11 @@ body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:h
 body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text .MuiButton-root:active {
   transform: scale(0.92) !important;
   background: rgba(var(--accent), 0.5) !important;
+}
+
+body:has(.MuiAppBar-root) .MuiAppBar-root .MuiButtonGroup-text:has(svg[data-testid="NavigateBeforeIcon"]) .MuiButton-root:is(.Mui-disabled, :disabled) svg {
+  color: rgba(var(--white), 0.4) !important;
+  fill: currentColor !important;
 }
 
 /* ============================================================
