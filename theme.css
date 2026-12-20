@@ -4769,6 +4769,18 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   grid-row: 2 !important;
 }
 
+/* Episode-card spacing: top offsets share the summary-card grid origin; they are not cumulative. */
+.layout-mobile #itemDetailPage:has(.nameContainer a[data-type="Season"]) {
+  --episode-title-top: 1.4rem;
+  --episode-content-inset: 1.35rem;
+  --episode-heading-adjustment: 0.62rem;
+  --episode-season-inset: 2.1rem;
+  --episode-season-bottom: 2rem;
+  --episode-ratings-top: 4.6rem;
+  --episode-overview-top: 4.8rem;
+  --episode-card-bottom: 0.6rem;
+}
+
 /* Episode title: keep the title above ratings and align wrapped lines with the episode number. */
 .layout-mobile #itemDetailPage .nameContainer > .itemName.subtitle:has(a[data-type="Season"]) {
   grid-column: 1 !important;
@@ -4777,8 +4789,13 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   justify-self: stretch !important;
   box-sizing: border-box !important;
   width: 100% !important;
-  margin: 1.4rem -0.62rem 0 !important;
-  padding: 0 1.35rem !important;
+  --episode-prefix-width: 0.62em;
+  margin: var(--episode-title-top) 0 0 !important;
+  /* Replaces the old negative side margins while preserving the same text bounds. */
+  padding-top: 0 !important;
+  padding-right: calc(var(--episode-content-inset) + var(--episode-heading-adjustment)) !important;
+  padding-bottom: 0 !important;
+  padding-left: calc(var(--episode-content-inset) - var(--episode-heading-adjustment)) !important;
   position: relative !important;
   z-index: 3 !important;
   text-align: left !important;
@@ -4793,8 +4810,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   display: block !important;
   box-sizing: border-box !important;
   width: 100% !important;
-  padding-left: 0.62em !important;
-  text-indent: -0.62em !important;
+  padding-left: var(--episode-prefix-width) !important;
+  text-indent: calc(0px - var(--episode-prefix-width)) !important;
   text-align: left !important;
 }
 
@@ -4804,8 +4821,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   content: "" !important;
   position: absolute !important;
   top: 0 !important;
-  left: 1.35rem !important;
-  width: 0.62em !important;
+  left: calc(var(--episode-content-inset) - var(--episode-heading-adjustment)) !important;
+  width: var(--episode-prefix-width) !important;
   height: 1.3em !important;
   background: #3b452b !important;
   pointer-events: none !important;
@@ -4841,8 +4858,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-mobile #itemDetailPage .nameContainer > .itemName.subtitle:has(a[data-type="Season"]) bdi a[data-type="Season"] {
   position: fixed !important;
   position-anchor: --mobile-episode-summary !important;
-  top: calc(anchor(bottom) - 2rem) !important;
-  left: calc(anchor(left) + 2.1rem) !important;
+  top: calc(anchor(bottom) - var(--episode-season-bottom)) !important;
+  left: calc(anchor(left) + var(--episode-season-inset)) !important;
   right: auto !important;
   bottom: auto !important;
   margin: 0 !important;
@@ -4858,15 +4875,15 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 /* Ratings follow the title, leaving enough room for the title to wrap cleanly. */
 .layout-mobile #itemDetailPage:has(.nameContainer a[data-type="Season"]) .itemMiscInfo-primary {
-  padding: 4.6rem 1.45rem 0 !important;
+  padding: var(--episode-ratings-top) 1.45rem 0 !important;
 }
 
 /* Summary card: reserve the season-link footer and reduce the gap before the overview. */
 .layout-mobile #itemDetailPage:has(.nameContainer a[data-type="Season"]) .detailSectionContent {
   position: relative !important;
   anchor-name: --mobile-episode-summary;
-  padding-top: 4.8rem !important;
-  padding-bottom: .6rem !important;
+  padding-top: var(--episode-overview-top) !important;
+  padding-bottom: var(--episode-card-bottom) !important;
 }
 
 .layout-mobile #itemDetailPage:has(.detailLogo:not(.hide)) .nameContainer > .itemName.subtitle:has(a[data-type="Season"]) {
