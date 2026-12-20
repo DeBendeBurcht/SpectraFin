@@ -3053,7 +3053,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 
 .layout-desktop #itemDetailPage .mainDetailButtons .btnPlay:active,
 .layout-desktop #itemDetailPage .mainDetailButtons .btnResume:active {
-  transform: translateY(0) scale(0.95) !important;
+  transform: translateY(2px) scale(0.98) !important;
+  animation: none !important;
   transition: transform 0.1s ease !important;
 }
 
@@ -3124,7 +3125,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
 .layout-desktop #itemDetailPage .btnPlaystate:active,
 .layout-desktop #itemDetailPage .btnUserRating:active,
 .layout-desktop #itemDetailPage .btnMoreCommands:active {
-  transform: translateY(0) scale(0.94) !important;
+  transform: translateY(2px) scale(0.98) !important;
+  animation: none !important;
   transition: transform 0.1s ease !important;
 }
 
@@ -4684,14 +4686,69 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   border: 1px solid rgba(var(--white), 0.14) !important;
 }
 
+/* Pressed: button pushes down, snaps back up on release via the .detailButton transition */
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:active,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer:active,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate:active,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed:active,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating:active,
 .layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands:active {
-  transform: scale(0.92) !important;
+  transform: translateY(2px) scale(0.98) !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlayTrailer:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlaystate:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlayed:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnUserRating:active,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnMoreCommands:active {
   background: rgba(var(--accent), 0.42) !important;
   box-shadow: 0 6px 18px rgba(var(--accent), 0.28) !important;
+}
+
+/* Hover states mirroring the desktop detail-page buttons */
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:hover,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:hover {
+  background: rgba(var(--accent), 0.94) !important;
+  color: rgb(var(--darkest)) !important;
+  border-color: rgba(255, 255, 255, 0.58) !important;
+  transform: translateY(-2px) scale(1.04) !important;
+  animation: none !important;
+  box-shadow:
+    0 10px 30px rgba(var(--accent), 0.44),
+    0 0 36px rgba(var(--accent), 0.24),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(var(--darkest), 0.22) !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:hover::before,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:hover::before {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+.layout-mobile #itemDetailPage .mainDetailButtons .btnPlay:hover .material-icons,
+.layout-mobile #itemDetailPage .mainDetailButtons .btnResume:hover .material-icons {
+  transform: translateX(2px) scale(1.12) !important;
+  font-variation-settings:
+    "FILL" 1,
+    "wght" 500,
+    "GRAD" 100,
+    "opsz" 30 !important;
+}
+
+.layout-mobile #itemDetailPage .btnPlayTrailer:hover,
+.layout-mobile #itemDetailPage .btnPlaystate:hover,
+.layout-mobile #itemDetailPage .btnPlayed:hover,
+.layout-mobile #itemDetailPage .btnUserRating:hover,
+.layout-mobile #itemDetailPage .btnMoreCommands:hover {
+  background: rgba(var(--accent), 0.42) !important;
+  border-color: rgba(var(--accent), 0.4) !important;
+  color: rgb(var(--white)) !important;
+  transform: translateY(-2px) scale(1.04) !important;
+  box-shadow:
+    0 6px 18px rgba(var(--accent), 0.28),
+    0 0 22px rgba(var(--accent), 0.14) !important;
 }
 
 /* Hide trailer button on music (square cover) pages */
