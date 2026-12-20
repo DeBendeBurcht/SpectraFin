@@ -4776,8 +4776,8 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   --episode-heading-adjustment: 0.62rem;
   --episode-season-inset: 2.1rem;
   --episode-season-bottom: 2rem;
-  --episode-ratings-top: 4.6rem;
-  --episode-overview-top: 4.8rem;
+  --episode-ratings-top: 2.8rem;
+  --episode-overview-top: 3.4rem;
   --episode-card-bottom: 0.6rem;
 }
 
@@ -4854,16 +4854,42 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   text-align: left !important;
 }
 
+/* Episode title: keep the title above ratings and align wrapped lines with the episode number. */
+.layout-mobile #itemDetailPage .nameContainer > .itemName.subtitle:has(a[data-type="Season"]) {
+  grid-column: 1 !important;
+  grid-row: 4 !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  --episode-prefix-width: 0.62em;
+  margin: var(--episode-title-top) 0 0 !important;
+  /* Replaces the old negative side margins while preserving the same text bounds. */
+  padding-top: 0 !important;
+  padding-right: calc(var(--episode-content-inset) + var(--episode-heading-adjustment)) !important;
+  padding-bottom: 0 !important;
+  padding-left: calc(var(--episode-content-inset) - var(--episode-heading-adjustment)) !important;
+  position: relative !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+  text-align: left !important;
+  font-size: 1.06rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+}
+
 /* Season link: pin it to the summary card bottom instead of leaving it under the title. */
 .layout-mobile #itemDetailPage .nameContainer > .itemName.subtitle:has(a[data-type="Season"]) bdi a[data-type="Season"] {
-  position: fixed !important;
-  position-anchor: --mobile-episode-summary !important;
-  top: calc(anchor(bottom) - var(--episode-season-bottom)) !important;
-  left: calc(anchor(left) + var(--episode-season-inset)) !important;
+  position: absolute !important;
+  top: auto !important;
+  left: 1.4rem !important;
   right: auto !important;
-  bottom: auto !important;
+  bottom: 2.4rem !important;
   margin: 0 !important;
+  text-indent: 0 !important;
   z-index: 5 !important;
+  pointer-events: auto !important;
   display: block !important;
   text-align: left !important;
   color: rgb(var(--accent)) !important;
@@ -4872,6 +4898,7 @@ button.emby-tab-button:nth-child(3) { /* positional ” breaks if JF reorders ta
   letter-spacing: 0.07em !important;
   line-height: 1.25 !important;
 }
+
 
 /* Ratings follow the title, leaving enough room for the title to wrap cleanly. */
 .layout-mobile #itemDetailPage:has(.nameContainer a[data-type="Season"]) .itemMiscInfo-primary {
